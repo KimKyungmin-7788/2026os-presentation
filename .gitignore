@@ -1,0 +1,26 @@
+# 원본 및 내부 검토 자료는 공개하지 않음
+/.review/
+/source-materials/
+/연구회*/
+/연구회*/
+/*.pdf
+/*.zip
+/*스토리.md
+/*스토리.md
+/content/ARCHIVE_INVENTORY.*
+/content/ARCHIVE_SUMMARY.md
+/content/FACTS_AND_SOURCES.md
+/content/SURVEY_ANALYSIS.md
+/content/batches/
+.DS_Store
+__pycache__/
+
+# 인증정보와 환경별 의존성·임시 빌드
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+.codex/
+.codex-finalizer/
