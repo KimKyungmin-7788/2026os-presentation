@@ -1,0 +1,111 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>발표 대본 작업대</title>
+<style>
+@font-face{font-family:'학교안심 바른돋움';src:url('/fonts/HakgyoansimBareondotumR.otf');font-weight:400}
+@font-face{font-family:'학교안심 바른돋움';src:url('/fonts/HakgyoansimBareondotumB.otf');font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;font-family:'학교안심 바른돋움',sans-serif;background:#EEF2F2;color:#163440;height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0F6B70;color:#fff;flex-wrap:wrap}
+header h1{margin:0;font-size:19px;flex:1;min-width:240px}
+button{font:inherit;border:0;border-radius:8px;cursor:pointer}
+.nav{background:#fff;color:#0F6B70;font-weight:700;padding:7px 14px;font-size:15px}
+.nav:disabled{opacity:.4;cursor:default}
+select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:0;max-width:260px}
+.save{background:#F4B740;color:#163440;font-weight:700;padding:8px 18px;font-size:15px}
+.save.clean{background:#CFE6E4}
+.chip{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:6px;font-size:14px}
+main{flex:1;display:grid;grid-template-columns:var(--c0,1fr) 10px var(--c1,1.3fr) 10px var(--c2,1fr) 10px var(--c3,.9fr);padding:12px;min-height:0}
+.split{cursor:col-resize;display:flex;justify-content:center;touch-action:none}
+.split::after{content:'';width:3px;border-radius:2px;background:transparent;transition:background .15s}
+.split:hover::after,.split.on::after{background:#0F6B70}
+body.dragging{cursor:col-resize;user-select:none}
+.resetW{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:5px 10px;font-size:13px}
+section{background:#fff;border-radius:10px;display:flex;flex-direction:column;min-height:0;border:1px solid #D5E1E3}
+section h2{margin:0;padding:11px 16px;font-size:16px;border-bottom:1px solid #D5E1E3;display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+section h2 small{font-weight:400;color:#6D7D84;font-size:13px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.read{padding:14px 16px;overflow:auto;font-size:16px;line-height:1.75;white-space:pre-wrap;color:#33505A}
+.read .screen{background:#EFF6F5;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:15px;color:#0F6B70}
+label{font-size:13px;color:#6D7D84;padding:10px 16px 4px}
+input,textarea{font:inherit;color:#163440;border:0;outline:0;resize:none;padding:6px 16px 14px;line-height:1.75}
+input{font-size:15px;border-bottom:1px dashed #D5E1E3;padding-bottom:10px}
+textarea{flex:1;font-size:17px;min-height:0}
+section.memo,#memo{background:#FFFDF4}
+.status{font-size:12px;padding:2px 8px;border-radius:10px;background:#EFF6F5;color:#0F6B70;margin-left:auto}
+footer{padding:8px 16px;font-size:13px;color:#6D7D84;display:flex;gap:16px}
+.saved{color:#0F6B70}.dirty{color:#B45309;font-weight:700}
+details{padding:0 16px 10px;font-size:14px}details summary{cursor:pointer;color:#0F6B70}
+details pre{white-space:pre-wrap;font-family:inherit;background:#F5F7F7;padding:8px;border-radius:6px;max-height:180px;overflow:auto}
+@media (max-width:1300px){main{grid-template-columns:1fr 1.3fr 1fr;gap:10px}.split{display:none}main section:last-child{grid-column:1 / -1;max-height:30vh}.resetW{display:none}}
+@media (max-width:900px){body{height:auto}main{grid-template-columns:1fr}section{min-height:70vh}section:first-child{min-height:0;max-height:45vh}}
+</style>
+<header>
+  <button class="nav" id="prevBtn" title="Alt + ←">◀ 앞 장</button>
+  <select id="jump"></select>
+  <button class="nav" id="nextBtn" title="Alt + →">다음 장 ▶</button>
+  <h1 id="title"></h1>
+  <span class="chip" id="time"></span><span class="chip" id="total"></span>
+  <button class="resetW" id="resetW" title="칸 너비를 처음대로">너비 초기화</button>
+  <button class="save clean" id="saveBtn" title="Ctrl/⌘ + S">저장</button>
+</header>
+<main>
+  <section><h2>앞 장 <small id="prevTitle"></small></h2><div class="read" id="prev"></div></section>
+  <div class="split" title="끌어서 너비 조절 · 두 번 누르면 처음대로"></div>
+  <section><h2>지금 장 대본 <small>직접 고쳐도 됩니다</small><span class="status" id="status"></span></h2>
+    <label>화면 문구</label><input id="screen">
+    <label>발표 대본</label><textarea id="script"></textarea>
+    <details id="hist"><summary>이전 버전 보기</summary><div id="histList"></div></details>
+  </section>
+  <div class="split" title="끌어서 너비 조절 · 두 번 누르면 처음대로"></div>
+  <section class="memo"><h2>나의 메모 <small>자유롭게 · 여러 장을 써 두고 한 번에 “다듬어”</small></h2><textarea id="memo" placeholder="문장, 단어, 순서 없이 적어도 됩니다."></textarea></section>
+  <div class="split" title="끌어서 너비 조절 · 두 번 누르면 처음대로"></div>
+  <section><h2>다음 장 <small id="nextTitle"></small></h2><div class="read" id="next"></div></section>
+</main>
+<footer><span id="saveState">불러오는 중</span><span>넘길 때 자동 저장 · 이 컴퓨터에만 저장</span></footer>
+<script>
+const $=id=>document.getElementById(id);let D=null,n=1,dirty=false,stamp='';
+const sec=t=>Math.round(((t||'').replace(/\[[^\]]*\]/g,'').match(/[가-힣A-Za-z0-9]/g)||[]).length/260*60);
+const fmt=s=>`${Math.floor(s/60)}분 ${String(s%60).padStart(2,'0')}초`;
+const N=()=>Object.keys(D.slides).length;
+const slideSec=(k,s)=>sec(s.script)+(s.demoSec||0)+6;
+function stats(){if(!D)return;const cur=D.slides[n];let tot=0;for(const k in D.slides)tot+=k==n?slideSec(k,{...cur,script:$('script').value}):slideSec(k,D.slides[k]);
+ const s=sec($('script').value)+(cur.demoSec||0);$('time').textContent=`이 장 약 ${fmt(s)}`+(cur.demoSec?` (시연 ${cur.demoSec}초 포함)`:'');$('total').textContent=`전체 약 ${fmt(tot)} / 30분`;}
+function setDirty(v){dirty=v;$('saveBtn').classList.toggle('clean',!v);$('saveBtn').textContent=v?'저장':'저장됨';$('saveState').textContent=v?'저장하지 않은 내용이 있어요':`저장됨 ${stamp}`;$('saveState').className=v?'dirty':'saved';}
+function readInto(box,t,s){box.innerHTML='';if(!s)return;if(s.screen){const d=document.createElement('div');d.className='screen';d.textContent='화면 문구: '+s.screen;box.append(d)}box.append(document.createTextNode(s.script))}
+function render(){const s=D.slides[n],p=D.slides[n-1],q=D.slides[n+1];
+ $('title').textContent=`${n}장 · ${s.title}`;$('status').textContent=s.status||'';
+ $('prevBtn').disabled=n<=1;$('nextBtn').disabled=n>=N();$('jump').value=n;
+ $('prevTitle').textContent=p?`${n-1}장 · ${p.title}${p.status==='확정'?' (확정)':''}`:'없음';
+ readInto($('prev'),'',p);readInto($('next'),'',q);
+ $('nextTitle').textContent=q?`${n+1}장 · ${q.title}${q.status==='확정'?' (확정)':''}`:'없음';
+ $('screen').value=s.screen;$('script').value=s.script;$('memo').value=s.memo||'';
+ $('histList').innerHTML='';(s.history||[]).slice().reverse().forEach(h=>{const e=document.createElement('pre');e.textContent=`[${h.label}]\n${h.script}`;$('histList').append(e)});$('hist').style.display=(s.history||[]).length?'':'none';
+ stats();setDirty(false);}
+async function load(){D=await (await fetch('/data',{cache:'no-store'})).json();buildJump()}
+function buildJump(){
+ $('jump').innerHTML='';for(let k=1;k<=N();k++){const o=document.createElement('option');o.value=k;o.textContent=`${k}. ${D.slides[k].title}${D.slides[k].memo?' ✎':''}${D.slides[k].status==='확정'?' ✓':''}`;$('jump').append(o)};$('jump').value=n}
+async function save(){if(!dirty)return true;const body={screen:$('screen').value,script:$('script').value,memo:$('memo').value};
+ const r=await fetch('/slide/'+n,{method:'POST',body:JSON.stringify(body)});
+ if(!r.ok){$('saveState').textContent='저장 실패. 다시 눌러 주세요';$('saveState').className='dirty';return false}
+ Object.assign(D.slides[n],body,{savedAt:(await r.json()).savedAt});stamp=new Date().toLocaleTimeString('ko-KR');setDirty(false);
+ const o=$('jump').options[n-1];o.textContent=`${n}. ${D.slides[n].title}${body.memo?' ✎':''}${D.slides[n].status==='확정'?' ✓':''}`;return true}
+async function go(k){if(k<1||k>N()||k==n)return;if(!(await save()))return;n=k;history.replaceState(null,'','#'+n);render()}
+$('prevBtn').onclick=()=>go(n-1);$('nextBtn').onclick=()=>go(n+1);$('jump').onchange=e=>go(Number(e.target.value));$('saveBtn').onclick=save;
+['screen','script','memo'].forEach(id=>$(id).addEventListener('input',()=>{setDirty(true);stats()}));
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();save()}if(e.altKey&&e.key==='ArrowLeft')go(n-1);if(e.altKey&&e.key==='ArrowRight')go(n+1)});
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+setInterval(()=>{if(dirty)save()},60000);
+// 칸 너비 조절: 경계를 끌면 바뀌고 이 브라우저에 기억한다
+const DEF=[1,1.3,1,.9];let W=JSON.parse(localStorage.getItem('wbWidths')||'null')||DEF.slice();
+const applyW=()=>W.forEach((w,i)=>document.querySelector('main').style.setProperty('--c'+i,w+'fr'));applyW();
+document.querySelectorAll('.split').forEach((sp,i)=>{
+ sp.addEventListener('pointerdown',e=>{e.preventDefault();sp.setPointerCapture(e.pointerId);sp.classList.add('on');document.body.classList.add('dragging');
+  const secs=[...document.querySelectorAll('main > section')],a=secs[i].getBoundingClientRect().width,b=secs[i+1].getBoundingClientRect().width,x0=e.clientX,sum=W[i]+W[i+1];
+  const mv=ev=>{const dx=ev.clientX-x0,na=Math.max(160,a+dx),nb=Math.max(160,b-dx),r=na/(na+nb);W[i]=sum*r;W[i+1]=sum*(1-r);applyW()};
+  const up=()=>{sp.removeEventListener('pointermove',mv);sp.classList.remove('on');document.body.classList.remove('dragging');localStorage.setItem('wbWidths',JSON.stringify(W))};
+  sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up,{once:true})});
+ sp.addEventListener('dblclick',()=>{W[i]=DEF[i];W[i+1]=DEF[i+1];applyW();localStorage.setItem('wbWidths',JSON.stringify(W))});
+});
+$('resetW').onclick=()=>{W=DEF.slice();applyW();localStorage.removeItem('wbWidths')};
+(async()=>{await load();n=Number(location.hash.slice(1))||D.current||1;render()})();
+// 다듬은 결과나 장 순서 변경이 들어오면, 저장하지 않은 내용이 없을 때만 장 목록까지 다시 불러온다
+setInterval(async()=>{if(dirty)return;const d=await (await fetch('/data',{cache:'no-store'})).json();if(JSON.stringify(d.slides)!==JSON.stringify(D.slides)){D=d;buildJump();render()}},4000);
+</script></html>

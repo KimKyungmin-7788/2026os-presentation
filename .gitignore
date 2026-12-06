@@ -24,3 +24,11 @@ __pycache__/
 node_modules/
 .codex/
 .codex-finalizer/
+
+# 책자용 인물·수업 사진
+/submission/booklet-10/public/photos/
+/submission/booklet-10/output/
+/tools/workbench/data.json
+
+# 본 발표용 인물·수업 사진
+/presentation/public/photos/

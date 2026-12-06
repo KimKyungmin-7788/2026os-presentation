@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "booklet-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4810",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "submission/booklet-10"
+      ],
+      "port": 4810
+    },
+    {
+      "name": "workbench",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/workbench/server.mjs"
+      ],
+      "port": 4820
+    },
+    {
+      "name": "presentation",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4830",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "presentation"
+      ],
+      "port": 4830
+    }
+  ]
+}

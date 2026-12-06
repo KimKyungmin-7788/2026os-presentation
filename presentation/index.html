@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>강릉오성학교 AI 하이터치 수업 연구회 성과보고</title>
+<style>
+@font-face{font-family:'학교안심 바른돋움';src:url('public/fonts/HakgyoansimBareondotumR.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'학교안심 바른돋움';src:url('public/fonts/HakgyoansimBareondotumB.otf') format('opentype');font-weight:700;font-display:swap}
+
+:root{
+  --teal:#0F6B70; --teal-2:#2F8C90; --teal-soft:#9CC8C9; --tint:#EFF6F5;
+  --ink:#163440; --body:#4B616B; --muted:#6D7D84; --line:#D5E1E3; --paper:#FFFFFF;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1B2A30;overflow:hidden}
+body{font-family:'학교안심 바른돋움',sans-serif;color:var(--ink);word-break:keep-all}
+
+/* 1280×720 무대를 창 크기에 맞춰 축소·확대 */
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+.slide{position:absolute;width:1280px;height:720px;background:var(--paper);overflow:hidden;
+  transform-origin:center;opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+.slide.on{opacity:1;pointer-events:auto}
+
+/* 레퍼런스(책자) 공통 틀: 작은 머리말 + 큰 제목 + 청록 선 + 쪽번호 */
+.kicker{position:absolute;left:88px;top:44px;font-size:20px;font-weight:700;color:var(--teal)}
+.title{position:absolute;left:88px;top:74px;width:1104px;margin:0;font-size:44px;font-weight:700;line-height:1.2}
+.rule{position:absolute;left:88px;top:142px;width:1104px;height:2px;background:var(--teal)}
+.pno{position:absolute;right:88px;bottom:26px;font-size:17px;color:var(--muted)}
+.foot{position:absolute;left:88px;bottom:28px;font-size:15px;color:var(--muted)}
+
+/* 단계 등장 공통 */
+.b{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.slide:not([data-s]) .b{opacity:1}
+
+/* ───────── 11장 아침교실 ───────── */
+.rail{position:absolute;left:88px;top:176px;width:250px}
+.rail .st{position:relative;padding:0 0 0 34px;height:150px}
+.rail .st:before{content:'';position:absolute;left:9px;top:28px;bottom:-4px;width:2px;background:var(--line)}
+.rail .st:last-child:before{display:none}
+.rail .dot{position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#fff;transition:.4s var(--ease)}
+.rail .lab{font-size:17px;font-weight:700;color:var(--muted);transition:color .4s}
+.rail .txt{margin-top:8px;font-size:21px;line-height:1.35;color:#9AA8AE;transition:color .4s}
+.rail .st.on .dot{border-color:var(--teal);background:var(--teal);box-shadow:0 0 0 6px var(--tint)}
+.rail .st.on .lab{color:var(--teal)}
+.rail .st.on .txt{color:var(--ink);font-weight:700}
+.rail .st.done .dot{border-color:var(--teal);background:#fff}
+.rail .st.done .txt{color:var(--body)}
+
+.stage{position:absolute;left:380px;top:170px;width:812px;height:470px}
+.pane{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .6s var(--ease);pointer-events:none}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+
+/* 매일 반복되지만 남지 않던 아침 활동 → 쌓이는 기록 */
+.claim{font-size:32px;font-weight:700;line-height:1.3;color:var(--ink)}
+.claim em{font-style:normal;color:var(--teal)}
+.claim-sub{margin-top:6px;font-size:19px;color:var(--body)}
+.week{position:absolute;left:0;top:112px;width:812px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.col{position:relative;height:232px;border:2px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;
+  opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease),border-color .5s,background .5s}
+.col .day{padding:10px 12px;font-size:18px;font-weight:700;color:var(--ink);background:var(--tint);transition:background .5s,color .5s}
+.col.today .day:after{content:'오늘';float:right;padding:1px 8px;border-radius:999px;background:var(--teal);color:#fff;font-size:14px}
+.col .acts{display:flex;flex-wrap:wrap;gap:6px;padding:12px;transition:opacity .4s}
+.cell{padding:5px 9px;border-radius:999px;background:var(--tint);font-size:15px;font-weight:700;color:var(--body);transition:background .5s,color .5s}
+.week.show .col{opacity:1;transform:none}
+.week.gone .col:not(.today){border-style:dashed;background:#FAFBFB}
+.week.gone .col:not(.today) .acts{opacity:0}
+.week.gone .col:not(.today) .day{background:transparent;color:#A0AEB3}
+.gone-tag{position:absolute;left:0;right:0;top:104px;text-align:center;font-size:17px;font-weight:700;color:#A0AEB3;opacity:0;transition:opacity .4s}
+.week.gone .gone-tag{opacity:1}
+.stamp{position:absolute;left:12px;right:12px;bottom:12px;padding:6px 0;border-radius:6px;text-align:center;font-size:15px;font-weight:700;
+  background:var(--teal);color:#fff;opacity:0;transform:scale(.9);transition:opacity .35s,transform .35s var(--ease)}
+.week.saved .col{border-color:var(--teal)}
+.week.saved .col .day{background:var(--teal);color:#fff}
+.week.saved .col.today .day:after{background:#fff;color:var(--teal)}
+.week.saved .stamp{opacity:1;transform:none}
+.bottomline{position:absolute;left:0;right:0;bottom:0;height:78px;border-radius:6px;display:flex;align-items:center;padding:0 26px;
+  font-size:24px;font-weight:700;transition:background .5s,color .5s,opacity .4s;opacity:0}
+.bottomline.show{opacity:1}
+.bottomline.miss{background:#F4F6F7;color:var(--ink)}
+.bottomline.miss b{color:#C0453F;margin-right:10px}
+.bottomline.ok{background:var(--teal);color:#fff}
+.bottomline .ph{margin-left:auto;width:150px;height:62px;object-fit:cover;border-radius:4px;display:none}
+.bottomline.ok .ph{display:block}
+
+/* 시연 전환 카드 */
+.demo{position:absolute;inset:0;background:var(--teal);color:#fff;padding:48px 56px;border-radius:4px}
+.demo .tag{display:inline-block;padding:6px 14px;border:2px solid rgba(255,255,255,.6);border-radius:999px;font-size:18px;font-weight:700}
+.demo h3{margin:22px 0 0;font-size:46px;line-height:1.2}
+.demo .route{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.demo .route span{padding:12px 18px;background:rgba(255,255,255,.14);border-radius:6px;font-size:22px;font-weight:700}
+.demo .route i{font-style:normal;align-self:center;opacity:.7;font-size:22px}
+.demo .go{position:absolute;left:56px;bottom:46px;display:inline-flex;align-items:center;gap:12px;padding:14px 24px;background:#fff;color:var(--teal);
+  border-radius:6px;font-size:22px;font-weight:700;text-decoration:none}
+.demo .go:hover{background:var(--tint)}
+.demo .time{position:absolute;right:56px;bottom:52px;font-size:20px;opacity:.85}
+.pulse{width:12px;height:12px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+
+/* 세 수준 종합활동지 */
+.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:360px}
+.sheet{position:relative;border:2px solid var(--line);border-radius:6px;padding:20px 18px 18px;background:#fff;
+  opacity:0;transform:translateY(18px) rotate(var(--r,0deg));transition:opacity .5s var(--ease),transform .7s var(--ease)}
+.pane.on .sheet{opacity:1;transform:rotate(var(--r,0deg))}
+.pane.on .sheet:nth-child(2){transition-delay:.15s}
+.pane.on .sheet:nth-child(3){transition-delay:.3s}
+.sheet .lv{position:absolute;top:-15px;left:16px;padding:4px 12px;border-radius:999px;background:var(--teal);color:#fff;font-size:16px;font-weight:700}
+.sheet .how{font-size:20px;font-weight:700;color:var(--ink)}
+.sheet .q{margin-top:16px;font-size:16px;color:var(--muted)}
+.big{margin-top:10px;font-size:52px;font-weight:700;line-height:1.15;letter-spacing:.02em}
+.lv1 .big{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.lv1 .big b{color:#F6C445;-webkit-text-stroke:2px var(--ink)}
+.lv2 .big{color:#C9D3D6;background:repeating-linear-gradient(transparent 0 58px,var(--line) 58px 60px)}
+.lv2 .big b{color:var(--ink)}
+.lv3 .blank{display:flex;align-items:flex-end;gap:8px;margin-top:16px;font-size:24px;font-weight:700;color:var(--ink)}
+.lv3 .blank u{display:inline-block;width:62px;border-bottom:3px solid var(--ink);text-decoration:none}
+.palette{display:flex;gap:8px;position:absolute;left:18px;bottom:18px}
+.palette i{width:22px;height:22px;border-radius:50%}
+.pencil{position:absolute;right:18px;bottom:16px;font-size:15px;color:var(--muted)}
+.udl{margin-top:22px;display:flex;align-items:center;gap:16px;font-size:22px;color:var(--body)}
+.udl strong{padding:8px 16px;background:var(--tint);color:var(--teal);border-radius:6px}
+
+/* 관찰한 변화 */
+.change{display:grid;grid-template-columns:430px 1fr;gap:36px;height:100%}
+.change img{width:430px;height:420px;object-fit:cover;border-radius:6px}
+.change blockquote{margin:0;align-self:center}
+.change .q1{font-size:22px;color:var(--muted)}
+.change .q2{margin-top:12px;font-size:38px;font-weight:700;line-height:1.3;color:var(--ink)}
+.change .q2 em{font-style:normal;color:var(--teal)}
+.change .rec{margin-top:30px;padding-top:20px;border-top:2px solid var(--line);font-size:21px;color:var(--body);display:flex;gap:12px;align-items:center}
+.change .rec b{color:var(--teal)}
+
+/* ───────── 18장 성장 데이터 ───────── */
+.meta{position:absolute;left:88px;top:160px;font-size:19px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.hero{position:absolute;left:88px;top:204px;width:1104px;height:236px;background:var(--tint);border-radius:6px;padding:26px 36px}
+.hero .q{font-size:27px;font-weight:700}
+.bars{position:absolute;left:36px;right:300px;top:84px}
+.bar-row{display:grid;grid-template-columns:76px 1fr;align-items:center;height:56px}
+.bar-row .k{font-size:19px;font-weight:700;color:var(--muted)}
+.track{position:relative;height:36px}
+.fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:0 4px 4px 0;transition:width 1.2s var(--ease)}
+.fill.a{background:var(--teal-soft)}
+.fill.b2{background:var(--teal)}
+.fill .v{position:absolute;right:-74px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:700;color:var(--ink);opacity:0;transition:opacity .4s .9s}
+.grid5{position:absolute;inset:-6px 0 -24px 76px;display:flex;justify-content:space-between;pointer-events:none}
+.grid5 span{position:relative;width:1px;background:rgba(15,107,112,.15)}
+.grid5 span i{position:absolute;bottom:-22px;left:-4px;font-style:normal;font-size:14px;color:var(--muted)}
+.delta{position:absolute;right:36px;top:64px;width:236px;text-align:right}
+.delta .n{font-size:84px;font-weight:700;color:var(--teal);line-height:1}
+.delta .u{font-size:30px}
+.delta .s{margin-top:8px;font-size:18px;color:var(--body)}
+.on-1 .fill.a{width:20.75%}
+.on-1 .fill.b2{width:85.5%}
+.on-1 .fill .v{opacity:1}
+
+.minor{position:absolute;left:88px;top:458px;width:1104px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mrow{padding:6px 0}
+.mrow .q{font-size:19px;font-weight:700;color:var(--ink)}
+.dumb{position:relative;height:30px;margin-top:8px}
+.dumb .ln{position:absolute;top:13px;height:4px;background:var(--line);left:0;right:0}
+.dumb .seg{position:absolute;top:13px;height:4px;background:var(--teal);transition:width 1s var(--ease)}
+.dumb .p{position:absolute;top:5px;width:20px;height:20px;border-radius:50%;margin-left:-10px;transition:left 1s var(--ease)}
+.dumb .p.a{background:#fff;border:3px solid var(--teal-soft)}
+.dumb .p.b2{background:var(--teal)}
+.dumb{margin-bottom:22px}
+.dumb .lb{position:absolute;top:30px;font-size:18px;font-weight:700;transform:translateX(-50%);white-space:nowrap;transition:left 1s var(--ease),opacity .4s}
+.dumb .la{color:var(--muted)}.dumb .lb2{color:var(--teal)}
+
+.stats{position:absolute;left:88px;top:458px;width:1104px;height:200px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:20px 26px;border:2px solid var(--line);border-radius:6px}
+.stat .n{font-size:64px;font-weight:700;color:var(--teal);line-height:1}
+.stat .n small{font-size:24px;color:var(--muted)}
+.stat .t{font-size:21px;line-height:1.4;color:var(--ink);font-weight:700}
+.waffle{display:grid;grid-template-columns:repeat(14,14px);gap:5px;margin-top:12px}
+.waffle i{width:14px;height:14px;border-radius:3px;background:var(--line);transition:background .3s}
+.waffle i.f{background:var(--teal)}
+
+/* ───────── 공통(1~10, 12~17, 19장): data-at=그 단계에만, data-from=그 단계부터 ───────── */
+.gs [data-at],.gs [data-from]{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .6s var(--ease);pointer-events:none}
+.gs .vis{opacity:1;transform:none;pointer-events:auto}
+.abs{position:absolute}
+.area{position:absolute;left:88px;top:176px;width:1104px;height:470px}
+.lbl{font-size:18px;font-weight:700;color:var(--teal)}
+.lead{font-size:30px;font-weight:700;line-height:1.38;color:var(--ink)}
+.lead em,.em{font-style:normal;color:var(--teal)}
+.sub{font-size:20px;line-height:1.55;color:var(--body)}
+.sub b{color:var(--ink)}
+.mut{font-size:16px;color:var(--muted)}
+.img{display:block;object-fit:cover;border-radius:6px}
+.img.ln{border:1px solid var(--line)}
+.band{position:absolute;left:88px;width:1104px;top:584px;height:72px;border-radius:6px;background:var(--teal);color:#fff;
+  display:flex;align-items:center;gap:16px;padding:0 28px;font-size:24px;font-weight:700}
+.band small{font-size:19px;font-weight:400;opacity:.92}
+.big-n{font-size:88px;font-weight:700;color:var(--teal);line-height:1;letter-spacing:-.01em}
+.big-n small{font-size:28px;color:var(--muted);margin-left:4px;letter-spacing:0}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);transition:background .3s var(--ease)}
+.vis .dots i.f{background:var(--teal)}
+.tagp{display:inline-block;flex-shrink:0;padding:3px 10px;border-radius:999px;font-size:15px;font-weight:700;background:var(--tint);color:var(--teal)}
+.tagp.r{background:#F8ECE8;color:#B4472F}
+.soft{background:#F5F7F7;border-radius:6px}
+.stat2{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.stat2 .t{font-size:21px;font-weight:700;line-height:1.45;color:var(--ink)}
+.stat2 .w{margin-top:6px;font-size:16px;color:var(--muted)}
+.stat2 .dots{margin-top:12px}
+/* 녹화 영상 자리 */
+.rec{position:absolute;background:#16252B;border-radius:6px;color:#fff;overflow:hidden}
+.rec .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18}
+.rec .play{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:rgba(255,255,255,.16)}
+.rec .play:after{content:'';position:absolute;left:35px;top:27px;border-left:26px solid #fff;border-top:17px solid transparent;border-bottom:17px solid transparent}
+.rec .cap{position:absolute;left:22px;top:18px;font-size:17px;font-weight:700;padding:4px 12px;border:2px solid rgba(255,255,255,.5);border-radius:999px}
+.rec .ft{position:absolute;left:22px;bottom:16px;font-size:15px;opacity:.7}
+.side-note{position:absolute;left:848px;top:0;width:256px}
+.side-note .nm{margin-top:8px;font-size:32px;font-weight:700;line-height:1.3}
+.side-note .sub{margin-top:14px}
+.flow{display:flex;align-items:stretch;gap:14px}
+.flow .ar{align-self:center;font-size:28px;font-weight:700;color:var(--teal)}
+.fb{flex:1;padding:20px 22px;border-radius:6px;background:#F5F7F7;font-size:22px;font-weight:700;line-height:1.4}
+.fb .k{display:block;margin-bottom:6px;font-size:16px;color:var(--teal)}
+.fb .s{display:block;margin-top:6px;font-size:16px;font-weight:400;color:var(--body)}
+.fb.t{background:var(--teal);color:#fff}
+.fb.t .k,.fb.t .s{color:#DDEFEF}
+
+/* 1장 표지 */
+.layer{position:absolute;inset:0}
+#s1 .cover-ph{position:absolute;right:0;top:0;width:470px;height:720px;object-fit:cover;object-position:50% 28%}
+#s1 .cv-k{position:absolute;left:88px;top:150px;font-size:21px;font-weight:700;color:var(--teal)}
+#s1 .cv-rule{position:absolute;left:88px;top:194px;width:72px;height:4px;background:var(--teal)}
+#s1 h1{position:absolute;left:88px;top:226px;margin:0;font-size:60px;line-height:1.28;font-weight:700}
+#s1 .cv-who{position:absolute;left:88px;top:500px;font-size:22px;color:var(--body)}
+#s1 .cv-org{position:absolute;left:88px;bottom:52px;font-size:18px;color:var(--muted)}
+#s1 .ag{display:grid;grid-template-columns:70px 1fr;align-items:baseline;padding:34px 0;border-bottom:2px solid var(--line);font-size:32px;font-weight:700;line-height:1.4}
+#s1 .ag b{font-size:40px;color:var(--teal)}
+
+/* 2장 연표 */
+#s2 .tl{position:absolute;left:88px;top:178px;width:1104px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+#s2 .c{padding-top:22px;border-top:4px solid var(--line);transition:border-color .4s}
+#s2 .c:has(.d.vis){border-color:var(--teal-soft)}
+#s2 .c:has(.d.cur){border-color:var(--teal)}
+#s2 .y{font-size:40px;font-weight:700;color:#A9B6BA;transition:color .4s}
+#s2 .tp{margin-top:2px;font-size:22px;font-weight:700;color:#A9B6BA;transition:color .4s}
+#s2 .c:has(.d.vis) .y,#s2 .c:has(.d.vis) .tp{color:var(--ink)}
+#s2 .c:has(.d.cur) .y{color:var(--teal)}
+#s2 .c:not(:has(.d.cur)) .d.vis{opacity:.5}
+#s2 .d{margin-top:18px}
+#s2 ul,#s19 ul{margin:0;padding:0;list-style:none}
+#s2 li{position:relative;padding-left:16px;margin-bottom:9px;font-size:19px;line-height:1.45;color:var(--body)}
+#s2 li:before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--teal-2)}
+#s2 .iss{margin-top:16px;padding:14px 16px;background:#F8F0EE;border-radius:6px;font-size:18px;line-height:1.5;color:#6E3A2E}
+#s2 .iss b{display:block;font-size:15px;color:#B4472F;margin-bottom:2px}
+#s2 .q26{margin-top:4px;font-size:34px;font-weight:700;line-height:1.4}
+
+/* 3장 */
+#s3 .top{position:absolute;left:88px;top:300px;width:1104px;display:flex;align-items:center;gap:22px;transition:top .6s var(--ease)}
+#s3:not([data-s="0"]) .top{top:172px}
+#s3 .pill{padding:14px 26px;border-radius:6px;font-size:32px;font-weight:700}
+#s3 .pill.g{background:#EEF1F2;color:#7D8B90}
+#s3 .pill.t{background:var(--teal);color:#fff}
+#s3 .top .ar{font-size:34px;font-weight:700;color:var(--teal)}
+#s3 .qrow{padding:17px 0;border-bottom:2px solid var(--line);font-size:26px;font-weight:700}
+
+/* 4장 */
+#s4 .c3{position:absolute;left:88px;top:180px;width:1104px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+#s4 .c{height:450px;padding:26px 28px;border-radius:6px;background:#F5F7F7;transition:background .4s}
+#s4 .c:has(.d.cur){background:var(--tint)}
+#s4 .n{font-size:18px;font-weight:700;color:var(--muted)}
+#s4 .w{margin-top:4px;font-size:58px;font-weight:700;color:#A9B6BA;transition:color .4s}
+#s4 .c:has(.d.vis) .w{color:var(--ink)}
+#s4 .c:has(.d.cur) .w{color:var(--teal)}
+#s4 .c:not(:has(.d.cur)) .d.vis{opacity:.55}
+#s4 .ds{margin-top:16px;padding-top:18px;border-top:2px solid var(--line);font-size:23px;line-height:1.45;font-weight:700}
+#s4 .ex{margin-top:26px;font-size:16px;color:var(--muted)}
+#s4 .ex span{display:inline-block;margin:8px 6px 0 0;padding:4px 11px;border-radius:999px;background:#fff;color:var(--body);font-size:16px;font-weight:700}
+
+/* 6장 */
+#s6 .d19{display:grid;grid-template-columns:repeat(7,36px);gap:10px;margin-top:30px}
+#s6 .d19 i{width:36px;height:36px;border-radius:50%;background:var(--teal);transition:background .5s var(--ease)}
+#s6[data-s="2"] .d19 .g2,#s6[data-s="3"] .d19 .g2{background:#4FA3A6}
+#s6[data-s="2"] .d19 .g3,#s6[data-s="3"] .d19 .g3{background:#A9D1D2}
+#s6 .ti{display:grid;grid-template-columns:120px 1fr;padding:22px 0;border-bottom:2px solid var(--line);font-size:22px;line-height:1.45}
+#s6 .ti b{color:var(--teal)}
+#s6 .gr{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:22px 0;border-bottom:2px solid var(--line)}
+#s6 .gr i{width:22px;height:22px;border-radius:50%}
+#s6 .gr .nm{font-size:26px;font-weight:700}
+#s6 .gr .nm small{display:block;font-size:17px;font-weight:400;color:var(--muted)}
+#s6 .gr .ct{font-size:34px;font-weight:700;color:var(--teal)}
+
+/* 7장 */
+#s7 .two{position:absolute;left:88px;top:212px;width:1104px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#s7 .sd{height:350px;padding:26px 30px}
+#s7 .q{font-size:40px;font-weight:700}
+#s7 .hs{margin-top:2px;font-size:19px;color:var(--muted)}
+#s7 .row{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:22px;line-height:1.45;font-weight:700}
+#s7 .row .tagp{margin-top:3px}
+#s7 .quote{margin-top:22px;padding-left:16px;border-left:4px solid #E3C5BD;font-size:21px;line-height:1.5;color:var(--body)}
+
+/* 8장 */
+#s8 .c3{position:absolute;left:88px;top:176px;width:1104px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+#s8 .img{width:100%;height:210px}
+#s8 .dt{margin-top:18px;font-size:18px;font-weight:700;color:var(--teal)}
+#s8 .vb{margin-top:2px;font-size:38px;font-weight:700}
+#s8 .tx{margin-top:10px;font-size:19px;line-height:1.55;color:var(--body)}
+#s8 .tx b{color:var(--ink)}
+
+/* 9장 */
+#s9 .chain{position:absolute;left:88px;top:180px;width:1104px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+#s9 .chain:before{content:'';position:absolute;left:12.5%;right:12.5%;top:62px;height:3px;background:var(--teal-soft)}
+#s9 .nd{position:relative;text-align:center}
+#s9 .ic{width:124px;height:124px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid var(--teal-soft);display:flex;align-items:center;justify-content:center;gap:4px}
+#s9 .ic img{width:58px;height:58px;object-fit:contain}
+#s9 .ic.two img{width:44px;height:44px}
+#s9 .nm{margin-top:16px;font-size:24px;font-weight:700}
+#s9 .ro{margin-top:4px;font-size:17px;color:var(--muted)}
+
+/* 12·13장 */
+.cyc{display:flex;align-items:center;gap:12px}
+.cyc span{flex:1;padding:22px 0;text-align:center;border-radius:6px;background:#F5F7F7;font-size:24px;font-weight:700}
+.cyc span.t{background:var(--teal);color:#fff}
+.cyc i{font-style:normal;font-size:26px;font-weight:700;color:var(--teal)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chips span{padding:20px 0;text-align:center;border-radius:6px;background:var(--tint);font-size:26px;font-weight:700;color:var(--ink)}
+.seg3{position:relative;display:grid;grid-template-columns:repeat(3,170px);height:76px;padding:6px;border-radius:12px;background:#EEF2F3}
+.seg3 b{position:relative;z-index:1;display:grid;place-items:center;font-size:28px}
+.seg3 .ind{position:absolute;left:6px;top:6px;width:170px;height:64px;border-radius:9px;background:#fff;box-shadow:0 2px 8px rgba(22,52,64,.12)}
+.vis .seg3 .ind{animation:seg 6s var(--ease) infinite}
+@keyframes seg{0%,28%{transform:translateX(170px)}33%,61%{transform:translateX(340px)}66%,95%{transform:translateX(0)}100%{transform:translateX(170px)}}
+.games{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px}
+.games div{padding:20px 22px;border-radius:6px;background:#F5F7F7;font-size:20px;font-weight:700;color:#8A989D;min-height:150px}
+.games div b{display:block;font-size:16px;margin-bottom:8px}
+.games div.t{background:var(--teal);color:#fff}
+.teach{display:flex;align-items:center;gap:10px}
+.teach i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--tint);font-style:normal;font-size:15px;font-weight:700;color:var(--teal)}
+.teach .ar{font-size:26px;font-weight:700;color:var(--teal);margin:0 6px}
+.teach img{width:56px;height:56px}
+.teach .end{padding:12px 18px;border-radius:6px;background:var(--teal);color:#fff;font-size:20px;font-weight:700}
+
+/* 16장 */
+#s16 .pipe{position:absolute;left:88px;top:174px;width:1104px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#s16 .pipe div{height:52px;display:grid;place-items:center;background:#EEF2F3;font-size:22px;font-weight:700;color:#8A989D;transition:background .4s,color .4s}
+#s16 .pipe div:first-child{border-radius:6px 0 0 6px}
+#s16 .pipe div:last-child{border-radius:0 6px 6px 0}
+#s16[data-s="1"] .pipe .p1,#s16[data-s="2"] .pipe .p3{background:var(--teal);color:#fff}
+#s16 .sk{position:absolute;top:236px;font-size:20px;font-weight:700;color:var(--teal)}
+#s16 .bub{display:inline-block;margin-bottom:12px;padding:14px 20px;border-radius:14px 14px 14px 4px;background:var(--tint);font-size:23px;font-weight:700}
+#s16 .ck{display:grid;grid-template-columns:44px 1fr;align-items:center;padding:14px 0;border-bottom:2px solid var(--line);font-size:23px;font-weight:700}
+#s16 .ck i{font-style:normal;font-size:24px;color:var(--teal)}
+#s16 .ck.x i{color:#B4472F}
+
+/* 17장 */
+#s17 .vr{display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-bottom:2px solid var(--line)}
+#s17 .vr b{font-size:26px;color:var(--teal)}
+#s17 .vr div{font-size:26px;font-weight:700}
+#s17 .vr small{display:block;margin-top:2px;font-size:17px;font-weight:400;color:var(--muted)}
+#s17 .search{display:flex;align-items:center;gap:12px;height:58px;padding:0 20px;border:2px solid var(--teal-soft);border-radius:999px;font-size:21px;font-weight:700}
+#s17 .search:before{content:'';width:16px;height:16px;border:3px solid var(--teal);border-radius:50%;flex-shrink:0}
+
+/* 19장 */
+#s19 .r{display:grid;grid-template-columns:46px 1fr;padding:18px 0;border-top:2px solid var(--line)}
+#s19 .r b{font-size:30px;color:var(--teal);line-height:1.2}
+#s19 .r div{font-size:24px;font-weight:700;line-height:1.4}
+#s19 .r small{display:block;margin-top:4px;font-size:17px;font-weight:400;color:var(--body)}
+#s19 .hl{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:6px;background:var(--teal);color:#fff;font-size:17px;font-weight:700}
+#s19 .end{z-index:5;background:#fff}
+#s19 .end h2{position:absolute;left:88px;top:250px;margin:0;font-size:68px;line-height:1.28}
+#s19 .end h2 em{font-style:normal;color:var(--teal)}
+
+/* 대본 보기(S 키로 켜고 끔) */
+#script{position:fixed;left:0;right:0;bottom:0;height:38vh;background:#10191D;color:#DDE5E8;padding:14px 32px 24px;overflow:auto;
+  font-family:'학교안심 바른돋움',sans-serif;display:none;border-top:3px solid var(--teal)}
+body.script #script{display:block}
+body.script #viewport{bottom:38vh}
+#script .h{position:sticky;top:-14px;padding:6px 0 10px;background:#10191D;font-size:15px;color:#7FA9AD}
+#script p{margin:0 0 12px;font-size:21px;line-height:1.6;opacity:.35;transition:opacity .3s}
+#script p.cur{opacity:1}
+#script p.cue{font-size:16px;color:#7FC6C9}
+#script p .st{display:inline-block;min-width:54px;margin-right:8px;padding:0 6px;border-radius:4px;background:#22343A;color:#9FC3C6;font-size:14px;text-align:center;vertical-align:2px}
+#script p.cur .st{background:var(--teal);color:#fff}
+#script p.note{font-size:16px;color:#E3B35B}
+/* 화면 아래 안내(발표자만 봄) */
+#hud{position:fixed;left:12px;bottom:10px;font:13px/1.4 '학교안심 바른돋움',sans-serif;color:rgba(255,255,255,.55);pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body class="script">
+<div id="viewport">
+
+<!-- ───────────── 1장 표지 ───────────── -->
+<section class="slide gs" id="s1" data-steps="4" data-no="1">
+  <div class="layer" data-at="0">
+    <img class="cover-ph" src="public/photos/1-1.jpg" alt="전자칠판 앞에서 손을 뻗는 학생의 뒷모습">
+    <div class="cv-k">2026 디지털 기반 혁신 교육혁신 연구회(학교안)</div>
+    <div class="cv-rule"></div>
+    <h1>강릉오성학교<br>AI 하이터치 수업 연구회<br>성과보고</h1>
+    <div class="cv-who">발표 김경민 · 연구회 운영</div>
+    <div class="cv-org">강릉오성학교</div>
+  </div>
+
+  <div class="kicker" data-at="1,2">먼저 보여 드릴 자료</div>
+  <h2 class="title" data-at="1,2">다음 정류장 — 시내버스 하차 벨 연습</h2>
+  <div class="kicker" data-at="3">발표 순서</div>
+  <h2 class="title" data-at="3">오늘 말씀드릴 내용</h2>
+  <div class="rule" data-from="1"></div>
+
+  <div class="area" data-at="1">
+    <div class="demo">
+      <span class="tag">시연 ① 실시간</span>
+      <h3>안내방송을 듣고 하차 벨 누르기</h3>
+      <div class="route"><span>안내방송</span><i>→</i><span>하차 벨</span><i>→</i><span>하차</span></div>
+      <a class="go" href="#" onclick="event.preventDefault();alert('시연 주소를 넣어 주세요. [자료 확인 필요]')"><span class="pulse"></span>다음 정류장 열기</a>
+      <div class="time">약 1분</div>
+    </div>
+  </div>
+
+  <div class="area" data-at="2">
+    <img class="img ln abs" src="public/photos/5-3.jpg" alt="다음 정류장 버스 안 화면" style="left:0;top:8px;width:440px;height:248px">
+    <div class="abs mut" style="left:0;top:270px">다음 정류장 화면</div>
+    <div class="abs" style="left:500px;top:8px;width:604px">
+      <div class="lbl">만든 계기</div>
+      <div class="lead" style="margin-top:12px">현장실습을 다녀온 전공과 학생이<br>시내버스에서 하차 벨을 누르지 못하고<br>주저했습니다.</div>
+      <div class="sub" style="margin-top:30px;padding-top:22px;border-top:2px solid var(--line)">전공과 선생님들이 힘을 모아 만든 <b>시뮬레이션 웹앱</b></div>
+    </div>
+  </div>
+
+  <div class="area" data-at="3">
+    <div class="ag"><b>1</b><span>학생의 어려움에서 출발해, 교사가 AI를 활용해 직접 만든 자료</span></div>
+    <div class="ag"><b>2</b><span>그 자료를 만들어 온 오성학교 선생님들의 1년간의 성장 과정</span></div>
+  </div>
+  <div class="pno" data-from="1">1</div>
+</section>
+
+<!-- ───────────── 2장 ───────────── -->
+<section class="slide gs" id="s2" data-steps="4" data-no="2">
+  <div class="kicker">연구 배경</div>
+  <h2 class="title">AI 선도학교 3년 — 2024년부터 2026년까지</h2>
+  <div class="rule"></div>
+  <div class="tl">
+    <div class="c">
+      <div class="y">2024</div><div class="tp">정보교육 · 에듀테크</div>
+      <div class="d" data-from="1">
+        <ul><li>피지컬 로봇·블록코딩 교구로 컴퓨팅 사고력</li><li>외부 강사·보조강사·특수교사 세 사람이 함께 수업</li><li>캔바·투닝·패들렛 활용</li></ul>
+        <div class="iss"><b>남은 문제</b>학생의 실질적인 변화로 이어지기 어려움 · 배울 내용보다 도구 기능 익히기에 더 많은 힘<br>“에듀테크를 굳이 써야 할까?”</div>
+      </div>
+    </div>
+    <div class="c">
+      <div class="y">2025</div><div class="tp">키오스크 디지털 리터러시</div>
+      <div class="d" data-from="2">
+        <ul><li>전교생이 참여한 ‘키오스크 탐험대’</li><li>교내 집중교육 → 지역 가게 현장실습</li><li>교사·학생 만족도 높음, ‘살아 있는 교육’</li></ul>
+        <div class="iss"><b>남은 문제</b>선도학교가 요구하는 컴퓨팅 사고력 교육과 거리 · 교육과학정보원 평가에서 낮은 점수</div>
+      </div>
+    </div>
+    <div class="c">
+      <div class="y">2026</div><div class="tp">다시 묻다</div>
+      <div class="d" data-from="3">
+        <div class="q26">특수학교에서 AI는 어떻게 쓰이고, 또 어떻게 가르쳐야 할까?</div>
+      </div>
+    </div>
+  </div>
+  <div class="pno">2</div>
+</section>
+
+<!-- ───────────── 3장 ───────────── -->
+<section class="slide gs" id="s3" data-steps="4" data-no="3">
+  <div class="kicker">연구 방향</div>
+  <h2 class="title">사용하는 AI에서 만드는 AI로</h2>
+  <div class="rule"></div>
+  <div class="top"><span class="pill g">사용하는 AI</span><span class="ar">→</span><span class="pill t">만드는 AI</span><span class="sub" style="margin-left:14px">특수교사가 주도하는 전환</span></div>
+
+  <div class="abs" data-at="1" style="left:88px;top:282px;width:1104px;height:300px">
+    <div class="abs" style="left:0;top:0;width:560px">
+      <div class="lbl">교실에서 학생이</div>
+      <div class="qrow">어떤 설명에 반응하는지</div>
+      <div class="qrow">어느 순간에 어려움을 겪는지</div>
+      <div class="qrow">어떤 도움이 있어야 참여할 수 있는지</div>
+    </div>
+    <div class="abs" style="left:620px;top:0;width:484px;height:270px;padding:34px 36px;background:var(--tint);border-radius:6px">
+      <div class="lead">그 학급의 특수교사가<br>가장 잘 압니다</div>
+      <div class="sub" style="margin-top:22px">학생에 대한 이해 + 수업의 전문성<br>= <b class="em">특수교사의 도메인 지식</b></div>
+    </div>
+  </div>
+
+  <div class="abs flow" data-from="2" style="left:88px;top:300px;width:1104px">
+    <div class="fb"><span class="k">학생을 아는 교사</span>도메인 지식</div>
+    <div class="ar">+</div>
+    <div class="fb"><span class="k">도구</span>AI의 도움</div>
+    <div class="ar">→</div>
+    <div class="fb t" style="flex:1.5"><span class="k">직접 만든다</span>개별화되고 보편적으로 설계된 수업자료</div>
+    <div class="ar">→</div>
+    <div class="fb"><span class="k">기대한 변화</span>교실의 변화,<br>학생의 변화</div>
+  </div>
+  <div class="band" data-from="3">한 교실에 머물지 않고 학교 전체가 함께 성장하도록 <small>→</small> 학교안 AI 연구회</div>
+  <div class="pno">3</div>
+</section>
+
+<!-- ───────────── 4장 ───────────── -->
+<section class="slide gs" id="s4" data-steps="4" data-no="4">
+  <div class="kicker">1년의 성과</div>
+  <h2 class="title">수업 · 업무 · 문화, 세 가지 성과</h2>
+  <div class="rule"></div>
+  <div class="c3">
+    <div class="c"><div class="n">첫째</div><div class="w">수업</div>
+      <div class="d" data-from="1"><div class="ds">학생의 어려움에 맞춘 개별화 수업자료를 AI로 직접 프로그래밍</div>
+        <div class="ex">오늘 보여 드릴 사례<br><span>아침교실</span><span>한글쓰기</span><span>독도경비대</span><span>CANE DO</span></div></div></div>
+    <div class="c"><div class="n">둘째</div><div class="w">업무</div>
+      <div class="d" data-from="2"><div class="ds">학교 전체의 문제와 업무가 막히는 병목을 찾아 해결하는 시스템</div>
+        <div class="ex">오늘 보여 드릴 사례<br><span>온라인 교무실</span><span>방문자 관리</span></div></div></div>
+    <div class="c"><div class="n">셋째</div><div class="w">문화</div>
+      <div class="d" data-from="3"><div class="ds">교사 개인의 노하우를 학교의 절차와 시스템으로, 학교 밖으로 공유</div>
+        <div class="ex">오늘 보여 드릴 사례<br><span>공통 스킬</span><span>교육자료 누리집</span></div></div></div>
+  </div>
+  <div class="pno">4</div>
+</section>
+
+<!-- ───────────── 5장 ───────────── -->
+<section class="slide gs" id="s5" data-steps="3" data-no="5">
+  <div class="kicker">과정 ① 3월</div>
+  <h2 class="title">태블릿 사용교육 — 나눠 주기 전에 약속부터</h2>
+  <div class="rule"></div>
+  <div class="abs" style="left:88px;top:180px;width:500px">
+    <div class="lead" style="font-size:26px">좋은 자료가 있어도 태블릿을 장난감으로 여기면 수업이 되지 않습니다.</div>
+    <div style="display:flex;gap:44px;margin-top:34px">
+      <div><div class="big-n">2<small>주</small></div><div class="sub" style="margin-top:8px">태블릿 사용교육<br>집중 주간</div></div>
+      <div><div class="big-n">25<small>개</small></div><div class="sub" style="margin-top:8px">모든 학급<br>새 학기 가장 먼저</div></div>
+    </div>
+    <div class="lead" data-from="1" style="margin-top:34px;font-size:26px">태블릿은 장난감이 아니라<br><em>수업의 도구</em></div>
+  </div>
+  <img class="img abs" data-at="0" src="public/photos/4-3.jpg" alt="태블릿으로 수업하는 학생의 손" style="left:640px;top:180px;width:552px;height:380px">
+  <div class="abs" data-from="1" style="left:640px;top:180px;width:552px">
+    <img class="img ln" src="public/photos/8-1.jpg" alt="강릉오성학교 태블릿 6가지 약속" style="width:552px;height:300px">
+    <div class="sub" style="margin-top:14px"><b>강릉오성학교 태블릿 6가지 약속</b><br>나눠 주기 전에 사용법부터 배우고 함께 다짐</div>
+  </div>
+  <div class="band" data-from="2">서두르지 않았습니다 <small>어떤 학급은 3월 한 달 동안 나눠 주지 않고, 충분히 받아들일 때까지 기다렸습니다</small></div>
+  <div class="pno">5</div>
+</section>
+
+<!-- ───────────── 6장 ───────────── -->
+<section class="slide gs" id="s6" data-steps="4" data-no="6">
+  <div class="kicker">과정 ② 3~5월</div>
+  <h2 class="title">19명의 교사, 3개의 분과</h2>
+  <div class="rule"></div>
+  <div class="abs" style="left:88px;top:182px;width:400px">
+    <div class="big-n" style="font-size:104px">19<small>명</small></div>
+    <div class="sub" style="margin-top:10px">3월 모집에 신청한 선생님<br>기간제 교원 제외 참여율 <b>70%</b></div>
+    <div class="d19"><i></i><i></i><i></i><i></i><i></i><i></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i></div>
+  </div>
+
+  <div class="abs" data-at="0,1" style="left:540px;top:176px;width:652px">
+    <div class="ti"><b>3월 중순</b><span>연구회 모집 설명회 · 19명 신청</span></div>
+    <div class="ti" data-from="1"><b>4.29</b><span>공식 발족 · 첫 자체 연수 ‘바이브 코딩 기초’</span></div>
+    <div class="ti" data-from="1"><b>5월</b><span>Google AI Studio와 Netlify 연결 — 코드 확인, 내 자료에 이미지 넣어 배포</span></div>
+  </div>
+
+  <div class="abs" data-at="2" style="left:540px;top:176px;width:652px">
+    <div class="gr"><i style="background:var(--teal)"></i><div class="nm">초등교육분과<small>초등</small></div><div class="ct">6명</div></div>
+    <div class="gr"><i style="background:#4FA3A6"></i><div class="nm">교과·게임분과<small>중학부 · 체육전담</small></div><div class="ct">6명</div></div>
+    <div class="gr"><i style="background:#A9D1D2"></i><div class="nm">진로·전환분과<small>고등부 · 전공과</small></div><div class="ct">7명</div></div>
+    <div class="sub" style="margin-top:18px">분과마다 분과장 1명 · 선도교사 역할</div>
+  </div>
+
+  <div class="abs" data-at="3" style="left:540px;top:180px;width:652px">
+    <img class="img" src="public/photos/4-1.jpg" alt="연구회 자체 연수 장면(뒷모습)" style="width:652px;height:270px">
+    <div class="lead" style="margin-top:20px">모든 연수의 강사는 <em>연구회 교사</em>였습니다</div>
+    <div class="sub" style="margin-top:6px">먼저 배운 동료가 다음 동료를 가르쳤습니다</div>
+  </div>
+  <div class="pno">6</div>
+</section>
+
+<!-- ───────────── 7장 ───────────── -->
+<section class="slide gs" id="s7" data-steps="4" data-no="7">
+  <div class="kicker">어려움</div>
+  <h2 class="title">AI 활용의 두 흐름 — ‘딸깍’과 ‘한 땀 한 땀’</h2>
+  <div class="rule"></div>
+  <div class="abs sub" style="left:88px;top:164px">처음부터 잘된 것은 아니었습니다.</div>
+  <div class="two">
+    <div class="sd soft"><div class="q">‘딸깍’</div><div class="hs">빠른 효율을 좇는 흐름</div>
+      <div data-from="1">
+        <div class="row"><span class="tagp r">어려움</span><span>결과물의 완성도가 낮아, 학생의 배움을 이끌어 내기 어려움</span></div>
+        <div class="quote">“이만큼 손이 간다면, 기존 수업을 두고 굳이 AI로 만들어야 할까?”</div>
+      </div></div>
+    <div class="sd soft"><div class="q">‘한 땀 한 땀’</div><div class="hs">정성껏 만들어 가는 흐름</div>
+      <div data-from="2">
+        <div class="row"><span class="tagp">좋은 점</span><span>결과물에 만족 · 학생의 긍정적인 변화</span></div>
+        <div class="row"><span class="tagp r">어려움</span><span>끝없는 디버깅과 피로감</span></div>
+      </div></div>
+  </div>
+  <div class="band" data-from="3">그래서 <small>→</small> 효율과 완성도를 함께 잡는 AI 기술 <small>+</small> 분과마다 실시간 소통 창구</div>
+  <div class="pno">7</div>
+</section>
+
+<!-- ───────────── 8장 ───────────── -->
+<section class="slide gs" id="s8" data-steps="3" data-no="8">
+  <div class="kicker">과정 ③ 1학기</div>
+  <h2 class="title">1학기 — 함께 배우고, 고치고, 나누다</h2>
+  <div class="rule"></div>
+  <div class="c3">
+    <div data-from="0"><img class="img" src="public/photos/3-1.jpg" alt="전 교직원 자체 연수 장면">
+      <div class="dt">5.20</div><div class="vb">배우다</div>
+      <div class="tx">초등교육분과장의 전 교직원 자체 연수<br><b>‘노션을 활용한 효과적인 학급경영’</b><br>연구회 연수·협의·자료를 노션에 기록</div></div>
+    <div data-from="1"><img class="img" src="public/photos/10-1.jpg" alt="분과 협의 장면(얼굴 흐림)">
+      <div class="dt">6월</div><div class="vb">고치다</div>
+      <div class="tx">분과장이 이끄는 분과 협의회<br>막힌 점을 꺼내 놓고<br>노하우와 피드백을 나눔</div></div>
+    <div data-from="2"><img class="img" src="public/photos/3-2.jpg" alt="수업 실천 공유회 장면">
+      <div class="dt">7.6</div><div class="vb">나누다</div>
+      <div class="tx">1학기 수업 실천 공유회 · <b>16명 발표</b><br>직접 만든 교육자료 시연<br>다섯별 피드백으로 실시간 별점과 의견</div></div>
+  </div>
+  <div class="pno">8</div>
+</section>
+
+<!-- ───────────── 9장 ───────────── -->
+<section class="slide gs" id="s9" data-steps="2" data-no="9">
+  <div class="kicker">과정 ④ 2학기</div>
+  <h2 class="title">2학기 — 19명 전원의 코딩 AI 에이전트 환경</h2>
+  <div class="rule"></div>
+  <div class="chain">
+    <div class="nd" data-from="0"><div class="ic two"><img src="public/icons/claude.png" alt="Claude"><img src="public/icons/codex.png" alt="Codex"></div><div class="nm">클로드 코드 · 코덱스</div><div class="ro">코드를 쓰는 AI 에이전트</div></div>
+    <div class="nd" data-from="0" style="transition-delay:.15s"><div class="ic"><img src="public/icons/github.png" alt="GitHub"></div><div class="nm">깃허브</div><div class="ro">코드 저장 · 협업</div></div>
+    <div class="nd" data-from="0" style="transition-delay:.3s"><div class="ic"><img src="public/icons/supabase.png" alt="Supabase"></div><div class="nm">슈파베이스</div><div class="ro">데이터 저장</div></div>
+    <div class="nd" data-from="0" style="transition-delay:.45s"><div class="ic"><img src="public/icons/vercel.png" alt="Vercel"></div><div class="nm">버셀</div><div class="ro">웹으로 배포</div></div>
+  </div>
+  <div class="abs" style="left:88px;top:400px;width:1104px;display:flex;justify-content:space-between;align-items:center;padding:24px 32px;background:var(--tint);border-radius:6px">
+    <div class="lead" style="font-size:26px">하나로 연결해 개발 과정을 자동화하고<br>교육자료를 더 정교하게 고도화</div>
+    <div style="text-align:right"><div class="big-n" style="font-size:60px">19<small>명 전원</small></div><div class="sub">10월 자체 줌 연수</div></div>
+  </div>
+  <div class="band" data-from="1">두 갈래의 어려움을 함께 풀기 위한 선택 <small>빠르지만 얕은 자료 · 정성스럽지만 지치는 과정</small></div>
+  <div class="pno">9</div>
+</section>
+
+<!-- ───────────── 10장 ───────────── -->
+<section class="slide gs" id="s10" data-steps="3" data-no="10">
+  <div class="kicker">과정 ⑤ 2학기</div>
+  <h2 class="title">함께 설계한 수업, 두 번째 공유회</h2>
+  <div class="rule"></div>
+  <div class="abs flow" style="left:88px;top:180px;width:1104px">
+    <div class="fb"><span class="k">9월</span>동료장학 수업 공동 설계<span class="s">내 자료가 수업에서 할 역할을 함께 검토</span></div>
+    <div class="ar">→</div>
+    <div class="fb"><span class="k">실천 후</span>활동 보고서로 기록<span class="s">11월 공유회 준비의 바탕</span></div>
+    <div class="ar">→</div>
+    <div class="fb t"><span class="k">11.2</span>2학기 수업 실천 공유회<span class="s">13명 발표</span></div>
+  </div>
+  <img class="img abs" src="public/photos/4-4.jpg" alt="수업 실천 공유회 장면" style="left:88px;top:340px;width:520px;height:226px">
+  <div class="abs stat2" data-from="1" style="left:660px;top:350px;width:532px">
+    <div class="big-n">12<small>/12</small></div>
+    <div><div class="t">수업을 함께 설계하고 사례를 나눈 것이 내 수업을 바꾸는 데 도움</div><div class="w">설문에 응답한 연구회 교사</div><div class="dots" data-n="12" data-fill="12"></div></div>
+  </div>
+  <div class="band" data-from="2">지금부터 연구회의 결과물을 직접 보여 드리겠습니다 <small>→ 사례와 시연</small></div>
+  <div class="pno">10</div>
+</section>
+
+<!-- ───────────── 11장 ───────────── -->
+<section class="slide" id="s11" data-steps="5" data-no="11">
+  <div class="kicker">수업 사례 1</div>
+  <h2 class="title">아침교실 — 출석부터 일과까지 한 화면에서</h2>
+  <div class="rule"></div>
+
+  <div class="rail">
+    <div class="st" data-at="0,1"><span class="dot"></span><div class="lab">개발 배경</div><div class="txt">아침 활동이 쌓이지 않고<br>흩어져 있음</div></div>
+    <div class="st" data-at="1,2,3"><span class="dot"></span><div class="lab">만든 자료</div><div class="txt">하나로 잇고<br>기록으로 남기는 아침교실</div></div>
+    <div class="st" data-at="4"><span class="dot"></span><div class="lab">결과</div><div class="txt">학생이 달력에서<br>오늘 날짜를 찾게 됨</div></div>
+  </div>
+
+  <div class="stage">
+    <!-- 0~1: 매일 반복되는 배움 → 기록이 쌓이는 아침교실 -->
+    <div class="pane" data-at="0,1" id="p-week">
+      <div class="claim" id="wk-claim"></div>
+      <div class="claim-sub" id="wk-sub"></div>
+      <div class="week" id="wk"><div class="col"><div class="day">월요일</div><div class="acts"><span class="cell">출석</span><span class="cell">컨디션</span><span class="cell">우유</span><span class="cell">날짜</span><span class="cell">날씨</span><span class="cell">시간표</span><span class="cell">점심 메뉴</span></div><div class="gone-tag">남지 않음</div><div class="stamp">✓ 기록됨</div></div><div class="col"><div class="day">화요일</div><div class="acts"><span class="cell">출석</span><span class="cell">컨디션</span><span class="cell">우유</span><span class="cell">날짜</span><span class="cell">날씨</span><span class="cell">시간표</span><span class="cell">점심 메뉴</span></div><div class="gone-tag">남지 않음</div><div class="stamp">✓ 기록됨</div></div><div class="col"><div class="day">수요일</div><div class="acts"><span class="cell">출석</span><span class="cell">컨디션</span><span class="cell">우유</span><span class="cell">날짜</span><span class="cell">날씨</span><span class="cell">시간표</span><span class="cell">점심 메뉴</span></div><div class="gone-tag">남지 않음</div><div class="stamp">✓ 기록됨</div></div><div class="col"><div class="day">목요일</div><div class="acts"><span class="cell">출석</span><span class="cell">컨디션</span><span class="cell">우유</span><span class="cell">날짜</span><span class="cell">날씨</span><span class="cell">시간표</span><span class="cell">점심 메뉴</span></div><div class="gone-tag">남지 않음</div><div class="stamp">✓ 기록됨</div></div><div class="col today"><div class="day">금요일</div><div class="acts"><span class="cell">출석</span><span class="cell">컨디션</span><span class="cell">우유</span><span class="cell">날짜</span><span class="cell">날씨</span><span class="cell">시간표</span><span class="cell">점심 메뉴</span></div><div class="stamp">✓ 기록됨</div></div></div>
+      <div class="bottomline" id="wk-line"></div>
+    </div>
+
+    <!-- 2: 실시간 시연 -->
+    <div class="pane" data-at="2">
+      <div class="demo">
+        <span class="tag">시연 ② 실시간</span>
+        <h3>출석부터 일과까지 진행하기</h3>
+        <div class="route"><span>출석</span><i>→</i><span>날짜</span><i>→</i><span>날씨</span><i>→</i><span>일과</span><i>→</i><span>종합활동지</span></div>
+        <a class="go" href="#" data-demo="아침교실 시연 주소" onclick="event.preventDefault();alert('시연 주소를 넣어 주세요. [자료 확인 필요]')"><span class="pulse"></span>아침교실 열기</a>
+        <div class="time">약 1분 30초 · 실명 없는 시연용 학급</div>
+      </div>
+    </div>
+
+    <!-- 3: 세 수준 종합활동지 -->
+    <div class="pane" data-at="3">
+      <div class="sheets">
+        <div class="sheet lv1" style="--r:-1.2deg"><span class="lv">쉬움</span>
+          <div class="how">색칠해요</div><div class="q">오늘은 몇 월 며칠일까요?</div>
+          <div class="big"><b>12</b>월<br><b>6</b>일</div>
+          <div class="palette"><i style="background:#F6C445"></i><i style="background:#F08A5D"></i><i style="background:#5DB7DE"></i><i style="background:#7BC67E"></i></div>
+        </div>
+        <div class="sheet lv2"><span class="lv">보통</span>
+          <div class="how">따라 써요</div><div class="q">흐린 글자를 따라 써 보세요</div>
+          <div class="big"><b>12</b>월<br>6일</div>
+          <div class="pencil">✎ 따라 쓰기</div>
+        </div>
+        <div class="sheet lv3" style="--r:1.2deg"><span class="lv">도전</span>
+          <div class="how">스스로 써요</div><div class="q">오늘의 날짜와 요일을 써 보세요</div>
+          <div class="blank"><u></u>월</div><div class="blank"><u></u>일</div><div class="blank"><u></u>요일</div>
+        </div>
+      </div>
+      <div class="udl">같은 내용을 학생 수준에 맞춰 세 가지 활동지로 <strong>개별화</strong><strong>보편적 학습설계(UDL)</strong></div>
+    </div>
+
+    <!-- 4: 관찰한 변화 -->
+    <div class="pane" data-at="4">
+      <div class="change">
+        <img src="public/photos/5-2.jpg" alt="달력에서 날짜를 누르는 학생(얼굴 흐림)">
+        <blockquote>
+          <div class="q1">1년 동안 매일 반복한 결과</div>
+          <div class="q2">날짜를 모르던 학생이<br>달력에서 <em>오늘의 월과 요일</em>을<br>찾습니다.</div>
+          <div class="rec"><b>●</b> 모든 아침 활동은 자동으로 기록되고 관리됩니다.</div>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+  <div class="pno">11</div>
+</section>
+
+<!-- ───────────── 12장 ───────────── -->
+<section class="slide gs" id="s12" data-steps="5" data-no="12">
+  <div class="kicker">수업 사례 2</div>
+  <h2 class="title">한글쓰기에서 두근두근 한글쓰기로</h2>
+  <div class="rule"></div>
+
+  <div class="area" data-at="0">
+    <div class="abs" style="left:0;top:6px;width:500px">
+      <div class="lbl">누구를 위해</div>
+      <div class="lead" style="margin-top:12px">초등학교 4학년,<br>글은 잘 쓰지만 네모 칸에 맞춰<br>쓰기를 힘들어하는 학생</div>
+      <div class="sub" style="margin-top:30px;padding-top:22px;border-top:2px solid var(--line)">→ 글자의 자리부터 익히는 <b class="em">한글쓰기</b></div>
+    </div>
+    <img class="img ln abs" src="public/photos/5-5.jpg" alt="한글쓰기 화면 — 글자 바르게 쓰기" style="left:552px;top:6px;width:552px;height:342px">
+  </div>
+
+  <div class="area" data-at="1">
+    <div class="rec" style="left:0;top:0;width:800px;height:450px"><img class="poster" src="public/photos/5-5.jpg" alt=""><span class="cap">녹화 ③-1</span><span class="play"></span><span class="ft">영상 파일 넣을 자리 · [자료 확인 필요]</span></div>
+    <div class="side-note"><div class="lbl">약 20초</div><div class="nm">한글쓰기</div><div class="sub">글자의 자리부터 익히기</div></div>
+  </div>
+
+  <div class="area" data-at="2">
+    <div class="rec" style="left:0;top:0;width:800px;height:450px"><span class="cap">녹화 ③-2</span><span class="play"></span><span class="ft">영상 파일 넣을 자리 · [자료 확인 필요]</span></div>
+    <div class="side-note"><div class="lbl">약 20초</div><div class="nm">두근두근<br>한글쓰기</div><div class="sub">학생이 쓴 글자를 판독하는 엔진을 고도화해 정확한 피드백</div></div>
+  </div>
+
+  <div class="area" data-at="3">
+    <div class="lbl">쓰기 이전 단계부터 단어 쓰기까지, 단계를 밟아 반복</div>
+    <div class="cyc" style="margin-top:22px"><span>시범 보기</span><i>→</i><span>연습</span><i>→</i><span class="t">피드백</span><i>→</i><span>다시 연습</span><i>→</i><span>보상</span></div>
+    <div class="lead" style="margin-top:56px">학생이 쓴 글자에 정확한 피드백을 주어<br><em>100점</em>에 이를 때까지 스스로 연습합니다</div>
+    <div class="sub" style="margin-top:14px">쓰기 학습 동기를 자극 · 지금도 개발을 이어 가는 중</div>
+  </div>
+
+  <div class="area" data-at="4">
+    <div class="abs" style="left:0;top:0;width:560px">
+      <div class="lbl">태블릿 화면에서 익힌 것을 실제 활동으로</div>
+      <div class="chips" style="margin-top:18px"><span>농구</span><span>축구</span><span>보치아</span><span>태양계</span><span>콜라주</span><span>강강술래</span></div>
+    </div>
+    <div class="abs stat2" style="left:620px;top:30px;width:484px;grid-template-columns:1fr">
+      <div class="big-n">21<small>/24</small></div>
+      <div><div class="t">교사가 만든 자료로 수업할 때 학생 참여가 늘었다</div><div class="w">설문에 응답한 교사</div><div class="dots" data-n="24" data-fill="21"></div></div>
+    </div>
+  </div>
+  <div class="pno">12</div>
+</section>
+
+<!-- ───────────── 13장 ───────────── -->
+<section class="slide gs" id="s13" data-steps="5" data-no="13">
+  <div class="kicker">수업 사례 3 · 협업 자료</div>
+  <h2 class="title">독도경비대 — 교사 5명이 함께 만든 독도 교육자료</h2>
+  <div class="rule"></div>
+
+  <div class="area" data-at="0">
+    <div class="abs" style="left:0;top:6px;width:520px">
+      <div class="lbl">독도의 날 계기교육 자료</div>
+      <div class="lead" style="margin-top:12px;font-size:28px">오성학교를 넘어,<br>학교 밖 학생들도 함께 쓰는 자료</div>
+      <div class="teach" style="margin-top:40px"><i>교사</i><i>교사</i><i>교사</i><i>교사</i><i>교사</i><span class="ar">→</span><img src="public/icons/github.png" alt="GitHub"></div>
+      <div class="sub" style="margin-top:16px">깃허브에서 각자 맡은 게임을 만들고 하나로 합침</div>
+    </div>
+    <img class="img abs" src="public/photos/6-1.jpg" alt="독도경비대 시작 화면" style="left:560px;top:6px;width:544px;height:262px">
+  </div>
+
+  <div class="area" data-at="1">
+    <div class="rec" style="left:0;top:0;width:800px;height:450px"><img class="poster" src="public/photos/6-1.jpg" alt=""><span class="cap">녹화 ④</span><span class="play"></span><span class="ft">영상 파일 넣을 자리 · [자료 확인 필요]</span></div>
+    <div class="side-note"><div class="lbl">인트로 영상 → 첫 게임</div><div class="nm">울릉도에서<br>독도까지 항해</div></div>
+  </div>
+
+  <div class="area" data-at="2">
+    <div class="lead" style="font-size:28px">학급 전체가 힘을 합쳐야 완성하는 미션</div>
+    <div class="games" style="margin-top:24px">
+      <div class="t"><b>게임 1</b>울릉도에서 동남쪽으로 87km, 독도를 찾아 항해</div>
+      <div><b>게임 2</b></div><div><b>게임 3</b></div><div><b>게임 4</b></div>
+    </div>
+    <div class="sub" style="margin-top:26px">네 게임을 마치면 → 위기에 빠진 독도를 구하고, <b>모두가 독도경비대</b>가 되어 독도를 아끼는 마음을 키웁니다</div>
+  </div>
+
+  <div class="area" data-at="3">
+    <div class="lbl">난이도</div>
+    <div class="seg3" style="margin-top:14px"><span class="ind"></span><b>쉬움</b><b>보통</b><b>도전</b></div>
+    <div class="lead" style="margin-top:44px">게임 중간에도 바로 바꿀 수 있습니다</div>
+    <div class="sub" style="margin-top:8px">손 조작이 어려운 학생도, 도전이 필요한 학생도 한 반에서 함께</div>
+  </div>
+
+  <div class="area" data-at="4">
+    <div class="sub">도내 특수학교에 공유 → 전국으로</div>
+    <div class="big-n" style="margin-top:20px;font-size:120px"><small style="font-size:40px;margin:0 8px 0 0">약</small><span class="count" data-to="3500" data-sep="1">0</span><small style="font-size:44px">명</small></div>
+    <div class="lead" style="margin-top:18px">전국 특수교육대상학생이 참여</div>
+    <img class="img abs" src="public/photos/6-1.jpg" alt="독도경비대 시작 화면" style="left:600px;top:20px;width:504px;height:243px">
+  </div>
+  <div class="pno">13</div>
+</section>
+
+<!-- ───────────── 14장 ───────────── -->
+<section class="slide gs" id="s14" data-steps="3" data-no="14">
+  <div class="kicker">수업 사례 4 · 협업 자료</div>
+  <h2 class="title">CANE DO — 일반 초등학생을 위한 장애이해교육</h2>
+  <div class="rule"></div>
+
+  <div class="area" data-at="0">
+    <div class="abs" style="left:0;top:6px;width:500px">
+      <div class="lbl">이야기형 게임</div>
+      <div class="lead" style="margin-top:10px;font-size:25px">케인두 마을에서 세종대왕이나 헬렌 켈러가 집으로 돌아가도록 길을 안내합니다</div>
+      <div class="sub" style="margin-top:22px">미션을 하며 시각장애인에게 필요한 도움을 익힘</div>
+      <div class="chips" style="margin-top:14px;grid-template-columns:1fr 1fr 1fr"><span style="font-size:20px">블록코딩<br>길 안내</span><span style="font-size:20px">장애이해<br>퀴즈</span><span style="font-size:20px">점자<br>맞히기</span></div>
+      <div class="mut" style="margin-top:8px">등 4가지 미션</div>
+    </div>
+    <img class="img abs" src="public/photos/6-2.jpg" alt="CANE DO 게임 화면" style="left:552px;top:6px;width:552px;height:266px">
+  </div>
+
+  <div class="area" data-at="1">
+    <div class="demo">
+      <span class="tag">시연 ⑤ 실시간</span>
+      <h3>이름을 점자로 쓰기</h3>
+      <div class="route"><span>미리 입력한 ‘강릉’</span><i>→</i><span>점자로 쓰기</span></div>
+      <a class="go" href="#" onclick="event.preventDefault();alert('시연 주소를 넣어 주세요. [자료 확인 필요]')"><span class="pulse"></span>CANE DO 열기</a>
+      <div class="time">약 40초</div>
+    </div>
+  </div>
+
+  <div class="area" data-at="2">
+    <div class="abs" style="left:0;top:10px;width:520px">
+      <div class="sub">한글 점자의 날, 전국 초등학교에 공유</div>
+      <div class="big-n" style="margin-top:14px;font-size:110px"><span class="count" data-to="30">0</span><small style="font-size:36px">개 이상 학교</small></div>
+      <div class="lead" style="margin-top:14px;font-size:26px">이 자료로 장애이해교육을 했습니다</div>
+    </div>
+    <div class="abs" style="left:600px;top:10px;width:504px;padding:32px 34px;background:var(--tint);border-radius:6px">
+      <div class="lbl">함께 만드는 것의 힘</div>
+      <div class="lead" style="margin-top:10px;font-size:26px">특수교사 5명의 전문성 + AI 도구</div>
+      <div class="sub" style="margin-top:12px">혼자서는 흉내 내기 어려운 완성도</div>
+    </div>
+  </div>
+  <div class="pno">14</div>
+</section>
+
+<!-- ───────────── 15장 ───────────── -->
+<section class="slide gs" id="s15" data-steps="4" data-no="15">
+  <div class="kicker">업무 사례</div>
+  <h2 class="title">온라인 교무실 — 방문자 관리 시스템</h2>
+  <div class="rule"></div>
+
+  <div class="area" data-at="0">
+    <img class="img ln abs" src="public/photos/7-1.jpg" alt="강릉오성학교 온라인 교무실 화면" style="left:0;top:6px;width:680px;height:304px">
+    <div class="abs" style="left:730px;top:6px;width:374px">
+      <div class="lbl">둘째, 업무</div>
+      <div class="lead" style="margin-top:10px;font-size:27px">AI로 자료를 만드는 같은 방식이 학교의 업무도 바꿨습니다</div>
+      <div class="sub" style="margin-top:18px">온라인 교무실에서 학사일정과 필요한 정보를 전 교직원이 함께 봅니다</div>
+    </div>
+  </div>
+
+  <div class="area" data-at="1">
+    <div class="lbl">시작은 부장협의회</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px">
+      <div class="soft" style="padding:26px 28px"><span class="tagp r">문제</span><div class="lead" style="margin-top:12px;font-size:25px">외부강사를 관리하고 현황을 파악할 통계가 없음</div></div>
+      <div class="soft" style="padding:26px 28px"><span class="tagp r">문제</span><div class="lead" style="margin-top:12px;font-size:25px">보안관님께 전화·메시지로 알려, 전달되지 않는 방문자도 있음</div></div>
+    </div>
+    <div class="lead" style="margin-top:34px;font-size:27px"><em>→</em> 연구회가 외부 출입자를 등록하고 관리하는 학교 시스템을 만들었습니다</div>
+  </div>
+
+  <div class="area" data-at="2">
+    <div class="rec" style="left:0;top:0;width:640px;height:360px"><img class="poster" src="public/photos/7-2.jpg" alt=""><span class="cap">녹화 ⑥</span><span class="play"></span><span class="ft">방문자 등록과 보안관 화면 · [자료 확인 필요]</span></div>
+    <div class="abs" style="left:690px;top:0;width:414px">
+      <div class="fb">교직원 누구나 방문자 등록</div>
+      <div class="lead em" style="padding:4px 0 4px 24px">↓</div>
+      <div class="fb t">보안관님께 바로 전달</div>
+      <div class="fb" style="margin-top:22px">외부강사로 분류된 방문자</div>
+      <div class="lead em" style="padding:4px 0 4px 24px">↓</div>
+      <div class="fb t">대시보드 — 출입 현황 · 남은 수업 일정</div>
+    </div>
+  </div>
+
+  <div class="area" data-at="3">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+      <div class="stat2" style="grid-template-columns:1fr"><div class="big-n">24<small>/24</small></div><div><div class="t">온라인 교무실로 업무와 자료를 찾기 쉬워졌다</div><div class="dots" data-n="24" data-fill="24"></div></div></div>
+      <div class="stat2" style="grid-template-columns:1fr"><div class="big-n">21<small>/24</small></div><div><div class="t">학교 문제를 해결한 시스템이 실제로 도움이 되었다</div><div class="dots" data-n="24" data-fill="21"></div></div></div>
+    </div>
+    <div class="mut" style="margin-top:10px">설문에 응답한 교사 24명(연구회 참여·비참여 모두)</div>
+    <div class="lead" style="margin-top:40px;padding-top:24px;border-top:2px solid var(--line);font-size:26px">외부 업체가 아니라, 우리 학교가 어떻게 일하는지 아는 <em>교사</em>가 만들었습니다</div>
+  </div>
+  <div class="pno">15</div>
+</section>
+
+<!-- ───────────── 16장 ───────────── -->
+<section class="slide gs" id="s16" data-steps="4" data-no="16">
+  <div class="kicker">문화 사례</div>
+  <h2 class="title">공통 스킬 — 개인의 조심을 학교의 절차로</h2>
+  <div class="rule"></div>
+
+  <div class="area" data-at="0">
+    <div class="lbl">셋째, 문화</div>
+    <div class="lead" style="margin-top:10px">교사가 만든 자료가 많아질수록 걱정도 커졌습니다</div>
+    <div class="chips" style="margin-top:30px"><span>학생의 개인정보</span><span>글꼴·사진의 저작권</span><span>보안</span></div>
+    <div class="sub" style="margin-top:30px">연수도 했지만, 교사 개인에게만 맡기기에는 위험이 너무 크다고 생각했습니다.</div>
+  </div>
+
+  <div class="pipe" data-from="1"><div class="p1">기획</div><div class="p2">제작</div><div class="p3">배포</div></div>
+  <div class="sk" data-from="1" style="left:88px">특수교육 그릴미</div>
+  <div class="sk" data-from="2" style="left:830px">에듀테크앱런치</div>
+
+  <div class="abs" data-at="1" style="left:88px;top:296px;width:1104px">
+    <div class="abs" style="left:0;top:0;width:520px">
+      <div class="mut" style="margin-bottom:10px">AI가 교사에게 묻습니다</div>
+      <div class="bub">어떤 학생을 위한 자료인가요?</div><br>
+      <div class="bub">왜 필요한가요?</div>
+    </div>
+    <div class="abs" style="left:580px;top:0;width:524px">
+      <div class="lead" style="font-size:26px">답하다 보면 막연한 생각이 기획이 됩니다</div>
+      <div class="sub" style="margin-top:14px">개발 범위도 개인정보를 다루지 않는 쪽으로 안내</div>
+    </div>
+  </div>
+
+  <div class="abs" data-at="2" style="left:88px;top:296px;width:1104px">
+    <img class="img ln abs" src="public/photos/8-2.jpg" alt="에듀테크앱런치 — 배포 전 한 번에 점검" style="left:0;top:0;width:500px;height:276px">
+    <div class="abs" style="left:560px;top:0;width:544px">
+      <div class="mut">배포 직전에 한 번에 점검</div>
+      <div class="ck"><i>✓</i>개인정보</div>
+      <div class="ck"><i>✓</i>보안</div>
+      <div class="ck x"><i>✕</i>저작권 — 문제가 있으면 배포를 멈춤</div>
+      <div class="sub" style="margin-top:16px">무엇이 왜 문제인지 차근차근 알려 주어, 점검을 받으며 경각심을 배웁니다</div>
+    </div>
+  </div>
+
+  <div class="abs" data-at="3" style="left:88px;top:296px;width:1104px">
+    <div class="rec" style="left:0;top:0;width:560px;height:315px"><img class="poster" src="public/photos/8-2.jpg" alt=""><span class="cap">녹화 ⑦</span><span class="play"></span><span class="ft">점검 장면 · [자료 확인 필요]</span></div>
+    <div class="abs stat2" style="left:610px;top:10px;width:494px;grid-template-columns:1fr">
+      <div class="big-n">12<small>/12</small></div>
+      <div><div class="t">공통 스킬이 자료 제작에 도움이 되었다</div><div class="w">연구회 참여 응답 교사 전원</div><div class="dots" data-n="12" data-fill="12"></div></div>
+    </div>
+  </div>
+  <div class="pno">16</div>
+</section>
+
+<!-- ───────────── 17장 ───────────── -->
+<section class="slide gs" id="s17" data-steps="2" data-no="17">
+  <div class="kicker">공유</div>
+  <h2 class="title">특수교육 디지털 교육자료 누리집</h2>
+  <div class="rule"></div>
+  <img class="img ln abs" src="public/photos/8-3.jpg" alt="특수교육 디지털 교육자료 누리집 화면" style="left:88px;top:180px;width:540px;height:304px">
+  <div class="abs" style="left:88px;top:512px;width:540px;display:flex;align-items:center;gap:20px">
+    <div class="search" style="flex:1">특수교육 디지털 교육자료 누리집</div>
+    <img src="public/icons/hub-qr.png" alt="누리집 QR 코드" style="width:112px;height:112px">
+  </div>
+  <div class="abs" style="left:680px;top:172px;width:512px">
+    <div class="vr"><b>1</b><div>자료를 나누고<small>특수교사라면 누구나 가져다 쓰고, 올리기</small></div></div>
+    <div class="vr"><b>2</b><div>만드는 법을 배우고<small>연구회 연수자료로 AI 자료 제작 익히기</small></div></div>
+    <div class="vr"><b>3</b><div>함께 만들 동료를 찾다<small>아이디어가 있으면 함께 만들 동료 찾기</small></div></div>
+  </div>
+  <div class="abs stat2" data-from="1" style="left:680px;top:480px;width:512px">
+    <div class="big-n" style="font-size:72px">11<small>/12</small></div>
+    <div><div class="t" style="font-size:19px">연구회에 참여하지 않은 교사도 동료 교사가 만든 자료를 썼다</div><div class="dots" data-n="12" data-fill="11"></div></div>
+  </div>
+  <div class="pno">17</div>
+</section>
+
+<!-- ───────────── 18장 ───────────── -->
+<section class="slide" id="s18" data-steps="3" data-no="18">
+  <div class="kicker">설문 결과</div>
+  <h2 class="title">연구회 참여 교사의 변화 — 3월과 11월 비교</h2>
+  <div class="rule"></div>
+  <div class="meta">2026.11.27 설문 · 응답 <b>24명</b>(연구회 참여 12 · 비참여 12) · 아래 수치는 모두 <b>연구회 참여 교사 12명</b> 기준</div>
+
+  <div class="hero b" data-show="0,1,2">
+    <div class="q">AI를 활용해 수업자료를 직접 만들 수 있다</div>
+    <div class="bars">
+      <div class="grid5"><span><i>1</i></span><span><i>2</i></span><span><i>3</i></span><span><i>4</i></span><span><i>5</i></span></div>
+      <div class="bar-row"><div class="k">3월</div><div class="track"><div class="fill a"><span class="v">1.83</span></div></div></div>
+      <div class="bar-row"><div class="k">현재</div><div class="track"><div class="fill b2"><span class="v">4.42</span></div></div></div>
+    </div>
+    <div class="delta"><div class="n">+<span class="count" data-to="2.58" data-dec="2">0.00</span><span class="u">점</span></div><div class="s">5점 만점, 연구회 참여 교사 12명 평균</div></div>
+  </div>
+
+  <div class="minor b" data-show="1">
+    <div class="mrow"><div class="q">학생에 맞게 자료 수준을 조정할 수 있다</div>
+      <div class="dumb" data-a="2.50" data-b="4.33"><div class="ln"></div><div class="seg"></div><div class="p a"></div><div class="p b2"></div><span class="lb la">2.50</span><span class="lb lb2">4.33</span></div></div>
+    <div class="mrow"><div class="q">AI로 학교와 업무의 문제를 해결할 수 있다</div>
+      <div class="dumb" data-a="2.42" data-b="4.42"><div class="ln"></div><div class="seg"></div><div class="p a"></div><div class="p b2"></div><span class="lb la">2.42</span><span class="lb lb2">4.42</span></div></div>
+  </div>
+
+  <div class="stats b" data-show="2">
+    <div class="stat"><div class="n"><span class="count" data-to="11">0</span><small>/12</small></div>
+      <div><div class="t">수업 준비나 업무 시간이 줄었다</div><div class="waffle" data-n="12" data-fill="11"></div></div></div>
+    <div class="stat"><div class="n"><span class="count" data-to="12">0</span><small>/12</small></div>
+      <div><div class="t">우리 학교는 AI와 디지털 활용을<br>함께 해 나가는 분위기다</div><div class="waffle" data-n="12" data-fill="12"></div></div></div>
+  </div>
+
+  <div class="foot">긍정 응답은 5점 척도의 4~5점. 3월 점수는 회고식 자기평가이며 사전·사후검사가 아니다.</div>
+  <div class="pno">18</div>
+</section>
+
+<!-- ───────────── 19장 ───────────── -->
+<section class="slide gs" id="s19" data-steps="3" data-no="19">
+  <div class="kicker">마무리</div>
+  <h2 class="title">특수학교 AI 활용의 방향과 남은 과제</h2>
+  <div class="rule"></div>
+  <div class="abs" data-from="0" style="left:88px;top:176px;width:520px">
+    <div class="lbl" style="margin-bottom:12px">한 해 동안 정리한 방향</div>
+    <div class="r"><b>1</b><div>AI 활용의 목적은 효율이 아니라 학생</div></div>
+    <div class="r"><b>2</b><div>결정은 학생을 가장 잘 아는 교사가</div></div>
+    <div class="r"><b>3</b><div>안전과 윤리는 개인이 아니라 시스템으로</div></div>
+  </div>
+  <div class="abs" data-from="1" style="left:660px;top:176px;width:532px">
+    <div class="lbl" style="margin-bottom:12px">남은 과제</div>
+    <div class="r"><b>1</b><div>공유와 참여로 기술의 장벽과 격차 줄이기<small>연구회 참여 교사와 비참여 교사 사이의 AI 활용 격차</small></div></div>
+    <div class="r"><b>2</b><div>화면에서 배운 것을 실생활로 일반화하는 교육 모델</div></div>
+    <div class="r"><b>3</b><div>지속 가능하고 성장하는 연구회<small>인사이동에 대비해 학교 밖 연구회로 확장, 신규 회원 모집</small><span class="hl">19명 중 18명, 내년에도 함께</span></div></div>
+  </div>
+  <div class="layer end" data-at="2">
+    <div class="cv-k" style="position:absolute;left:88px;top:170px;font-size:21px;font-weight:700;color:var(--teal)">강릉오성학교 AI 하이터치 수업 연구회</div>
+    <h2>사용하는 AI에서<br><em>만드는 AI로</em></h2>
+    <div class="abs" style="left:88px;top:470px;font-size:30px;font-weight:700;color:var(--body)">감사합니다</div>
+  </div>
+  <div class="pno">19</div>
+</section>
+
+</div>
+<div id="hud"></div>
+<div id="script"></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let si=0, step=0;
+
+function fit(){const vh=document.body.classList.contains('script')?innerHeight*0.62:innerHeight;const s=Math.min(innerWidth/1280,vh/720);slides.forEach(el=>el.style.transform=`scale(${s})`)}
+addEventListener('resize',fit);fit();
+
+const inAt=(el,k)=>el.dataset.at.split(',').map(Number).includes(k);
+
+/* 11장 1·2단계: 한 주의 아침 */
+let wkTimers=[];
+function weekStep(k,entering){
+  const wk=document.getElementById('wk'),line=document.getElementById('wk-line'),
+        claim=document.getElementById('wk-claim'),sub=document.getElementById('wk-sub');
+  wkTimers.forEach(clearTimeout);wkTimers=[];
+  const cells=[...wk.querySelectorAll('.col')];
+  if(k===0){
+    claim.innerHTML='매일 반복되는 아침 시간은 <em>하루의 감각을 익히는 시간</em>입니다';
+    sub.textContent='출석 · 컨디션 · 우유 · 날짜 · 날씨 · 시간표 · 점심 메뉴';
+    wk.classList.remove('saved','gone','show');line.className='bottomline';
+    cells.forEach((c,i)=>{c.style.transitionDelay=(i*250)+'ms'});
+    wkTimers.push(setTimeout(()=>wk.classList.add('show'),300));
+    wkTimers.push(setTimeout(()=>{cells.forEach(c=>c.style.transitionDelay='0ms');wk.classList.add('gone')},2300));
+    wkTimers.push(setTimeout(()=>{line.className='bottomline miss show';line.innerHTML='<b>그런데</b>이 활동들은 쌓이지 않고 흩어져 있었습니다'},2800));
+  }else{
+    claim.innerHTML='그래서 만든 프로그램, <em>아침교실</em>';
+    sub.textContent='하나로 잇고 · 배움으로 연결하고 · 기록으로 남도록';
+    cells.forEach((c,i)=>{c.style.transitionDelay=(i*120)+'ms';c.querySelector('.stamp').style.transitionDelay=(i*120+200)+'ms'});
+    wk.classList.add('show');wk.classList.remove('gone');wk.classList.add('saved');
+    line.className='bottomline ok show';
+    line.innerHTML='지금 오성학교 선생님들이 이 프로그램으로 아침을 맞이합니다<img class="ph" src="public/photos/5-1.jpg" alt="아침교실 화면">';
+  }
+}
+/* 18장: 수치 */
+function countUp(el,on){
+  const to=+el.dataset.to, dec=+(el.dataset.dec||0);
+  const fmt=v=>el.dataset.sep?Math.round(v).toLocaleString('ko-KR'):v.toFixed(dec);
+  if(!on){el.textContent=fmt(0);return}
+  const t0=performance.now(),dur=1100;
+  (function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(f)})(t0);
+}
+const pos=v=>((v-1)/4*100)+'%';
+function dumbbell(el,on){
+  const a=+el.dataset.a,b=+el.dataset.b,pa=el.querySelector('.p.a'),pb=el.querySelector('.p.b2'),seg=el.querySelector('.seg');
+  pa.style.left=pos(a); pb.style.left=on?pos(b):pos(a);
+  seg.style.left=pos(a); seg.style.width=on?`calc(${pos(b)} - ${pos(a)})`:'0';
+  el.querySelector('.la').style.left=pos(a); el.querySelector('.lb2').style.left=on?pos(b):pos(a);
+  el.querySelector('.lb2').style.opacity=on?1:0;
+}
+document.querySelectorAll('.waffle').forEach(w=>{for(let i=0;i<+w.dataset.n;i++)w.appendChild(document.createElement('i'))});
+document.querySelectorAll('.dots').forEach(d=>{for(let i=0;i<+d.dataset.n;i++){const e=document.createElement('i');if(i<+d.dataset.fill)e.className='f';e.style.transitionDelay=(i*30)+'ms';d.appendChild(e)}});
+/* 공통 단계: data-at은 그 단계에만, data-from은 그 단계부터 보인다 */
+function genStep(el){
+  el.querySelectorAll('[data-at],[data-from]').forEach(x=>{
+    const isAt=x.dataset.at!=null, v=isAt?x.dataset.at.split(',').map(Number).includes(step):step>=+x.dataset.from;
+    x.classList.toggle('vis',v); x.classList.toggle('cur',isAt?v:step===+x.dataset.from);
+  });
+  el.querySelectorAll('.count').forEach(c=>{const v=!c.closest('[data-at]:not(.vis),[data-from]:not(.vis)');if(c.dataset.on!==String(v)){countUp(c,v);c.dataset.on=String(v)}});
+}
+function waffle(w,on){[...w.children].forEach((d,i)=>{d.classList.toggle('f',on&&i<+w.dataset.fill);d.style.transitionDelay=on?(i*35)+'ms':'0ms'})}
+
+function render(){
+  slides.forEach((el,i)=>el.classList.toggle('on',i===si));
+  /* 18장을 떠나면 처음 상태로 되돌려, 다시 들어올 때 막대가 자라게 한다 */
+  if(slides[si].id!=='s11')document.getElementById('s11')._wk=null;
+  const s18=document.getElementById('s18');
+  if(slides[si]!==s18){const h=s18.querySelector('.hero');clearTimeout(h._t);h.classList.remove('on-1');s18.querySelectorAll('.count').forEach(c=>{c.dataset.on='false';countUp(c,false)})}
+  slides.forEach((s,i)=>{if(i!==si&&s.classList.contains('gs'))s.querySelectorAll('.count').forEach(c=>{if(c.dataset.on==='true'){c.dataset.on='false';countUp(c,false)}})});
+  const el=slides[si]; el.dataset.s=step;
+  if(el.classList.contains('gs'))genStep(el);
+  if(el.id==='s11'){
+    el.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',inAt(p,step)));
+    el.querySelectorAll('.rail .st').forEach((s,i)=>{
+      const at=s.dataset.at.split(',').map(Number);
+      s.classList.toggle('on',at.includes(step)); s.classList.toggle('done',Math.max(...at)<step);
+    });
+    if(step<=1&&(el._wk!==step)){weekStep(step)}
+    el._wk=step<=1?step:null;
+  }
+  if(el.id==='s18'){
+    el.querySelectorAll('.b').forEach(b=>{
+      const show=b.dataset.show.split(',').map(Number).includes(step);
+      b.style.opacity=show?1:0; b.style.transform=show?'none':'translateY(12px)';
+    });
+    const once=(c,on)=>{if(c.dataset.on!==String(on)){countUp(c,on);c.dataset.on=String(on)}};
+    const hero=el.querySelector('.hero');
+    if(!hero.classList.contains('on-1')){clearTimeout(hero._t);hero._t=setTimeout(()=>{hero.classList.add('on-1');el.querySelectorAll('.hero .count').forEach(c=>once(c,true))},450)}
+    el.querySelectorAll('.dumb').forEach(d=>dumbbell(d,step===1));
+    el.querySelectorAll('.stats .count').forEach(c=>once(c,step===2));
+    el.querySelectorAll('.waffle').forEach(w=>waffle(w,step===2));
+  }
+  document.getElementById('hud').textContent=`${el.dataset.no}장 · 단계 ${step+1}/${el.dataset.steps}   → 다음  ← 이전  S 대본  F 전체 화면`;
+  history.replaceState(null,'',`#${el.dataset.no}.${step}`);
+  renderScript();
+}
+
+/* 확정 대본(content/SLIDE_SCRIPT.md, 2026-12-06)을 단계별로 나눔. [단계 번호, 문단, 종류] */
+const SCRIPT={
+  s11:[
+    [0,'첫째, 수업입니다. 대부분의 사례는 교실에서 찾은 교사와 학생의 어려움에서 출발했습니다.'],
+    [0,'가장 먼저 살펴본 것은 특수학교의 아침 시간과 1교시였습니다. 학생이 등교하면 선생님은 출석을 확인하고 학생의 컨디션을 살핍니다. 학생들은 우유를 마시고, 함께 날짜와 날씨, 시간표, 그날의 점심 메뉴를 확인합니다. 매일 반복되는 일상이지만, 저희는 이 시간이 하루의 감각을 익히는 아주 중요한 의식이라고 보았습니다.'],
+    [0,'그런데 이 활동들은 쌓이지 않고 흩어져 있었습니다.'],
+    [1,'그래서 하나로 잇고, 배움으로 연결하고, 그 과정이 기록으로 남도록 만들었습니다. 그렇게 만든 프로그램이 ‘아침교실’입니다. 지금 오성학교 선생님들은 이 프로그램으로 아침을 맞이하고 계십니다.'],
+    [2,'[시연: 출석부터 일과까지]','cue'],
+    [2,'이렇게 입력한 오늘의 내용은 종합활동지로 바로 만들 수 있습니다.'],
+    [3,'[시연: 종합활동지 세 장을 나란히 보여 준다.]','cue'],
+    [3,'같은 내용이지만, 어떤 학생은 색칠하고, 어떤 학생은 따라 쓰고, 어떤 학생은 스스로 씁니다. 저희 연구회가 목표로 한 개별화와 보편적 학습설계를 이렇게 구현하고자 했습니다.'],
+    [4,'날짜를 모르던 학생은 1년 동안 반복한 끝에, 이제 달력에서 오늘이 몇 월 무슨 요일인지 찾습니다. 그리고 이 모든 활동은 자동으로 기록되고 관리됩니다.'],
+  ],
+  s1:[
+    [0,"안녕하십니까. 강릉오성학교 학교안 연구회인 AI 하이터치 수업 연구회를 운영한 김경민입니다. 반갑습니다."],
+    [0,"본격적인 보고에 앞서, 저희 연구회에서 만든 자료 하나를 먼저 보여드리겠습니다. 시내버스에서 안내방송을 듣고 하차 벨을 누르는 연습을 하는 ‘다음 정류장’이라는 교육자료입니다."],
+    [1,"[시연: 안내방송 → 벨 → 하차]","cue"],
+    [2,"이 자료는 전공과 학생이 현장실습을 다녀온 뒤, 시내버스에서 하차 벨을 누르지 못하고 주저하는 모습을 보고 만들었습니다. 전공과 선생님들이 힘을 모아 만든 시뮬레이션 웹앱입니다."],
+    [3,"오늘은 이처럼 학생의 어려움에서 출발해 교사가 AI를 활용해 직접 만든 자료들, 그리고 그 자료를 만들어 온 오성학교 선생님들의 1년간의 성장 과정을 말씀드리겠습니다."],
+  ],
+  s2:[
+    [0,"먼저 저희 학교가 왜 학교안 연구회를 운영하게 되었는지, 그 배경부터 말씀드리겠습니다."],
+    [0,"강릉오성학교는 2024년부터 올해까지 3년간 AI 선도학교를 운영했습니다."],
+    [1,"첫해인 2024년에는 학교가 보유한 피지컬 로봇과 블록코딩 교구로 컴퓨팅 사고력을 기르는 정보교육에 집중했습니다. 외부 강사, 보조강사, 특수교사 세 사람이 함께 수업했지만, 우리 학생들의 실질적인 변화로 이어지기는 어려웠습니다. 캔바, 투닝, 패들렛 같은 에듀테크도 활용해 보았지만, 학생들은 배울 내용보다 도구의 기능을 익히는 데 더 많은 힘을 써야 했습니다. 당시 선생님들은 ‘에듀테크를 굳이 써야 할까’ 하는 의문과 피로감을 이야기했습니다."],
+    [2,"2025년에는 특수학교에 맞는 AI 선도학교의 방식을 찾기 시작했습니다. 키오스크를 중심으로 한 실생활 디지털 리터러시 교육입니다. 전교생이 참여하는 ‘키오스크 탐험대’ 프로젝트를 운영했고, 교내 집중교육을 마친 학급은 키오스크를 쓰는 지역의 가게를 직접 찾아가 현장실습으로 이어 갔습니다. 수업을 운영한 선생님들과 학생들의 만족도가 매우 높았고, 지역사회로 넓힌 ‘살아 있는 교육’이라는 평가를 받았습니다. 다만 선도학교가 요구하는 컴퓨팅 사고력 교육과는 거리가 있다는 지적을 받았고, 교육과학정보원의 평가에서도 낮은 점수를 받았습니다."],
+    [3,"그래서 올해, 저희는 다시 물었습니다. 특수학교에서 AI는 어떻게 쓰이고, 또 어떻게 가르쳐야 할까."],
+  ],
+  s3:[
+    [0,"그 고민 끝에 저희가 택한 방향은, 특수교사가 주도하는 ‘사용하는 AI에서 만드는 AI로의 전환’이었습니다."],
+    [1,"교실에서 학생이 어떤 설명에 반응하는지, 어느 순간에 어려움을 겪는지, 어떤 도움이 있어야 활동에 참여할 수 있는지는 그 학급의 특수교사가 가장 잘 알고 있습니다. 학생에 대한 이런 이해와 수업의 전문성, 저희는 이것이 바로 특수교사의 도메인 지식이라고 생각했습니다."],
+    [2,"이 도메인 지식을 바탕으로, AI의 도움을 받아 개별화되고 보편적으로 설계된 수업자료를 직접 만드는 길을 택했습니다. 이런 변화가 곧 교실의 변화, 학생의 변화로 이어질 것이라고 믿었습니다."],
+    [3,"그리고 이 노력이 한 교실에 머물지 않고 학교 전체가 함께 성장하도록, 학교안 AI 연구회를 꾸리게 되었습니다."],
+  ],
+  s4:[
+    [0,"1년간 저희 연구회의 성과는 세 가지로 말씀드릴 수 있습니다."],
+    [1,"첫째는 수업입니다. 학생의 어려움에 맞춘 개별화된 수업자료를 AI를 활용해 직접 프로그래밍해 만들었습니다."],
+    [2,"둘째는 업무입니다. 학교 전체가 겪는 문제와 업무가 막히는 병목 지점을 찾아, 이를 해결하는 시스템을 만들어 업무를 효율화했습니다."],
+    [3,"셋째는 문화입니다. 교사 개인의 노하우를 학교 전체의 절차와 시스템으로 남기고, 학교 밖으로 공유하고 나눴습니다."],
+    [3,"이제 이 성과가 만들어진 과정을 말씀드리겠습니다."],
+  ],
+  s5:[
+    [0,"그 과정의 시작은 3월, 태블릿이었습니다."],
+    [0,"좋은 자료가 있어도 학생이 태블릿을 장난감으로 여기면 수업이 되지 않습니다. 그래서 새 학기가 시작되자 가장 먼저, 스물다섯 개 모든 학급을 대상으로 2주간 태블릿 사용교육 집중 주간을 운영했습니다."],
+    [1,"태블릿을 나눠 주기 전에 사용법부터 배우고, 강릉오성학교 태블릿 6가지 약속을 함께 다짐했습니다. 태블릿은 장난감이 아니라 수업의 도구라는 것을 익히는 시간이었습니다."],
+    [2,"서두르지 않았습니다. 어떤 학급은 3월 한 달 동안 태블릿을 나눠 주지 않고, 학생들이 충분히 받아들였다고 판단될 때까지 기다렸습니다. 기술보다 먼저, 쓰는 약속을 만들었습니다."],
+  ],
+  s6:[
+    [0,"3월 중순, 연구회 모집 설명회를 열었고 열아홉 명의 선생님이 신청했습니다. 기간제 교원을 제외하면 70%의 참여율입니다. 선생님들의 열정을 느낄 수 있었지만, 한편으로는 이 많은 인원과 함께 연구회를 잘 꾸려 갈 수 있을지 걱정도 되었습니다."],
+    [1,"4월 29일에는 공식 발족식과 함께 ‘바이브 코딩 기초’를 주제로 첫 자체 연수를 열었습니다. 5월에는 구글 AI 스튜디오와 네트리파이를 연결해, 코드를 확인하고 내 수업자료에 원하는 이미지를 넣어 배포하는 연수를 이어 갔습니다."],
+    [2,"그리고 선생님들의 관심사를 바탕으로 세 분과를 꾸렸습니다. 초등 선생님들의 초등교육분과 여섯 명, 중학부와 체육전담 선생님들의 교과·게임분과 여섯 명, 고등부와 전공과 선생님들의 진로·전환분과 일곱 명입니다. 분과마다 선도교사 역할을 맡을 분과장을 한 명씩 두었습니다."],
+    [3,"한 가지 꼭 말씀드리고 싶은 것은, 모든 연수의 강사가 저희 연구회 교사였다는 점입니다. 먼저 배운 동료가 다음 동료를 가르쳤습니다. 연수를 열 번 듣는 것보다, 한 번 강사가 되어 누군가를 가르치는 것이 훨씬 큰 성장이 되기 때문입니다."],
+  ],
+  s7:[
+    [0,"처음부터 잘된 것은 아니었습니다."],
+    [0,"AI를 활용하는 방식에서 선생님들 사이에 뚜렷한 두 흐름이 나타났습니다. 하나는 말 그대로 ‘딸깍’, 빠른 효율을 좇는 흐름이었고, 다른 하나는 한 땀 한 땀 정성껏 만들어 가는 흐름이었습니다."],
+    [1,"두 흐름은 서로 다른 어려움을 겪었습니다. 효율을 좇은 쪽은 결과물의 완성도가 낮아, 학생들에게 충분한 배움을 이끌어 내기 어려웠습니다. 그러다 보니 ‘이만큼 손이 간다면, 기존 수업을 두고 굳이 AI로 만들어야 할까’ 하는 질문이 나왔습니다."],
+    [2,"반대로 한 땀 한 땀 정성을 들인 쪽은 결과물에 만족했고 학생들의 긍정적인 변화도 보았지만, 끝없는 디버깅과 피로감으로 무척 힘들어했습니다."],
+    [3,"그래서 방법을 바꿨습니다. 효율과 완성도를 함께 잡을 수 있는 AI 기술을 배우기로 했고, 동시에 분과마다 실시간으로 묻고 답할 수 있는 소통 창구를 만들었습니다."],
+  ],
+  s8:[
+    [0,"1학기에는 함께 배우고, 함께 고치고, 함께 나눴습니다."],
+    [0,"5월 20일에는 초등교육분과장 선생님이 전 교직원을 대상으로 ‘노션을 활용한 효과적인 학급경영’ 자체 연수를 열었습니다. 저희 연구회도 노션을 활동 기록의 공간으로 삼아, 연수와 협의, 만든 자료를 차곡차곡 남겼습니다."],
+    [1,"6월에는 분과장이 이끄는 협의회에서 막힌 점을 꺼내 놓고, 서로의 노하우를 나누며 피드백했습니다."],
+    [2,"그리고 7월 6일, 1학기를 결산하는 수업 실천 공유회를 열었습니다. 열여섯 명의 선생님이 자신의 수업을 소개하고 직접 만든 교육자료를 시연했습니다. 이때 저희 연구회가 만든 다섯별 피드백 시스템으로 실시간 별점과 의견을 주고받으며, 서로의 성과를 나누는 자리의 의미를 더 크게 살렸습니다."],
+  ],
+  s9:[
+    [0,"2학기에는 선생님들의 AI 기술을 한 단계 끌어올렸습니다."],
+    [0,"10월, 자체 줌 연수를 통해 열아홉 명의 선생님 모두가 코딩 AI 에이전트 환경을 구축했습니다. 클로드 코드와 코덱스, 깃허브, 슈파베이스, 버셀을 하나로 연결해 개발 과정을 자동화하고, 교육자료를 더 정교하게 고도화할 수 있는 기반을 마련했습니다."],
+    [1,"앞에서 말씀드린 두 갈래의 어려움, 빠르지만 얕은 자료와 정성스럽지만 지치는 과정을 함께 풀기 위한 선택이었습니다."],
+  ],
+  s10:[
+    [0,"2학기 동료장학 수업은 연구회 안에서 함께 설계했습니다. 내가 만든 자료가 수업에서 어떤 역할을 할지 함께 검토하고, 실천한 뒤 보고서로 남겼습니다."],
+    [0,"그 기록을 바탕으로 11월 2일, 2학기 수업 실천 공유회를 열었고 열세 명의 선생님이 자신의 수업 사례를 발표했습니다."],
+    [1,"수업을 함께 설계하고 사례를 나눈 것이 내 수업을 바꾸는 데 도움이 되었는지 물었습니다. 설문에 응답한 연구회 선생님 열두 명 모두가 그렇다고 답했습니다."],
+    [2,"1년 동안 이렇게 시행착오를 거치며 방향을 함께 고민하고 만들어 온 연구회의 결과물을, 지금부터 직접 보여드리겠습니다."],
+  ],
+  s12:[
+    [0,"다음은 한글쓰기입니다. 초등학교 4학년 학생 가운데, 글은 잘 쓰지만 네모 칸에 맞춰 쓰기를 힘들어하는 학생이 있었습니다. 그 학생을 생각하며 글자의 자리부터 익히는 한글쓰기를 만들었습니다."],
+    [1,"[녹화 20초: 한글쓰기]","cue"],
+    [2,"저희는 여기서 멈추지 않았습니다. 학생이 쓴 글자를 판독하는 엔진을 고도화해, 정확한 피드백을 주는 ‘두근두근 한글쓰기’로 이어 갔습니다."],
+    [2,"[녹화 20초: 두근두근 한글쓰기의 피드백]","cue"],
+    [3,"쓰기 이전 단계부터 단어 쓰기까지, 단계를 밟아 반복해서 연습할 수 있습니다. 가장 큰 특징은 학생이 쓴 글자에 정확한 피드백을 주어, 100점에 이를 때까지 스스로 연습할 수 있다는 점입니다. 시범을 보고, 연습하고, 피드백을 받고, 다시 연습하고, 보상을 받습니다. 이 과정이 학생들의 쓰기 학습 동기를 자극했습니다. 지금도 개발을 이어 가고 있습니다."],
+    [4,"이 밖에도 농구, 축구, 보치아 게임, 태양계 수업 보조자료, 콜라주 꾸미기 미술, 강강술래 수업자료처럼, 태블릿 화면에서 익힌 것을 실제 활동으로 넓힌 수업도 있었습니다. 교사가 만든 자료로 수업할 때 학생 참여가 늘었다고, 응답 교사 스물네 명 중 스물한 명이 답했습니다."],
+  ],
+  s13:[
+    [0,"다음은 함께 만든 교육자료입니다. 오성학교를 넘어, 학교 밖의 학생들도 함께 쓰는 자료에 도전했습니다. 독도의 날 계기교육 자료, 독도경비대입니다. 연구회 교사 다섯 명이 깃허브에서 각자 맡은 게임을 만들고 하나로 합쳤습니다."],
+    [0,"먼저 인트로 영상과 첫 게임을 보시겠습니다."],
+    [1,"[녹화: 인트로 영상 → 울릉도에서 독도까지 항해]","cue"],
+    [2,"인트로 영상으로 몰입을 이끌고, 학급 전체가 힘을 합쳐야 미션을 완성할 수 있도록 구성했습니다. 첫 게임은 울릉도에서 동남쪽으로 87킬로미터를 항해해 독도를 찾는 것입니다. 이렇게 네 개의 게임을 마치면 위기에 빠진 독도를 구하고, 모두가 독도경비대가 되어 독도를 아끼는 마음을 키웁니다."],
+    [3,"난이도는 쉬움, 보통, 도전 세 단계이고, 게임 중간에 쉽거나 어렵다 싶으면 바로 바꿀 수 있습니다. 손 조작이 어려운 학생도, 도전이 필요한 학생도 한 반에서 함께할 수 있습니다."],
+    [4,"도내 특수학교에 공유한 이 자료는 전국으로 퍼져, 특수교육대상학생 약 3,500명이 참여했습니다."],
+  ],
+  s14:[
+    [0,"두 번째 협업 자료는 일반 초등학교 학생들을 위한 장애이해교육 자료, CANE DO입니다. 케인두라는 가상의 마을에서 세종대왕이나 헬렌 켈러가 집으로 돌아갈 수 있도록 길을 안내하는 이야기형 게임입니다. 블록코딩 길 안내, 장애이해 퀴즈, 점자 맞히기 같은 미션을 하며 시각장애인에게 필요한 도움을 익힙니다."],
+    [1,"[시연: 미리 입력한 ‘강릉’을 점자로 쓴다.]","cue"],
+    [2,"한글 점자의 날을 맞아 장애이해교육을 하려는 전국의 초등학교에 이 자료를 나눴고, 서른 개가 넘는 학교가 이 자료로 장애이해교육을 했습니다."],
+    [2,"특수교사 다섯 명이 각자의 전문성과 AI 도구를 함께 모아 만들었기에, 혼자서는 흉내 내기 어려운 완성도에 이를 수 있었습니다. 함께 만드는 것의 힘을 보여 준 사례라고 생각합니다."],
+  ],
+  s15:[
+    [0,"둘째, 업무입니다. AI로 자료를 만드는 같은 방식은 학교의 업무도 바꿨습니다. 강릉오성학교는 온라인 교무실을 운영하며, 학사일정과 필요한 정보를 전 교직원이 함께 보고 있습니다."],
+    [1,"그중 대표 사례는 방문자 관리 시스템입니다. 시작은 부장협의회였습니다. 외부강사를 관리하고 현황을 파악할 통계가 없다는 문제가 나왔습니다. 보안관님께는 전화나 메시지로 알리다 보니, 미처 전달되지 않는 방문자도 있었습니다."],
+    [1,"그래서 연구회가 외부 출입자를 등록하고 관리하는 학교 시스템을 만들었습니다."],
+    [2,"[녹화: 방문자 등록과 보안관 화면]","cue"],
+    [2,"전 교직원 누구나 방문자를 등록하면 바로 보안관님께 전달됩니다. 외부강사로 분류된 방문자는 별도의 대시보드에서 출입 현황과 남은 수업 일정까지 한눈에 볼 수 있습니다."],
+    [3,"온라인 교무실로 업무와 자료를 찾기 쉬워졌다는 문항에는 응답 교사 스물네 명 모두가 그렇다고 답했습니다. 학교 문제를 해결한 시스템이 실제로 도움이 되었다는 답은 스물한 명이었습니다. 외부 업체가 아니라 우리 학교가 어떻게 일하는지 아는 교사가 만들었기에 가능했다고 생각합니다."],
+  ],
+  s16:[
+    [0,"셋째, 문화입니다. 교사 개인의 노하우를 학교 전체의 절차로 만들고, 학교 밖으로 나누는 일입니다."],
+    [0,"교사가 만든 자료가 많아질수록 걱정도 커졌습니다. 학생의 개인정보, 글꼴과 사진의 저작권, 보안. 연수도 했지만, 교사 개인에게만 맡기기에는 위험이 너무 크다고 생각했습니다."],
+    [1,"그래서 두 가지 공통 스킬을 만들었습니다. 첫째, 특수교육 그릴미입니다. 자료를 기획하는 단계에서 AI가 교사에게 집요하게 질문합니다. 어떤 학생인지, 왜 필요한지. 답하다 보면 막연한 생각이 기획이 되고, 개발 범위도 개인정보를 다루지 않는 쪽으로 안내합니다."],
+    [2,"둘째, 배포 단계에서 쓰는 에듀테크앱런치입니다. 배포 직전에 개인정보와 보안, 저작권 문제를 한 번에 점검하고, 문제가 있으면 배포를 멈춥니다. 무엇이 왜 문제인지 차근차근 알려 주기 때문에, 교사는 점검을 받으면서 자연스럽게 경각심을 배우게 됩니다."],
+    [3,"[녹화: 점검 장면]","cue"],
+    [3,"연구회가 만든 안전 점검표가, 이제 누구나 쓰고 문제를 자동으로 걸러 주는 절차가 되었습니다. 이 공통 스킬이 자료 제작에 도움이 되었는지, 연구회 참여 응답 교사 열두 명 모두가 그렇다고 답했습니다."],
+  ],
+  s17:[
+    [0,"지금까지 보신 저희 연구회의 자료는 모두 ‘특수교육 디지털 교육자료 누리집’에서 나누고 있습니다."],
+    [0,"특수교사라면 누구나 자료를 가져다 쓰고, 자신의 자료를 올릴 수 있습니다. 연구회의 연수자료도 올려 두어 AI로 자료를 만드는 법을 배울 수 있고, 아이디어가 있으면 함께 만들 동료를 찾을 수도 있습니다. 구글에서 ‘특수교육 디지털 교육자료 누리집’을 검색하시면 찾으실 수 있습니다."],
+    [1,"연구회에 참여하지 않은 응답 교사 열두 명 중 열한 명도 동료 교사가 만든 자료를 썼다고 답했습니다."],
+  ],
+  s19:[
+    [0,"한 해 동안 AI를 적극적으로 쓰며 정리한, 특수학교에서의 AI 활용의 방향은 세 가지입니다. 첫째, AI 활용의 목적은 효율이 아니라 학생이어야 합니다. 둘째, 결정은 AI에게 맡기지 않고 학생을 가장 잘 아는 교사가 내려야 합니다. 셋째, 안전과 윤리는 개인이 아니라 시스템으로 지켜야 합니다."],
+    [1,"과제도 남았습니다. 먼저, 교사 사이의 자연스러운 공유와 참여로 기술의 장벽과 격차를 줄여야 합니다. 학교 안에서도 연구회에 참여한 교사와 그렇지 않은 교사 사이의 AI 활용 격차가 크게 벌어진 것이 사실입니다. 다음으로, 화면에서 배운 것이 실생활로 일반화되는지 확인하고 지도하는 교육 모델이 필요합니다. 마지막으로, 지속 가능하고 성장하는 연구회를 만드는 일입니다. 열아홉 명 중 열여덟 명이 내년에도 연구를 이어 가고 싶다고 답했습니다. 다만 인사이동으로 학교를 떠나시는 분도 있어, 학교 밖 연구회로의 확장과 신규 회원 모집도 함께 고민하고 있습니다."],
+    [2,"AI 기술의 대전환기라 불리는 지금, 저희 연구회는 저희 나름의 기준과 철학을 세워 가며 성장하겠습니다. 사용하는 AI에서 만드는 AI로. 감사합니다."],
+  ],
+  s18:[
+    [0,'연구회에 참여한 선생님들은 스스로의 변화를 이렇게 돌아보았습니다.'],
+    [0,'가장 큰 변화는 ‘AI를 활용해 수업자료를 직접 만들 수 있다’는 문항이었습니다. 스스로 돌아본 3월은 5점 만점에 1.83점, 지금은 4.42점으로 2.58점 높아졌습니다.'],
+    [1,'(말하지 않고 화면만 보여 줌 — 점수 두 개는 화면에만 두기로 함)','note'],
+    [2,'연구회 선생님 열두 명 중 열한 명이 수업 준비나 업무 시간이 줄었다고 답했고, 열두 명 모두가 우리 학교는 AI와 디지털 활용을 함께 해 나가는 분위기라고 답했습니다.'],
+  ]
+};
+function renderScript(){
+  const el=slides[si],box=document.getElementById('script'),rows=SCRIPT[el.id]||[];
+  box.innerHTML=`<div class="h">${el.dataset.no}장 대본 · 지금 단계 ${step+1}/${el.dataset.steps} · S 키로 대본 숨기기</div>`+
+    rows.map(([k,t,c])=>`<p class="${c||''}${k===step?' cur':''}"><span class="st">단계 ${k+1}</span>${t}</p>`).join('');
+  const cur=box.querySelector('p.cur'); if(cur)cur.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function next(){const n=+slides[si].dataset.steps;if(step<n-1)step++;else if(si<slides.length-1){si++;step=0}render()}
+function prev(){if(step>0)step--;else if(si>0){si--;step=+slides[si].dataset.steps-1}render()}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='s'||e.key==='S'){document.body.classList.toggle('script');fit()}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+addEventListener('click',e=>{if(e.target.closest('a')||e.target.closest('#script'))return;(e.clientX>innerWidth*0.25?next:prev)()});
+const m=location.hash.match(/^#(\d+)\.(\d+)$/);
+if(m){const i=slides.findIndex(s=>s.dataset.no===m[1]);if(i>=0){si=i;step=Math.min(+m[2],+slides[i].dataset.steps-1)}}
+render();
+</script>
+</body>
+</html>
