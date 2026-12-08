@@ -384,6 +384,7 @@ body.script #viewport{bottom:38vh}
 body.idle #hud{opacity:0}
 body.idle:not(.prompter){cursor:none}
 body.prompter #hud,body.audience #hud{display:none}
+body.presenter-win #pr-aud{display:none}
 
 /* 프롬프터(P 키): 왼쪽 현재 화면·다음 화면, 오른쪽 큰 대본, 위쪽 시간 */
 #pr{position:fixed;inset:0;display:none;pointer-events:none;font-family:'학교안심 바른돋움',sans-serif;color:#E6EDEF}
@@ -1184,7 +1185,7 @@ function render(){
     el.querySelectorAll('.stats .count').forEach(c=>once(c,step===2));
     el.querySelectorAll('.waffle').forEach(w=>waffle(w,step===2));
   }
-  document.getElementById('hud').textContent=`${el.dataset.no}장 · 단계 ${step+1}/${el.dataset.steps}   → 다음  ← 이전  P 프롬프터  S 대본  F 전체 화면`;
+  document.getElementById('hud').textContent=`${el.dataset.no}장 · 단계 ${step+1}/${el.dataset.steps}   → 다음  ← 이전  P 발표자 창  S 대본  F 전체 화면`;
   history.replaceState(null,'',`#${el.dataset.no}.${step}`);
   renderScript();
   renderPrompter();
@@ -1386,7 +1387,7 @@ document.getElementById('pr').style.setProperty('--prfs',prfs+'px');
 const on=(id,f)=>document.getElementById(id).addEventListener('click',e=>{e.stopPropagation();f()});
 on('pr-play',()=>playPause()); on('pr-reset',resetClock);
 on('pr-sm',()=>fontSize(-2)); on('pr-lg',()=>fontSize(2));
-on('pr-close',()=>setMode('prompter',false));
+on('pr-close',()=>{if(isPresenterWin){window.close();return}setMode('prompter',false)});
 on('pr-prev',prev); on('pr-go',next);
 on('pr-aud',()=>{const w=window.open(location.pathname+'?view=audience#'+slides[si].dataset.no+'.'+step,'os-audience');if(!w){const b=document.getElementById('pr-aud');b.textContent='새 창을 열 수 없음 — 파일을 브라우저로 직접 여세요';setTimeout(()=>b.textContent='청중 화면 열기',4000)}});
 
@@ -1394,8 +1395,19 @@ on('pr-aud',()=>{const w=window.open(location.pathname+'?view=audience#'+slides[
 const ch=('BroadcastChannel' in window)?new BroadcastChannel('os-deck'):null;
 let applying=false;
 function broadcast(){if(ch&&!applying)ch.postMessage({si,step})}
-if(ch)ch.onmessage=e=>{const d=e.data;if(d.hello){broadcast();return}if(d.si===si&&d.step===step)return;applying=true;si=d.si;step=d.step;render();applying=false};
-if(new URLSearchParams(location.search).get('view')==='audience')document.body.classList.add('audience');
+if(ch)ch.onmessage=e=>{const d=e.data;if(d.hello){broadcast();return}if(d.si===si&&d.step===step)return;applying=true;si=d.si;step=d.step;if(document.body.classList.contains('prompter')&&!clock.t0&&elapsed()===0)playPause(true);render();applying=false};
+const VIEW=new URLSearchParams(location.search).get('view');
+if(VIEW==='audience')document.body.classList.add('audience');
+/* 발표자 창: 발표 화면에서 P를 누르면 따로 열리는 프롬프터 창 */
+const isPresenterWin=VIEW==='presenter';
+if(isPresenterWin){document.body.classList.add('prompter','presenter-win');document.title='발표자 창 — '+document.title}
+let presenterWin=null;
+function openPresenter(){
+  if(presenterWin&&!presenterWin.closed){presenterWin.focus();return}
+  presenterWin=window.open(location.pathname+'?view=presenter#'+slides[si].dataset.no+'.'+step,'os-presenter','width=1400,height=860');
+  /* 새 창을 열 수 없는 환경(앱 안 미리보기 등)에서는 이 창 안에서 프롬프터를 켠다 */
+  if(!presenterWin)setMode('prompter',!document.body.classList.contains('prompter'));
+}
 
 function next(){const n=+slides[si].dataset.steps;if(step<n-1)step++;else if(si<slides.length-1){si++;step=0}else return;
   if(document.body.classList.contains('prompter')&&!clock.t0&&elapsed()===0)playPause(true);render()}
@@ -1405,7 +1417,7 @@ addEventListener('keydown',e=>{
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
   else if(e.key==='Home'){si=0;step=0;render()}
   else if(e.key==='s'||e.key==='S'){setMode('script',!document.body.classList.contains('script'))}
-  else if(e.key==='p'||e.key==='P'){setMode('prompter',!document.body.classList.contains('prompter'))}
+  else if(e.key==='p'||e.key==='P'){if(isPresenterWin)window.close();else if(document.body.classList.contains('prompter'))setMode('prompter',false);else openPresenter()}
   else if(document.body.classList.contains('prompter')&&(e.key==='t'||e.key==='T'))playPause();
   else if(document.body.classList.contains('prompter')&&(e.key==='r'||e.key==='R'))resetClock();
   else if(e.key==='+'||e.key==='=')fontSize(2);
