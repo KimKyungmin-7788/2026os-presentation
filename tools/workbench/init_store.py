@@ -1,4 +1,4 @@
-"""content/SLIDE_SCRIPT.md의 20장을 작업대(data.json)에 올린다. 이미 있는 장의 대본과 메모는 지키고 비어 있는 장만 채운다.
+"""content/SLIDE_SCRIPT.md의 19장을 작업대(data.json)에 올린다. 이미 있는 장의 대본과 메모는 지키고 비어 있는 장만 채운다.
 실행: python3 tools/workbench/init_store.py [--reset N]   (--reset N: N장을 대본 문서의 내용으로 다시 채움)"""
 import json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -19,7 +19,7 @@ if 'slides' not in old and old.get('n'):   # 예전 한 장짜리 작업대에�
     p = part(old['n']); p.update(title=old['title'], screen=old['draft']['screen'], script=old['draft']['script'], memo=old.get('memo', ''))
     store['slides'][str(old['n'])] = p
 reset = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == '--reset' else None
-for n in range(1, 21):
+for n in range(1, 20):
     if str(n) not in store['slides'] or n == reset:
         store['slides'][str(n)] = part(n)
 DATA.write_text(json.dumps(store, ensure_ascii=False, indent=2))
