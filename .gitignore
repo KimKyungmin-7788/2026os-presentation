@@ -29,6 +29,7 @@ node_modules/
 /submission/booklet-10/public/photos/
 /submission/booklet-10/output/
 /tools/workbench/data.json
+/tools/workbench/brainstorm.json
 
 # 본 발표용 인물·수업 사진
 /presentation/public/photos/

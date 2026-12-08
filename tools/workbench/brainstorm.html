@@ -1,0 +1,220 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>발표 상상 작업대</title>
+<style>
+@font-face{font-family:'학교안심 바른돋움';src:url('/fonts/HakgyoansimBareondotumR.otf');font-weight:400}
+@font-face{font-family:'학교안심 바른돋움';src:url('/fonts/HakgyoansimBareondotumB.otf');font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;font-family:'학교안심 바른돋움',sans-serif;background:#EEF2F2;color:#163440;height:100vh;display:flex;flex-direction:column}
+button{font:inherit;border:0;border-radius:8px;cursor:pointer}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0F6B70;color:#fff}
+header h1{margin:0;font-size:19px;flex:1}
+.nav{background:#fff;color:#0F6B70;font-weight:700;padding:7px 14px;font-size:15px}
+.nav:disabled{opacity:.4;cursor:default}
+.copy{background:#F4B740;color:#163440;font-weight:700;padding:8px 16px;font-size:15px}
+#state{font-size:13px;opacity:.9;min-width:110px;text-align:right}
+.wrap{flex:1;display:grid;grid-template-columns:230px 1fr 1fr;gap:12px;padding:12px;min-height:0}
+
+/* 왼쪽: 이야기 지도 */
+nav.rail{overflow:auto;background:#fff;border-radius:10px;border:1px solid #D5E1E3;padding:8px 0}
+.part{padding:12px 14px 4px;font-size:12px;font-weight:700;color:#6D7D84}
+.it{display:flex;gap:8px;align-items:baseline;padding:7px 14px;font-size:14px;cursor:pointer;line-height:1.35}
+.it b{color:#0F6B70;min-width:20px}
+.it.on{background:#E1EFEE;font-weight:700}
+.it:hover{background:#F2F7F7}
+.it i{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#D5E1E3;flex:none;align-self:center}
+.it.filled i{background:#F4B740}
+
+.col{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.card{background:#fff;border-radius:10px;border:1px solid #D5E1E3}
+.card h2{margin:0;padding:10px 16px;font-size:15px;border-bottom:1px solid #E4ECED;display:flex;align-items:baseline;gap:8px}
+.card h2 small{font-weight:400;color:#6D7D84;font-size:13px}
+
+/* 이 장이 하는 일 */
+.head{padding:14px 16px}
+.head .no{font-size:13px;color:#0F6B70;font-weight:700}
+.head h3{margin:2px 0 8px;font-size:24px}
+.head .role{font-size:15px;line-height:1.6;color:#33505A}
+.flowin{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 14px}
+.flowin div{background:#F5F7F7;border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.55;color:#4A626B}
+.flowin div b{display:block;font-size:12px;color:#0F6B70;margin-bottom:3px}
+
+/* 생각나는 대로 */
+textarea{font:inherit;color:#163440;border:0;outline:0;resize:none;width:100%}
+#brain{min-height:300px;padding:14px 16px;font-size:18px;line-height:1.8;background:#FFFDF4;border-radius:0 0 10px 10px}
+.meter{padding:8px 16px 12px;font-size:13px;color:#6D7D84}
+.bar{height:8px;background:#E4ECED;border-radius:4px;margin-top:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:#0F6B70;transition:width .2s}
+.bar span.over{background:#C2410C}
+
+/* 장면 순서 */
+.beats{padding:8px 12px 12px}
+.bt{display:grid;grid-template-columns:28px 1fr 1fr 28px;gap:8px;align-items:start;margin-bottom:8px}
+.bt .k{font-weight:700;color:#0F6B70;padding-top:9px;text-align:center}
+.bt textarea{background:#F5F7F7;border-radius:8px;padding:8px 10px;font-size:15px;line-height:1.55;min-height:62px}
+.bt textarea.show{background:#E9F3F2}
+.bt .x{background:none;color:#9AA9AE;font-size:18px;padding-top:6px}
+.bt .x:hover{color:#C2410C}
+.bth{display:grid;grid-template-columns:28px 1fr 1fr 28px;gap:8px;font-size:12px;color:#6D7D84;padding:0 0 6px}
+.add{background:#E1EFEE;color:#0F6B70;font-weight:700;padding:7px 12px;font-size:14px}
+
+/* 기존 대본: 오른쪽 위, 남은 높이를 채우고 안에서만 넘김 */
+.side{overflow:hidden}
+.side .old{flex:1;min-height:0;display:flex;flex-direction:column}
+.side .now-card{flex:none}
+
+/* 지금 화면 */
+.now{height:24vh;width:calc(24vh*16/9);max-width:calc(100% - 24px);margin:0 auto 12px;border-radius:6px;overflow:hidden;background:#1B2B33;position:relative}
+.now iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0}
+.now .off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8FA3A9;font-size:14px;text-align:center;padding:20px}
+.ref{flex:1;min-height:0;overflow:auto;padding:12px 16px 14px;font-size:15px;line-height:1.75;color:#33505A;white-space:pre-wrap}
+.ref .sc{background:#EFF6F5;border-radius:8px;padding:8px 10px;margin-bottom:10px;color:#0F6B70}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#163440;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:1200px){.wrap{grid-template-columns:200px 1fr}.wrap>.col:last-child{grid-column:2}}
+</style>
+
+<header>
+  <h1>발표 상상 작업대 <small style="font-weight:400;font-size:14px;opacity:.85">— 장마다 생각나는 대로 쓰고, 말과 화면을 짝지어 보세요</small></h1>
+  <button class="nav" id="prev">← 이전 장</button>
+  <button class="nav" id="next">다음 장 →</button>
+  <span id="state">불러오는 중…</span>
+  <button class="copy" id="copy" title="이 장에 쓴 내용을 Claude에게 붙여 넣을 수 있게 복사합니다">이 장 내용 복사</button>
+</header>
+
+<div class="wrap">
+  <nav class="rail" id="rail"></nav>
+
+  <div class="col">
+    <div class="card">
+      <div class="head"><div class="no" id="no"></div><h3 id="title"></h3><div class="role" id="role"></div></div>
+      <div class="flowin">
+        <div><b>앞 장 끝에서 넘어오는 말</b><span id="from"></span></div>
+        <div><b>다음 장 첫 말</b><span id="to"></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>생각나는 대로 <small>순서·말투 신경 쓰지 말고 떠오르는 장면, 하고 싶은 말, 강조할 것</small></h2>
+      <textarea id="brain" placeholder="예) 처음에 버스 안 화면을 크게 띄우고 싶다. 학생들이 아무도 벨을 못 눌렀던 그날 이야기를 짧게…"></textarea>
+      <div class="meter"><span id="mtext"></span><div class="bar"><span id="mbar"></span></div></div>
+    </div>
+
+    <div class="card">
+      <h2>장면 순서 <small>클릭 한 번마다 무엇을 말하고, 화면에 무엇이 나타날지</small></h2>
+      <div class="beats">
+        <div class="bth"><span></span><span>내가 말하는 것</span><span>그때 화면에 보일 것</span><span></span></div>
+        <div id="beats"></div>
+        <button class="add" id="addBeat">+ 장면 추가</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col side">
+    <div class="card old">
+      <h2>기존 대본 <small id="oldlbl">참고 · 이 장의 지금 대본</small></h2>
+      <div class="ref" id="ref"></div>
+    </div>
+
+    <div class="card now-card">
+      <h2>지금 발표 화면 <small id="nowlbl">참고용 · 아직 이전 19장 화면</small></h2>
+      <div class="now" id="now"><div class="off" id="nowoff">발표 화면 서버(presentation)가 켜져 있어야 보입니다</div></div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* 새 17장 → 지금 발표 화면(이전 19장)의 장.단계. 합친 장은 앞쪽 장을 보여 준다. */
+const OLD={1:'1.0',2:'2.0',3:'3.0',4:'4.0',5:'11.0',6:'12.0',7:'13.0',8:'14.0',9:'15.0',10:'5.0',11:'17.0',12:'6.0',13:'7.0',14:'9.0',15:'8.0',16:'18.0',17:'19.0'};
+const PRES='http://127.0.0.1:4830/';
+const CPM=260; /* 말하는 속도: 분당 260자(대본 어림과 같은 기준) */
+let D, cur=1, timer;
+const $=id=>document.getElementById(id);
+const S=()=>D.slides.find(s=>s.n===cur);
+const mmss=t=>`${Math.floor(t/60)}:${String(Math.round(t%60)).padStart(2,'0')}`;
+const paras=t=>(t||'').split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x&&!/^\[/.test(x));
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+
+async function load(){
+  D=await (await fetch('/brain/data')).json();
+  cur=+location.hash.slice(1)||D.current||1; if(!D.slides.some(s=>s.n===cur))cur=1; rail(); show();
+}
+function filled(s){return !!((s.brain||'').trim()||(s.beats||[]).some(b=>b.say||b.show))}
+function rail(){
+  let h='',p='';
+  D.slides.forEach(s=>{
+    if(s.part!==p){p=s.part;h+=`<div class="part">${p.replace(/^[^—]*—\s*/,'')}</div>`}
+    h+=`<div class="it${s.n===cur?' on':''}${filled(s)?' filled':''}" data-n="${s.n}"><b>${s.n}</b><span>${s.title.replace(/:.*/,'').length<6?s.title:s.title.replace(/:.*/,'')}</span><i></i></div>`;
+  });
+  $('rail').innerHTML=h;
+  $('rail').querySelectorAll('.it').forEach(e=>e.onclick=()=>go(+e.dataset.n));
+}
+function show(){
+  const s=S(), i=D.slides.indexOf(s), pv=D.slides[i-1], nx=D.slides[i+1];
+  $('no').textContent=`${s.n}장 / ${D.slides.length}장 · ${s.part.replace(/^[^—]*—\s*/,'')} · 목표 ${mmss(s.target)}`;
+  $('title').textContent=s.title;
+  $('role').textContent=s.role+(s.demo?`  ·  ${s.demo}`:'');
+  $('from').textContent=pv?(paras(pv.script).at(-1)||'—'):'발표 시작';
+  $('to').textContent=nx?(paras(nx.script)[0]||'—'):'발표 끝';
+  $('brain').value=s.brain||'';
+  beats(s.beats&&s.beats.length?s.beats:[{say:'',show:''}]);
+  $('ref').innerHTML=`<div class="sc">화면 문구: ${esc(s.screen)}</div>${esc(s.script)}`;
+  fitRef();
+  meter(); $('prev').disabled=i===0; $('next').disabled=i===D.slides.length-1;
+  $('state').textContent=s.savedAt?`저장됨 ${new Date(s.savedAt).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}`:'아직 안 씀';
+  now(); rail(); history.replaceState(null,'','#'+s.n);
+}
+const esc=t=>(t||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function meter(){
+  const s=S(), txt=$('brain').value+((s.beats||[]).map(b=>b.say).join('')), n=txt.replace(/\s/g,'').length, sec=n/CPM*60;
+  const ref=(s.script||'').replace(/\s|\[[^\]]*\]/g,'').length/CPM*60;
+  const pct=s.target?Math.min(100,sec/s.target*100):0, over=sec>s.target;
+  $('mtext').textContent=`지금 쓴 말 ${n}자 · 말하면 약 ${mmss(sec)} (목표 ${mmss(s.target)}, 시연 포함 / 지금 대본 약 ${mmss(ref)})`;
+  $('mbar').style.width=pct+'%'; $('mbar').classList.toggle('over',over);
+}
+function beats(list){
+  $('beats').innerHTML=list.map((b,i)=>`<div class="bt"><span class="k">${i+1}</span><textarea class="say" placeholder="이 클릭에서 할 말">${esc(b.say)}</textarea><textarea class="show" placeholder="화면에 나타날 것 (사진, 숫자, 글자…)">${esc(b.show)}</textarea><button class="x" title="이 장면 지우기">×</button></div>`).join('');
+  $('beats').querySelectorAll('textarea').forEach(t=>t.oninput=()=>{collect();dirty()});
+  $('beats').querySelectorAll('.x').forEach((x,i)=>x.onclick=()=>{const l=collect();l.splice(i,1);S().beats=l;beats(l.length?l:[{say:'',show:''}]);dirty()});
+}
+function collect(){
+  const l=[...$('beats').querySelectorAll('.bt')].map(r=>({say:r.querySelector('.say').value,show:r.querySelector('.show').value}));
+  S().beats=l; return l;
+}
+function dirty(){S().brain=$('brain').value;meter();$('state').textContent='쓰는 중…';clearTimeout(timer);timer=setTimeout(save,700)}
+async function save(){
+  const s=S();
+  const r=await fetch('/brain/'+s.n,{method:'POST',body:JSON.stringify({brain:s.brain||'',beats:s.beats||[]})});
+  if(r.ok){s.savedAt=(await r.json()).savedAt;$('state').textContent='저장됨';rail()}else $('state').textContent='저장 실패!';
+}
+async function go(n){clearTimeout(timer);if($('state').textContent==='쓰는 중…')await save();cur=n;show()}
+$('prev').onclick=()=>go(cur-1); $('next').onclick=()=>go(cur+1);
+$('brain').oninput=dirty;
+$('addBeat').onclick=()=>{const l=collect();l.push({say:'',show:''});beats(l);$('beats').querySelector('.bt:last-child .say').focus()};
+
+/* 기존 대본이 칸 안에 다 들어가도록 글자 크기를 줄인다(15px → 최소 11px) */
+function fitRef(){const r=$('ref');let f=15;r.style.fontSize=f+'px';while(r.scrollHeight>r.clientHeight+1&&f>11){f-=.5;r.style.fontSize=f+'px'}}
+addEventListener('resize',fitRef);
+/* 지금 발표 화면 */
+let probe=null;
+async function now(){
+  const box=$('now'), o=OLD[cur];
+  $('nowlbl').textContent=`참고용 · 이전 ${parseInt(o)}장 화면${[10,15].includes(cur)?' (합친 장 가운데 하나)':''}`;
+  if(probe===null){try{await fetch(PRES,{mode:'no-cors'});probe=true}catch{probe=false}}
+  if(!probe)return;
+  let f=box.querySelector('iframe');
+  if(!f){f=document.createElement('iframe');box.appendChild(f);$('nowoff').remove()}
+  f.src=`${PRES}?view=audience&k=${cur}#${o}`;
+  const fit=()=>f.style.transform=`scale(${box.clientWidth/1280})`; fit(); addEventListener('resize',fit);
+}
+
+/* Claude에게 붙여 넣을 내용 */
+$('copy').onclick=async()=>{
+  const s=S(), bs=(s.beats||[]).filter(b=>b.say.trim()||b.show.trim());
+  let t=`${s.n}장 ${s.title} (목표 ${mmss(s.target)})\n\n[생각나는 대로]\n${($('brain').value||'').trim()||'(없음)'}\n`;
+  if(bs.length)t+=`\n[장면 순서]\n`+bs.map((b,i)=>`${i+1}. 말: ${b.say.trim()||'—'}\n   화면: ${b.show.trim()||'—'}`).join('\n')+'\n';
+  await navigator.clipboard.writeText(t); toast('복사했어요. 대화창에 붙여 넣으세요');
+};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();clearTimeout(timer);save()}});
+load();
+</script>
