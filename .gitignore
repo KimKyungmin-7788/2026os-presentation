@@ -32,3 +32,6 @@ node_modules/
 
 # 본 발표용 인물·수업 사진
 /presentation/public/photos/
+
+# Vercel 연결 정보
+.vercel/
