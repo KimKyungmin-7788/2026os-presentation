@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>강릉오성학교 AI 하이터치 수업 연구회 성과보고</title>
+<meta name="claude:search" content="19장짜리 학교 연구회 성과보고 발표 슬라이드입니다. 화살표 키나 클릭으로 단계별로 넘기고, P 키로 큰 대본과 경과 시간, 다음 화면을 보여 주는 발표자 프롬프터를 켭니다. 흰 바탕에 청록색 제목선을 쓴 차분한 보고 화면입니다.">
 <style>
 @font-face{font-family:'학교안심 바른돋움';src:url('public/fonts/HakgyoansimBareondotumR.otf') format('opentype');font-weight:400;font-display:swap}
 @font-face{font-family:'학교안심 바른돋움';src:url('public/fonts/HakgyoansimBareondotumB.otf') format('opentype');font-weight:700;font-display:swap}
@@ -379,11 +380,54 @@ body.script #viewport{bottom:38vh}
 #script p.cur .st{background:var(--teal);color:#fff}
 #script p.note{font-size:16px;color:#E3B35B}
 /* 화면 아래 안내(발표자만 봄) */
-#hud{position:fixed;left:12px;bottom:10px;font:13px/1.4 '학교안심 바른돋움',sans-serif;color:rgba(255,255,255,.55);pointer-events:none}
+#hud{position:fixed;left:12px;bottom:10px;font:13px/1.4 '학교안심 바른돋움',sans-serif;color:rgba(255,255,255,.55);pointer-events:none;transition:opacity .6s}
+body.idle #hud{opacity:0}
+body.idle:not(.prompter){cursor:none}
+body.prompter #hud,body.audience #hud{display:none}
+
+/* 프롬프터(P 키): 왼쪽 현재 화면·다음 화면, 오른쪽 큰 대본, 위쪽 시간 */
+#pr{position:fixed;inset:0;display:none;pointer-events:none;font-family:'학교안심 바른돋움',sans-serif;color:#E6EDEF}
+body.prompter{background:#0D1518}
+body.prompter #pr{display:block}
+body.prompter #script{display:none!important}
+body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36% + 10px)}
+#pr-top{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:18px;padding:0 20px;background:#081013;border-bottom:2px solid var(--teal);pointer-events:auto}
+#pr-top .no{font-size:22px;font-weight:700;color:#fff;white-space:nowrap}
+#pr-top .no small{margin-left:8px;font-size:15px;font-weight:400;color:#8FB3B6}
+#pr-top .tt{flex:1;min-width:0;font-size:18px;color:#BFD3D5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pr-top .clock{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+#pr-el{font-size:34px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+#pr-el.paused{color:#6F8A8E}
+#pr-plan{font-size:15px;color:#8FB3B6;font-variant-numeric:tabular-nums}
+#pr-diff{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+#pr-diff.late{color:#F0A35E} #pr-diff.ok{color:#7FD1B5}
+#pr button{font:inherit;font-size:15px;color:#DDE8EA;background:#18272C;border:1px solid #2C4249;border-radius:8px;padding:7px 12px;cursor:pointer}
+#pr button:hover{background:#21353B}
+#pr button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+#pr-next{position:absolute;left:20px;right:calc(44% + 10px);bottom:20px;height:calc(36% - 30px);display:grid;grid-template-columns:1fr auto;gap:16px;pointer-events:auto}
+#pr-next .box{border:1px solid #24383E;border-radius:10px;background:#111D21;padding:14px 18px;overflow:hidden}
+#pr-next .lab{font-size:14px;color:#7FA9AD;margin-bottom:6px}
+#pr-next .nx{font-size:22px;font-weight:700;color:#fff;line-height:1.35}
+#pr-next .nx small{display:block;margin-top:6px;font-size:16px;font-weight:400;color:#9DB4B8}
+#pr-next .cue{margin-top:10px;font-size:16px;color:#7FC6C9}
+#pr-next .nav{display:grid;grid-template-rows:1fr 1fr;gap:10px;width:150px}
+#pr-next .nav button{font-size:24px;font-weight:700}
+#pr-next .nav button.go{background:var(--teal);border-color:var(--teal);color:#fff}
+#pr-script{position:absolute;top:64px;right:0;bottom:0;width:44%;overflow:auto;padding:24px 32px 45vh;background:#0A1214;border-left:1px solid #1E3036;pointer-events:auto;scroll-behavior:smooth}
+#pr-script p{margin:0 0 .9em;font-size:var(--prfs,30px);line-height:1.6;opacity:.3;transition:opacity .3s}
+#pr-script p.cur{opacity:1}
+#pr-script p.done{opacity:.2}
+#pr-script p.cue,#pr-script p.note{font-size:calc(var(--prfs,30px)*.7)}
+#pr-script p.cue{color:#7FC6C9} #pr-script p.note{color:#E3B35B}
+#pr-script p .st{display:inline-block;margin-right:10px;padding:0 8px;border-radius:5px;background:#22343A;color:#9FC3C6;font-size:15px;vertical-align:4px}
+#pr-script p.cur .st{background:var(--teal);color:#fff}
+#pr-script .h{font-size:15px;color:#7FA9AD;margin-bottom:16px}
+#pr-next .box{position:relative}
+#pr-next .help{position:absolute;left:18px;right:18px;bottom:12px;font-size:13px;color:#5F7E83}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style>
 </head>
-<body class="script">
+<body>
 <div id="viewport">
 
 <!-- ───────────── 1장 표지 ───────────── -->
@@ -1030,12 +1074,30 @@ body.script #viewport{bottom:38vh}
 </div>
 <div id="hud"></div>
 <div id="script"></div>
+<div id="pr">
+  <div id="pr-top">
+    <div class="no" id="pr-no"></div>
+    <div class="tt" id="pr-tt"></div>
+    <div class="clock"><span id="pr-el" class="paused">00:00</span><span id="pr-plan"></span><span id="pr-diff"></span></div>
+    <button id="pr-play" title="T">시작</button>
+    <button id="pr-reset" title="R">0:00</button>
+    <button id="pr-sm" title="−">가−</button>
+    <button id="pr-lg" title="+">가+</button>
+    <button id="pr-aud" title="청중용 창을 따로 엽니다">청중 화면 열기</button>
+    <button id="pr-close" title="P">닫기</button>
+  </div>
+  <div id="pr-next">
+    <div class="box"><div class="lab">다음 화면</div><div class="nx" id="pr-nx"></div><div class="cue" id="pr-cue"></div><div class="help">→·Space·클릭 다음 · ← 이전 · T 시간 · R 시간 0 · +/− 글자 · F 전체 화면 · P 닫기</div></div>
+    <div class="nav"><button id="pr-prev">◀ 이전</button><button id="pr-go" class="go">다음 ▶</button></div>
+  </div>
+  <div id="pr-script"></div>
+</div>
 
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 let si=0, step=0;
 
-function fit(){const vh=document.body.classList.contains('script')?innerHeight*0.62:innerHeight;const s=Math.min(innerWidth/1280,vh/720);slides.forEach(el=>el.style.transform=`scale(${s})`)}
+function fit(){const r=document.getElementById('viewport').getBoundingClientRect();const s=Math.min(r.width/1280,r.height/720);slides.forEach(el=>el.style.transform=`scale(${s})`)}
 addEventListener('resize',fit);fit();
 
 const inAt=(el,k)=>el.dataset.at.split(',').map(Number).includes(k);
@@ -1122,9 +1184,11 @@ function render(){
     el.querySelectorAll('.stats .count').forEach(c=>once(c,step===2));
     el.querySelectorAll('.waffle').forEach(w=>waffle(w,step===2));
   }
-  document.getElementById('hud').textContent=`${el.dataset.no}장 · 단계 ${step+1}/${el.dataset.steps}   → 다음  ← 이전  S 대본  F 전체 화면`;
+  document.getElementById('hud').textContent=`${el.dataset.no}장 · 단계 ${step+1}/${el.dataset.steps}   → 다음  ← 이전  P 프롬프터  S 대본  F 전체 화면`;
   history.replaceState(null,'',`#${el.dataset.no}.${step}`);
   renderScript();
+  renderPrompter();
+  broadcast();
 }
 
 /* 확정 대본(content/SLIDE_SCRIPT.md, 2026-12-06)을 단계별로 나눔. [단계 번호, 문단, 종류] */
@@ -1258,24 +1322,108 @@ const SCRIPT={
     [2,'연구회 선생님 열두 명 중 열한 명이 수업 준비나 업무 시간이 줄었다고 답했고, 열두 명 모두가 우리 학교는 AI와 디지털 활용을 함께 해 나가는 분위기라고 답했습니다.'],
   ]
 };
+function scriptRows(el,cls){
+  return (SCRIPT[el.id]||[]).map(([k,t,c])=>`<p class="${c||''}${k===step?' cur':''}${cls&&k<step?' done':''}"><span class="st">단계 ${k+1}</span>${t}</p>`).join('');
+}
 function renderScript(){
-  const el=slides[si],box=document.getElementById('script'),rows=SCRIPT[el.id]||[];
-  box.innerHTML=`<div class="h">${el.dataset.no}장 대본 · 지금 단계 ${step+1}/${el.dataset.steps} · S 키로 대본 숨기기</div>`+
-    rows.map(([k,t,c])=>`<p class="${c||''}${k===step?' cur':''}"><span class="st">단계 ${k+1}</span>${t}</p>`).join('');
+  if(!document.body.classList.contains('script'))return;
+  const el=slides[si],box=document.getElementById('script');
+  box.innerHTML=`<div class="h">${el.dataset.no}장 대본 · 지금 단계 ${step+1}/${el.dataset.steps} · S 키로 대본 숨기기</div>`+scriptRows(el);
   const cur=box.querySelector('p.cur'); if(cur)cur.scrollIntoView({block:'center',behavior:'smooth'});
 }
-function next(){const n=+slides[si].dataset.steps;if(step<n-1)step++;else if(si<slides.length-1){si++;step=0}render()}
+
+/* ── 프롬프터 ── 장 제목과 목표 시간은 content/SLIDE_SCRIPT.md 목차(2026-12-06 확정) */
+const TITLES=['강릉오성학교 AI 하이터치 수업 연구회 성과보고','3년의 AI 선도학교, 특수학교의 길을 찾다','사용하는 AI에서 만드는 AI로','수업·업무·문화, 세 가지 성과','3월, 태블릿보다 약속이 먼저','19명의 교사, 3개의 분과','‘딸깍’과 ‘한 땀 한 땀’, 두 갈래의 어려움','1학기: 함께 배우고, 고치고, 나누다','2학기: 연구회 전원, 코딩 AI 에이전트 환경','함께 설계한 수업, 두 번째 공유회','아침교실: 날짜를 모르던 학생이 오늘을 찾다','한글쓰기에서 두근두근 한글쓰기로','독도경비대: 교사 5명이 깃허브로 만들다','CANE DO: 점자로 이름을 쓰다','온라인 교무실: 방문 정보를 한곳에 모으다','혼자 조심하던 일을 학교의 절차로','학교 밖으로 이어진 자료','1년간의 성장을 데이터로 확인하다','얻은 교훈과 남은 과제'];
+const PLAN=[125,125,70,50,60,100,80,70,45,60,195,135,124,106,126,128,51,45,100];
+const planStart=i=>PLAN.slice(0,i).reduce((a,b)=>a+b,0);
+const mmss=t=>{t=Math.round(Math.abs(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const clock={acc:0,t0:null};
+const elapsed=()=>clock.acc+(clock.t0?(performance.now()-clock.t0)/1000:0);
+function playPause(force){
+  const run=force!=null?force:!clock.t0;
+  if(run&&!clock.t0)clock.t0=performance.now();
+  if(!run&&clock.t0){clock.acc=elapsed();clock.t0=null}
+  tick();
+}
+function resetClock(){clock.acc=0;clock.t0=null;tick()}
+function tick(){
+  const e=elapsed(),el=document.getElementById('pr-el');
+  el.textContent=mmss(e); el.classList.toggle('paused',!clock.t0);
+  document.getElementById('pr-play').textContent=clock.t0?'일시정지':(e>0?'계속':'시작');
+  document.getElementById('pr-play').classList.toggle('on',!!clock.t0);
+  const ps=planStart(si),d=document.getElementById('pr-diff');
+  document.getElementById('pr-plan').textContent=`이 장 계획 ${mmss(ps)}~${mmss(ps+PLAN[si])} · 남은 ${mmss(Math.max(0,1800-e))}`;
+  if(e<1){d.textContent='';return}
+  const over=e-(ps+PLAN[si]);   // 이 장 계획 끝 시각을 넘겼는가
+  if(over>0){d.textContent=`+${mmss(over)} 늦음`;d.className='late'}
+  else if(e<ps){d.textContent=`${mmss(ps-e)} 빠름`;d.className='ok'}
+  else{d.textContent='계획대로';d.className='ok'}
+}
+setInterval(()=>{if(document.body.classList.contains('prompter'))tick()},500);
+function renderPrompter(){
+  if(!document.body.classList.contains('prompter'))return;
+  const el=slides[si],n=+el.dataset.steps;
+  document.getElementById('pr-no').innerHTML=`${el.dataset.no} / ${slides.length}장<small>단계 ${step+1}/${n}</small>`;
+  document.getElementById('pr-tt').textContent=TITLES[si]||'';
+  const box=document.getElementById('pr-script');
+  box.innerHTML=`<div class="h">${el.dataset.no}장 · 목표 ${mmss(PLAN[si])}</div>`+scriptRows(el,true);
+  const cur=box.querySelector('p.cur'); if(cur)box.scrollTo({top:cur.offsetTop-box.clientHeight*0.28});
+  let nx,cue='';
+  if(step<n-1){
+    nx=`같은 장 단계 ${step+2}/${n}`;
+    const r=(SCRIPT[el.id]||[]).find(([k])=>k===step+1); if(r)nx+=`<small>${r[1].slice(0,70)}${r[1].length>70?'…':''}</small>`;
+    const c=(SCRIPT[el.id]||[]).find(([k,,t])=>k===step+1&&t==='cue'); if(c)cue=c[1];
+  }else if(si<slides.length-1){nx=`${slides[si+1].dataset.no}장 · ${TITLES[si+1]}`}
+  else nx='마지막 화면입니다';
+  document.getElementById('pr-nx').innerHTML=nx;
+  document.getElementById('pr-cue').textContent=cue;
+  tick();
+}
+function setMode(cls,on){document.body.classList.toggle(cls,on);fit();render()}
+let prfs=+(localStorage.getItem('os-prfs')||30);
+function fontSize(d){prfs=Math.max(20,Math.min(56,prfs+d));localStorage.setItem('os-prfs',prfs);document.getElementById('pr').style.setProperty('--prfs',prfs+'px');renderPrompter()}
+document.getElementById('pr').style.setProperty('--prfs',prfs+'px');
+const on=(id,f)=>document.getElementById(id).addEventListener('click',e=>{e.stopPropagation();f()});
+on('pr-play',()=>playPause()); on('pr-reset',resetClock);
+on('pr-sm',()=>fontSize(-2)); on('pr-lg',()=>fontSize(2));
+on('pr-close',()=>setMode('prompter',false));
+on('pr-prev',prev); on('pr-go',next);
+on('pr-aud',()=>{const w=window.open(location.pathname+'?view=audience#'+slides[si].dataset.no+'.'+step,'os-audience');if(!w){const b=document.getElementById('pr-aud');b.textContent='새 창을 열 수 없음 — 파일을 브라우저로 직접 여세요';setTimeout(()=>b.textContent='청중 화면 열기',4000)}});
+
+/* 청중 창과 프롬프터 창 맞추기(같은 브라우저에서 연 두 창) */
+const ch=('BroadcastChannel' in window)?new BroadcastChannel('os-deck'):null;
+let applying=false;
+function broadcast(){if(ch&&!applying)ch.postMessage({si,step})}
+if(ch)ch.onmessage=e=>{const d=e.data;if(d.hello){broadcast();return}if(d.si===si&&d.step===step)return;applying=true;si=d.si;step=d.step;render();applying=false};
+if(new URLSearchParams(location.search).get('view')==='audience')document.body.classList.add('audience');
+
+function next(){const n=+slides[si].dataset.steps;if(step<n-1)step++;else if(si<slides.length-1){si++;step=0}else return;
+  if(document.body.classList.contains('prompter')&&!clock.t0&&elapsed()===0)playPause(true);render()}
 function prev(){if(step>0)step--;else if(si>0){si--;step=+slides[si].dataset.steps-1}render()}
 addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
-  else if(e.key==='s'||e.key==='S'){document.body.classList.toggle('script');fit()}
-  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(e.key==='Home'){si=0;step=0;render()}
+  else if(e.key==='s'||e.key==='S'){setMode('script',!document.body.classList.contains('script'))}
+  else if(e.key==='p'||e.key==='P'){setMode('prompter',!document.body.classList.contains('prompter'))}
+  else if(document.body.classList.contains('prompter')&&(e.key==='t'||e.key==='T'))playPause();
+  else if(document.body.classList.contains('prompter')&&(e.key==='r'||e.key==='R'))resetClock();
+  else if(e.key==='+'||e.key==='=')fontSize(2);
+  else if(e.key==='-'||e.key==='_')fontSize(-2);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 });
-addEventListener('click',e=>{if(e.target.closest('a')||e.target.closest('#script'))return;(e.clientX>innerWidth*0.25?next:prev)()});
+addEventListener('click',e=>{if(e.target.closest('a')||e.target.closest('#script')||e.target.closest('#pr'))return;
+  if(document.body.classList.contains('prompter')){next();return}
+  (e.clientX>innerWidth*0.25?next:prev)()});
+/* 움직임이 없으면 안내 글자와 마우스 포인터를 숨긴다 */
+let idleT;function wake(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)}
+addEventListener('mousemove',wake);wake();
 const m=location.hash.match(/^#(\d+)\.(\d+)$/);
 if(m){const i=slides.findIndex(s=>s.dataset.no===m[1]);if(i>=0){si=i;step=Math.min(+m[2],+slides[i].dataset.steps-1)}}
-render();
+/* 사진 파일이 없는 환경(공개 저장소)에서는 깨진 그림 표시 대신 빈 자리로 둔다 */
+document.querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>{i.style.visibility='hidden'}));
+applying=true;render();applying=false;
+if(ch)ch.postMessage({hello:true});  // 새로 연 창은 열려 있는 창의 위치를 받아 맞춘다
 </script>
 </body>
 </html>
