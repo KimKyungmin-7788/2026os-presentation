@@ -250,6 +250,7 @@ body{font-family:'학교안심 바른돋움',sans-serif;color:var(--ink);word-br
 #s2[data-s="1"] .c:nth-child(1) .y,#s2[data-s="2"] .c:nth-child(2) .y,#s2[data-s="3"] .c:nth-child(3) .y{font-size:60px;color:var(--teal)}
 #s2[data-s="1"] .c:nth-child(1) .tp,#s2[data-s="2"] .c:nth-child(2) .tp,#s2[data-s="3"] .c:nth-child(3) .tp{font-size:26px}
 #s2 .d{margin-top:20px}
+#s2 .ld{margin-bottom:14px;padding-left:12px;border-left:4px solid var(--teal);font-size:22px;font-weight:700;line-height:1.4;color:var(--teal)}
 #s2 .d.vis{transition-delay:.35s}
 #s2 ul,#s19 ul{margin:0;padding:0;list-style:none}
 #s2 li{position:relative;padding-left:16px;margin-bottom:10px;font-size:21px;line-height:1.45;color:var(--body)}
@@ -505,6 +506,7 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     <div class="c">
       <div class="y">2025</div><div class="tp">키오스크 디지털 리터러시</div>
       <div class="d" data-at="2">
+        <div class="ld">특수학교에 맞는 AI 선도학교의 방향을 고민하다</div>
         <ul><li>키오스크 중심 행사 · 전 학급 ‘키오스크 탐험대’</li><li>학급마다 3차시 이상 모의 수업 → 지역 가게에서 직접 체험</li><li>학생·교사 만족도 높음</li></ul>
         <div class="iss"><b>남은 문제</b>컴퓨팅 사고력과 AI 활용이라는 면에서 아쉬운 평가</div>
       </div>
@@ -1218,6 +1220,7 @@ function render(){
   renderScript();
   renderPrompter();
   broadcast();
+  if(typeof SOLO!=='undefined'&&SOLO&&parent!==window)parent.postMessage({deck:1,no:el.dataset.no,step:step+1,steps:+el.dataset.steps},'*');
 }
 
 /* 확정 대본(content/SLIDE_SCRIPT.md, 2026-12-06)을 단계별로 나눔. [단계 번호, 문단, 종류] */
@@ -1415,7 +1418,10 @@ on('pr-prev',prev); on('pr-go',next);
 on('pr-aud',()=>{const w=window.open(location.pathname+'?view=audience#'+slides[si].dataset.no+'.'+step,'os-audience');if(!w){const b=document.getElementById('pr-aud');b.textContent='새 창을 열 수 없음 — 파일을 브라우저로 직접 여세요';setTimeout(()=>b.textContent='청중 화면 열기',4000)}});
 
 /* 청중 창과 프롬프터 창 맞추기(같은 브라우저에서 연 두 창) */
-const ch=('BroadcastChannel' in window)?new BroadcastChannel('os-deck'):null;
+/* solo=1: 작업대 안 미리보기. 다른 창과 맞추지 않고 혼자 움직이며, 작업대 버튼으로 넘긴다 */
+const SOLO=new URLSearchParams(location.search).get('solo')==='1';
+const ch=(!SOLO&&'BroadcastChannel' in window)?new BroadcastChannel('os-deck'):null;
+if(SOLO)addEventListener('message',e=>{const c=e.data&&e.data.deckCmd;if(c==='next')next();else if(c==='prev')prev()});
 let applying=false;
 function broadcast(){if(ch&&!applying)ch.postMessage({si,step})}
 if(ch)ch.onmessage=e=>{const d=e.data;if(d.hello){broadcast();return}if(d.si===si&&d.step===step)return;applying=true;si=d.si;step=d.step;if(document.body.classList.contains('prompter')&&!clock.t0&&elapsed()===0)playPause(true);render();applying=false};

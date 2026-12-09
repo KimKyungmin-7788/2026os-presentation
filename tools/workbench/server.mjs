@@ -12,6 +12,7 @@ const FONTS = path.join(DIR, '../../submission/booklet-10/public/fonts');
 // 대본·화면 문구·목표 시간은 content/SLIDE_SCRIPT.md, 장의 역할은 SLIDE_OUTLINE.md에서 매번 새로 읽는다.
 const BRAIN = path.join(DIR, 'brainstorm.json');
 const CONTENT = path.join(DIR, '../../content');
+const PUB = path.join(DIR, '../../presentation/public');
 const readBrain = () => fs.existsSync(BRAIN) ? JSON.parse(fs.readFileSync(BRAIN, 'utf8')) : { current: 1, slides: {} };
 function brainData() {
   const md = fs.readFileSync(path.join(CONTENT, 'SLIDE_SCRIPT.md'), 'utf8');
@@ -34,7 +35,7 @@ function brainData() {
   }
   return { current: store.current || 1, slides };
 }
-const types = { '.html': 'text/html; charset=utf-8', '.otf': 'font/otf', '.json': 'application/json; charset=utf-8' };
+const types = { '.html': 'text/html; charset=utf-8', '.otf': 'font/otf', '.json': 'application/json; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -76,7 +77,7 @@ http.createServer((req, res) => {
       } catch { res.writeHead(400); res.end(); }
     });
   }
-  const file = url.pathname === '/' ? path.join(DIR, 'index.html') : url.pathname === '/brain' ? path.join(DIR, 'brainstorm.html') : url.pathname.startsWith('/fonts/') ? path.join(FONTS, path.basename(url.pathname)) : null;
+  const file = url.pathname === '/' ? path.join(DIR, 'index.html') : url.pathname === '/brain' ? path.join(DIR, 'brainstorm.html') : url.pathname === '/old-deck' ? path.join(DIR, 'old-deck.html') : url.pathname.startsWith('/public/') && !url.pathname.includes('..') ? path.join(PUB, decodeURIComponent(url.pathname.slice(8))) : url.pathname.startsWith('/fonts/') ? path.join(FONTS, path.basename(url.pathname)) : null;
   if (!file || !fs.existsSync(file)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);

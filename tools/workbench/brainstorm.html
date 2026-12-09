@@ -57,16 +57,33 @@ textarea{font:inherit;color:#163440;border:0;outline:0;resize:none;width:100%}
 .add{background:#E1EFEE;color:#0F6B70;font-weight:700;padding:7px 12px;font-size:14px}
 
 /* 기존 대본: 오른쪽 위, 남은 높이를 채우고 안에서만 넘김 */
-.side{overflow:hidden}
-.side .old{flex:1;min-height:0;display:flex;flex-direction:column}
+.side{overflow:hidden;gap:0}
+.split{flex:none;height:14px;cursor:row-resize;display:flex;align-items:center;justify-content:center;touch-action:none}
+.split::before{content:'';width:48px;height:5px;border-radius:3px;background:#C3D2D5}
+.split:hover::before,.split.drag::before{background:#0F6B70}
+body.resizing{cursor:row-resize;user-select:none}
+body.resizing iframe{pointer-events:none}
+.side .old{flex:1;min-height:160px;display:flex;flex-direction:column}
 .side .now-card{flex:none}
 
 /* 지금 화면 */
-.now{height:24vh;width:calc(24vh*16/9);max-width:calc(100% - 24px);margin:0 auto 12px;border-radius:6px;overflow:hidden;background:#1B2B33;position:relative}
-.now iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0}
+.now{--nh:24vh;aspect-ratio:16/9;width:min(calc(var(--nh)*16/9),calc(100% - 24px));margin:0 auto 12px;border-radius:6px;overflow:hidden;background:#1B2B33;position:relative}
+.now iframe{pointer-events:none;position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0}
 .now .off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8FA3A9;font-size:14px;text-align:center;padding:20px}
 .ref{flex:1;min-height:0;overflow:auto;padding:12px 16px 14px;font-size:15px;line-height:1.75;color:#33505A;white-space:pre-wrap}
 .ref .sc{background:#EFF6F5;border-radius:8px;padding:8px 10px;margin-bottom:10px;color:#0F6B70}
+.vsw{margin-left:auto;display:flex;gap:4px;background:#EEF3F4;border-radius:8px;padding:3px}
+.vsw button{border:0;background:transparent;border-radius:6px;padding:4px 10px;font:inherit;font-size:13px;font-weight:600;color:#6D7D84;cursor:pointer}
+.vsw button.on{background:#fff;color:#163440;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.vsw #vnew.on{background:#0F6B70;color:#fff}
+.vsw button:disabled{opacity:.45;cursor:default}
+.vnote{margin:8px 12px;padding:6px 10px;border-radius:6px;font-size:13px;background:#F1F4F5;color:#4A5D64}
+.vnote.new{background:#E4F0EF;color:#0F6B70}
+.stepbar{display:flex;align-items:center;justify-content:center;gap:12px;margin:-4px 0 12px;font-size:14px;color:#33505A}
+.stepbar button{border:0;background:#E4F0EF;color:#0F6B70;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+.stepbar button:hover{background:#D2E7E5}
+.stepbar button:active{transform:scale(.95)}
+#sinfo{min-width:110px;text-align:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#163440;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media (max-width:1200px){.wrap{grid-template-columns:200px 1fr}.wrap>.col:last-child{grid-column:2}}
@@ -114,9 +131,13 @@ textarea{font:inherit;color:#163440;border:0;outline:0;resize:none;width:100%}
       <div class="ref" id="ref"></div>
     </div>
 
+    <div class="split" id="split" title="끌어서 기존 대본과 발표 화면 크기 조절 · 두 번 누르면 처음 크기"></div>
+
     <div class="card now-card">
-      <h2>지금 발표 화면 <small id="nowlbl">참고용 · 아직 이전 19장 화면</small></h2>
+      <h2>발표 화면 <span class="vsw"><button id="vold">기존 화면 · 수정 전</button><button id="vnew">새 화면 · 수정 후</button></span></h2>
+      <div class="vnote" id="nowlbl"></div>
       <div class="now" id="now"><div class="off" id="nowoff">발표 화면 서버(presentation)가 켜져 있어야 보입니다</div></div>
+      <div class="stepbar"><button id="sprev">◀ 이전 단계</button><span id="sinfo">—</span><button id="snext">다음 단계 ▶</button></div>
     </div>
 
   </div>
@@ -125,7 +146,7 @@ textarea{font:inherit;color:#163440;border:0;outline:0;resize:none;width:100%}
 
 <script>
 /* 새 17장 → 지금 발표 화면(이전 19장)의 장.단계. 합친 장은 앞쪽 장을 보여 준다. */
-const OLD={1:'1.0',2:'2.0',3:'3.0',4:'4.0',5:'11.0',6:'12.0',7:'13.0',8:'14.0',9:'15.0',10:'5.0',11:'17.0',12:'6.0',13:'7.0',14:'9.0',15:'8.0',16:'18.0',17:'19.0'};
+const OLD={1:'1.0',2:'2.0',3:'3.0',4:'1.1',5:'11.0',6:'12.0',7:'13.0',8:'14.0',9:'15.0',10:'5.0',11:'17.0',12:'6.0',13:'7.0',14:'9.0',15:'8.0',16:'18.0',17:'19.0'};
 const PRES='http://127.0.0.1:4830/';
 const CPM=260; /* 말하는 속도: 분당 260자(대본 어림과 같은 기준) */
 let D, cur=1, timer;
@@ -195,18 +216,72 @@ $('addBeat').onclick=()=>{const l=collect();l.push({say:'',show:''});beats(l);$(
 /* 기존 대본이 칸 안에 다 들어가도록 글자 크기를 줄인다(15px → 최소 11px) */
 function fitRef(){const r=$('ref');let f=15;r.style.fontSize=f+'px';while(r.scrollHeight>r.clientHeight+1&&f>11){f-=.5;r.style.fontSize=f+'px'}}
 addEventListener('resize',fitRef);
-/* 지금 발표 화면 */
-let probe=null;
+/* 발표 화면: 수정 전(19장 사본) / 수정 후(지금 발표 파일)
+   단계 버튼은 새 순서대로 넘기고, 장이 바뀌면 왼쪽 목록도 따라간다 */
+const BUILT=[1,2,3,4];  // 새 구조로 다시 만든 장
+/* 새 장 하나가 예전 화면 어디에 해당하는지: [예전 장, 첫 단계, 끝 단계(null=끝까지)] */
+const SEGS={1:[[1,0,0]],4:[[1,1,2]],10:[[5,0,null],[16,0,null]],15:[[8,0,null],[10,0,null]]};
+const segsOf=(n,isNew)=>isNew?[[n,0,null]]:(SEGS[n]||[[parseInt(OLD[n]),0,null]]);
+let view=localStorage.getItem('brain.view')||'old';
+$('vold').onclick=()=>{view='old';localStorage.setItem('brain.view',view);now()};
+$('vnew').onclick=()=>{if(BUILT.includes(cur)){view='new';localStorage.setItem('brain.view',view);now()}};
+let probe=null, segs=[], seg=0, pos=null, nextPos='start';
 async function now(){
-  const box=$('now'), o=OLD[cur];
-  $('nowlbl').textContent=`참고용 · 이전 ${parseInt(o)}장 화면${[10,15].includes(cur)?' (합친 장 가운데 하나)':''}`;
-  if(probe===null){try{await fetch(PRES,{mode:'no-cors'});probe=true}catch{probe=false}}
-  if(!probe)return;
-  let f=box.querySelector('iframe');
-  if(!f){f=document.createElement('iframe');box.appendChild(f);$('nowoff').remove()}
-  f.src=`${PRES}?view=audience&k=${cur}#${o}`;
-  const fit=()=>f.style.transform=`scale(${box.clientWidth/1280})`; fit(); addEventListener('resize',fit);
+  const box=$('now'), built=BUILT.includes(cur), useNew=built&&view==='new';
+  $('vnew').disabled=!built; $('vnew').textContent=built?'새 화면 · 수정 후':'새 화면 · 없음';
+  $('vold').classList.toggle('on',!useNew); $('vnew').classList.toggle('on',useNew);
+  segs=segsOf(cur,useNew); const at=nextPos; nextPos='start'; seg=at==='end'?segs.length-1:0; pos=null;
+  const old=segs.map(x=>x[0]+'장').join('·');
+  $('nowlbl').className='vnote'+(useNew?' new':'');
+  $('nowlbl').textContent=useNew?`수정 후 · 새로 만든 ${cur}장 화면`
+    :(built?'':`이 장은 아직 새 화면이 없습니다. 기존 화면만 있습니다. · `)+`수정 전 · 리허설 때 19장 중 ${old}${cur===4?' 안 시연·만든 계기 부분':''}${cur===1?' 표지':''}`;
+  if(useNew){if(probe===null){try{await fetch(PRES,{mode:'no-cors'});probe=true}catch{probe=false}}
+  if(!probe)return;}
+  loadFrame(useNew, at==='end');
 }
+function loadFrame(useNew, end){
+  const box=$('now'), [no,from,to]=segs[seg];
+  let f=box.querySelector('iframe');
+  if(!f){f=document.createElement('iframe');box.appendChild(f);$('nowoff')&&$('nowoff').remove()}
+  const st=end?(to??99):from;
+  f.src=useNew?`${PRES}?view=audience&solo=1&k=${cur}.${seg}.${st}#${no}.${st}`:`/old-deck?view=audience&k=${cur}.${seg}.${st}#${no}.${st}`;
+  fitNow();
+}
+const send=c=>{const f=$('now').querySelector('iframe');if(f)f.contentWindow.postMessage({deckCmd:c},'*')};
+const useNewNow=()=>BUILT.includes(cur)&&view==='new';
+$('snext').onclick=()=>{
+  if(!pos)return; const [,,to]=segs[seg], last=to??pos.steps-1;
+  if(pos.step<last)return send('next');
+  if(seg<segs.length-1){seg++;return loadFrame(useNewNow(),false)}
+  if(cur<D.slides.length){nextPos='start';go(cur+1)}
+};
+$('sprev').onclick=()=>{
+  if(!pos)return; const [,from]=segs[seg];
+  if(pos.step>from)return send('prev');
+  if(seg>0){seg--;return loadFrame(useNewNow(),true)}
+  if(cur>1){nextPos='end';go(cur-1)}
+};
+addEventListener('message',e=>{const d=e.data;if(!d||!d.deck)return;
+  pos={no:d.no,step:d.step-1,steps:d.steps};
+  const [,from,to]=segs[seg], a=d.step-from, b=(to??d.steps-1)-from+1;
+  $('sinfo').textContent=`${cur}장 · 단계 ${a}/${b}`+(segs.length>1?` (${seg+1}/${segs.length}부분)`:'');
+});
+function fitNow(){const box=$('now'),f=box.querySelector('iframe');if(f)f.style.transform=`scale(${box.clientWidth/1280})`}
+addEventListener('resize',fitNow);
+
+/* 기존 대본 ↔ 발표 화면 크기 조절 */
+(()=>{
+  const sp=$('split'), box=$('now'), side=sp.parentElement, KEY='brain.nowH';
+  const set=h=>{if(h==null)box.style.removeProperty('--nh');else box.style.setProperty('--nh',h+'px');fitNow();fitRef()};
+  const saved=+localStorage.getItem(KEY); if(saved)set(saved);
+  sp.onpointerdown=e=>{
+    const y0=e.clientY, h0=box.getBoundingClientRect().height, max=side.clientHeight-220;
+    sp.setPointerCapture(e.pointerId); sp.classList.add('drag'); document.body.classList.add('resizing');
+    sp.onpointermove=m=>{const h=Math.round(Math.max(90,Math.min(max,h0+(y0-m.clientY))));set(h);localStorage.setItem(KEY,h)};
+    sp.onpointerup=()=>{sp.onpointermove=sp.onpointerup=null;sp.classList.remove('drag');document.body.classList.remove('resizing')};
+  };
+  sp.ondblclick=()=>{localStorage.removeItem(KEY);set(null)};
+})();
 
 /* Claude에게 붙여 넣을 내용 */
 $('copy').onclick=async()=>{
