@@ -355,6 +355,324 @@ body{font-family:'학교안심 바른돋움',sans-serif;color:var(--ink);word-br
 #sWrap .fr figcaption{padding:16px 16px 0;font-size:22px;font-weight:700;line-height:1.3;word-break:keep-all}
 #sWrap .bk{transform:rotateY(180deg);background:#9FC6C3;box-shadow:inset 0 0 0 10px rgba(255,255,255,.25)}
 #sWrap .rg figure:nth-child(3n) .bk{background:#7FB5B3}#sWrap .rg figure:nth-child(3n+1) .bk{background:#C9DCDD}
+/* 12장 업무 */
+.gs .bz .bz-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.gs .bz .bz-chips span{padding:10px 18px;border-radius:999px;background:var(--tint);color:var(--teal);font-size:24px;font-weight:700}
+.gs .bz .bz-stat{position:absolute;left:0;width:1104px;display:flex;align-items:center;gap:26px;padding:16px 26px;border-radius:12px;background:var(--tint);box-sizing:border-box}
+.gs .bz .bz-stat .big-n{font-size:64px;line-height:1;white-space:nowrap}
+.gs .bz .bz-stat .t{font-size:27px;font-weight:700}
+.gs .bz .bz-stat .mut{font-size:19px;margin-top:4px}
+.gs .bz .fb{padding:12px 20px;font-size:23px}
+.gs .bz .lead.em{line-height:1;font-size:24px}
+.gs .bz-name{font-size:44px;font-weight:700;color:var(--teal)}
+.gs .bz-modal{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(18,38,38,.55);backdrop-filter:blur(3px);transform:none}
+.gs .bz-modal .sv{width:860px;box-sizing:border-box;padding:34px 44px 38px;border-radius:18px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.28);transform:scale(.94);transition:transform .5s var(--ease)}
+.gs .bz-modal.vis .sv{transform:none}
+.gs .bz-modal .sv-top{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:2px solid var(--line)}
+.gs .bz-modal .sv-tag{padding:6px 14px;border-radius:6px;background:var(--teal);color:#fff;font-size:20px;font-weight:700}
+.gs .bz-modal .sv-src{font-size:20px;color:#6b7a7a;font-weight:500}
+.gs .bz-modal .sv-q{display:flex;gap:16px;align-items:baseline;margin-top:24px;font-size:32px;font-weight:700;line-height:1.35}
+.gs .bz-modal .sv-q span{color:var(--teal);font-size:34px}
+.gs .bz-modal .sv-scale{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:28px;padding-bottom:46px}
+.gs .bz-modal .sv-scale .o{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gs .bz-modal .sv-scale .o b{width:52px;height:52px;border-radius:50%;border:3px solid #C9D6D5;display:flex;align-items:center;justify-content:center;font-size:24px;color:#9aa9a8;box-sizing:border-box}
+.gs .bz-modal .sv-scale .o em{font-style:normal;font-size:17px;color:#6b7a7a;height:22px}
+.gs .bz-modal .sv-scale .o small{font-size:17px;color:#9aa9a8}
+.gs .bz-modal .sv-scale .o.on b{background:var(--teal);border-color:var(--teal);color:#fff}
+.gs .bz-modal .sv-brace{position:absolute;left:calc(60% + 4px);right:0;bottom:0;height:34px;border:3px solid var(--teal);border-top:none;border-radius:0 0 10px 10px;text-align:center;font-size:19px;line-height:30px;color:var(--teal);transform:translateY(-4px)}
+.gs .bz-modal .sv-brace strong{font-size:22px}
+.gs .bz-modal .sv-res{display:flex;align-items:center;gap:28px;margin-top:22px;padding:18px 24px;border-radius:12px;background:var(--tint)}
+.gs .bz-modal .sv-res .n{font-size:64px;font-weight:700;color:var(--teal);line-height:1;white-space:nowrap}
+.gs .bz-modal .sv-res .n small{font-size:26px;color:#6b7a7a;margin-left:4px}
+.gs .bz-modal .sv-res .t{font-size:28px;font-weight:700}
+.gs .bz-modal .sv-dots{display:grid;grid-template-columns:repeat(12,18px);gap:6px;margin-top:10px}
+.gs .bz-modal .sv-dots i{width:18px;height:18px;border-radius:50%;background:#C9D6D5}
+.gs .bz-modal.vis .sv-dots i{animation:svDot .3s ease forwards}
+@keyframes svDot{to{background:var(--teal)}}
+.gs .bz-modal.vis .sv-dots i:nth-child(1){animation-delay:0.40s}
+.gs .bz-modal.vis .sv-dots i:nth-child(2){animation-delay:0.45s}
+.gs .bz-modal.vis .sv-dots i:nth-child(3){animation-delay:0.50s}
+.gs .bz-modal.vis .sv-dots i:nth-child(4){animation-delay:0.55s}
+.gs .bz-modal.vis .sv-dots i:nth-child(5){animation-delay:0.60s}
+.gs .bz-modal.vis .sv-dots i:nth-child(6){animation-delay:0.65s}
+.gs .bz-modal.vis .sv-dots i:nth-child(7){animation-delay:0.70s}
+.gs .bz-modal.vis .sv-dots i:nth-child(8){animation-delay:0.75s}
+.gs .bz-modal.vis .sv-dots i:nth-child(9){animation-delay:0.80s}
+.gs .bz-modal.vis .sv-dots i:nth-child(10){animation-delay:0.85s}
+.gs .bz-modal.vis .sv-dots i:nth-child(11){animation-delay:0.90s}
+.gs .bz-modal.vis .sv-dots i:nth-child(12){animation-delay:0.95s}
+.gs .bz-modal.vis .sv-dots i:nth-child(13){animation-delay:1.00s}
+.gs .bz-modal.vis .sv-dots i:nth-child(14){animation-delay:1.05s}
+.gs .bz-modal.vis .sv-dots i:nth-child(15){animation-delay:1.10s}
+.gs .bz-modal.vis .sv-dots i:nth-child(16){animation-delay:1.15s}
+.gs .bz-modal.vis .sv-dots i:nth-child(17){animation-delay:1.20s}
+.gs .bz-modal.vis .sv-dots i:nth-child(18){animation-delay:1.25s}
+.gs .bz-modal.vis .sv-dots i:nth-child(19){animation-delay:1.30s}
+.gs .bz-modal.vis .sv-dots i:nth-child(20){animation-delay:1.35s}
+.gs .bz-modal.vis .sv-dots i:nth-child(21){animation-delay:1.40s}
+.gs .bz-modal.vis .sv-dots i:nth-child(22){animation-delay:1.45s}
+.gs .bz-modal.vis .sv-dots i:nth-child(23){animation-delay:1.50s}
+.gs .bz-modal.vis .sv-dots i:nth-child(24){animation-delay:1.55s}
+.gs .bz-modal .sv-brace.lo{left:0;right:calc(40% + 4px);border-color:#C9D6D5;color:#9aa9a8}
+.gs .bz-modal .sv-brace.lo strong{font-size:19px;font-weight:500}
+.gs .bz-modal .sv-brace:not(.lo){border-width:4px;background:var(--tint)}
+.gs .bz-modal .sv-brace:not(.lo) strong{font-size:26px}
+.gs .bz-modal.vis .sv-dots i:not(.f){animation:none}
+.gs .bz .bz-flow .ar{height:34px;position:relative}
+.gs .bz .bz-flow .ar i{position:absolute;left:34px;top:4px;width:3px;height:0;background:var(--teal)}
+.gs .bz .bz-flow .ar i::after{content:"";position:absolute;left:-6px;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--teal);opacity:0}
+.gs .bz .bz-flow .gap{height:30px}
+.gs .bz .bz-flow .fb{font-size:24px;padding:16px 22px;opacity:0}
+.gs .bz.vis .bz-flow .fb{animation:riseIn .5s ease forwards}
+.gs .bz.vis .bz-flow .ar i{animation:bzDraw .4s ease forwards}
+.gs .bz.vis .bz-flow .ar i::after{animation:fadeIn .2s ease forwards}
+.gs .bz.vis .bz-flow .ping{animation:riseIn .5s ease forwards,bzPing 1.4s ease-out 2}
+.gs .bz.vis .bz-flow>:nth-child(1){animation-delay:.2s}
+.gs .bz.vis .bz-flow>:nth-child(2) i,.gs .bz.vis .bz-flow>:nth-child(2) i::after{animation-delay:.7s}
+.gs .bz.vis .bz-flow>:nth-child(3){animation-delay:1.1s,1.6s}
+.gs .bz.vis .bz-flow>:nth-child(5){animation-delay:2.2s}
+.gs .bz.vis .bz-flow>:nth-child(6) i,.gs .bz.vis .bz-flow>:nth-child(6) i::after{animation-delay:2.7s}
+.gs .bz.vis .bz-flow>:nth-child(7){animation-delay:3.1s,3.6s}
+@keyframes bzDraw{to{height:22px}}
+@keyframes bzPing{0%{box-shadow:0 0 0 0 rgba(46,125,122,.55)}100%{box-shadow:0 0 0 18px rgba(46,125,122,0)}}
+.gs .bz .bz-s1,.gs .bz .bz-s2{box-shadow:0 14px 36px rgba(0,0,0,.16);border-radius:10px}
+.gs .bz.vis .bz-s1{animation:riseIn .5s ease both}
+.gs .bz.vis .bz-s2{animation:riseIn .6s ease .7s both}
+.gs .bz .bz-cta{white-space:nowrap;font-size:21px;font-weight:500;color:var(--teal);text-align:center}
+.gs .bz .bz-cta b{font-weight:700}
+.gs .bz .bz-pb{position:absolute;left:0;top:112px;width:1104px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.gs .bz .bz-pb .pc{height:330px;box-sizing:border-box;padding:34px 40px;border-radius:16px;background:#FBEDEC;border-top:8px solid #C0453F;opacity:0}
+.gs .bz.vis .bz-pb .pc{animation:riseIn .5s ease forwards}
+.gs .bz.vis .bz-pb .pc:nth-child(2){animation-delay:.45s}
+.gs .bz .bz-pb .hd{display:flex;align-items:center;justify-content:space-between}
+.gs .bz .bz-pb .no{width:54px;height:54px;border-radius:50%;background:#C0453F;color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.gs .bz .bz-pb svg{width:64px;height:64px;fill:none;stroke:#C0453F;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.gs .bz .bz-pb .tt{margin-top:30px;font-size:42px;font-weight:700;line-height:1.25;color:#2a2f2f}
+.gs .bz .bz-pb .tt b{color:#C0453F}
+.gs .bz .bz-pb .ds{margin-top:18px;font-size:27px;font-weight:500;line-height:1.45;color:#4a5555}
+.gs .bz .bz-hub{position:absolute;left:0;top:10px;width:520px;height:450px}
+.gs .bz .bz-hub svg{position:absolute;left:0;top:0}
+.gs .bz .bz-hub line{stroke:#8CC5C0;stroke-width:3;stroke-dasharray:200;stroke-dashoffset:200}
+.gs .bz.vis .bz-hub line{animation:bzLine .6s ease forwards;animation-delay:calc(var(--d) + .5s)}
+@keyframes bzLine{to{stroke-dashoffset:0}}
+.gs .bz .bz-hub .ch{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;padding:10px 18px;border-radius:999px;background:#fff;border:2px solid #8CC5C0;font-size:21px;font-weight:700;color:#2a2f2f;opacity:0}
+.gs .bz.vis .bz-hub .ch{animation:fadeIn .4s ease forwards;animation-delay:var(--d)}
+.gs .bz .bz-hub .core{position:absolute;left:260px;top:225px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:var(--teal);color:#fff;font-size:30px;font-weight:700;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 10px var(--tint);opacity:0}
+.gs .bz.vis .bz-hub .core{animation:fadeIn .4s ease 1.4s forwards,bzPing 1.4s ease-out 1.6s 2}
+.gs .bz .bz-msg{font-size:50px;font-weight:700;line-height:1.2}
+.gs .bz .bz-msg b{color:var(--teal)}
+/* 문화 구간 14~19장 */
+.gs .cu .cu-risk{display:flex;gap:16px;margin-top:14px}
+.gs .cu .cu-risk span{padding:14px 26px;border-radius:12px;background:#FBEDEC;color:#C0453F;font-size:30px;font-weight:700}
+.gs .cu .cu-risk small{font-size:20px;font-weight:500;margin-left:6px}
+.gs .cu .cu-vs{position:absolute;left:0;top:150px;width:1104px;display:grid;grid-template-columns:1fr 70px 1fr;align-items:stretch}
+.gs .cu .cu-vs .a,.gs .cu .cu-vs .b{padding:30px 34px;border-radius:16px;min-height:250px;box-sizing:border-box}
+.gs .cu .cu-vs .a{background:#F2F4F4;color:#6b7a7a}
+.gs .cu .cu-vs .a .ic svg{width:54px;height:54px;fill:none;stroke:#9aa9a8;stroke-width:2.6}
+.gs .cu .cu-vs .b{background:var(--teal);color:#fff;opacity:0}
+.gs .cu.vis .cu-vs .b{animation:riseIn .5s ease .6s forwards}
+.gs .cu .cu-vs .t{font-size:34px;font-weight:700;margin-top:10px}
+.gs .cu .cu-vs .d{font-size:24px;line-height:1.5;margin-top:14px}
+.gs .cu .cu-vs .arr{display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--teal);font-weight:700}
+.gs .cu .cu-skill{position:absolute;inset:0}
+.gs .cu .cu-skill .badge{position:absolute;left:0;top:20px;width:470px;padding:34px 36px;border-radius:18px;background:var(--teal);color:#fff;font-size:50px;font-weight:700;line-height:1.2;box-sizing:border-box}
+.gs .cu .cu-skill .badge small{display:block;font-size:22px;font-weight:500;color:var(--teal-soft);margin-bottom:8px}
+.gs .cu .cu-skill .to{position:absolute;left:520px;top:30px;width:584px}
+.gs .cu .cu-skill .ln{padding:18px 24px;border-left:6px solid var(--teal);background:var(--tint);border-radius:4px 10px 10px 4px;font-size:27px;margin-bottom:16px;opacity:0}
+.gs .cu.vis .cu-skill .ln{animation:riseIn .5s ease forwards}
+.gs .cu.vis .cu-skill .ln:nth-child(2){animation-delay:.3s}
+.gs .cu.vis .cu-skill .ln:nth-child(3){animation-delay:.8s}
+.gs .cu .cu-skill .ppl{position:absolute;left:0;top:290px;width:1104px;display:flex;justify-content:space-between}
+.gs .cu .cu-skill .ppl i{width:70px;height:70px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center;opacity:.35}
+.gs .cu .cu-skill .ppl svg{width:42px;height:42px;fill:none;stroke:var(--teal);stroke-width:2.6}
+.gs .cu.vis .cu-skill .ppl i{animation:cuOn .4s ease forwards;animation-delay:calc(.9s + var(--k)*.08s)}
+@keyframes cuOn{to{opacity:1;background:#D7ECEA;box-shadow:0 0 0 4px var(--teal-soft)}}
+.gs .cu .cu-check{margin-top:18px}
+.gs .cu .cu-check .r{display:flex;align-items:center;gap:20px;padding:20px 26px;margin-bottom:14px;border-radius:12px;background:#F5F7F7;font-size:28px;font-weight:700;opacity:.25}
+.gs .cu .cu-check .c{width:42px;height:42px;border-radius:50%;border:3px solid #C9D6D5;display:flex;align-items:center;justify-content:center;flex:none}
+.gs .cu .cu-check .c svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3.2;opacity:0}
+.gs .cu.vis .cu-check .r{animation:cuRow .4s ease forwards}
+.gs .cu.vis .cu-check .r .c{animation:cuChk .3s ease forwards}
+.gs .cu.vis .cu-check .r .c svg{animation:fadeIn .3s ease forwards}
+.gs .cu.vis .cu-check .r:nth-child(1),.gs .cu.vis .cu-check .r:nth-child(1) .c,.gs .cu.vis .cu-check .r:nth-child(1) .c svg{animation-delay:.3s}
+.gs .cu.vis .cu-check .r:nth-child(2),.gs .cu.vis .cu-check .r:nth-child(2) .c,.gs .cu.vis .cu-check .r:nth-child(2) .c svg{animation-delay:1.1s}
+.gs .cu.vis .cu-check .r:nth-child(3),.gs .cu.vis .cu-check .r:nth-child(3) .c,.gs .cu.vis .cu-check .r:nth-child(3) .c svg{animation-delay:1.9s}
+.gs .cu.vis .cu-check .r:nth-child(4),.gs .cu.vis .cu-check .r:nth-child(4) .c,.gs .cu.vis .cu-check .r:nth-child(4) .c svg{animation-delay:2.7s}
+@keyframes cuRow{to{opacity:1;background:var(--tint)}}
+@keyframes cuChk{to{background:var(--teal);border-color:var(--teal)}}
+.gs .cu .cu-check s{color:#C0453F;font-weight:500;margin:0 6px 0 4px}
+.gs .cu .cu-check .r b{color:var(--teal)}
+.gs .cu .cu-big{position:absolute;left:0;top:40px;width:1104px;text-align:center;font-size:46px;font-weight:700;line-height:1.45}
+.gs .cu .cu-big b{color:#C0453F}.gs .cu .cu-big em{font-style:normal;color:var(--teal)}
+.gs .cu .cu-tag{position:absolute;left:50%;top:340px;transform:translateX(-50%);padding:14px 34px;border-radius:999px;background:var(--teal);color:#fff;font-size:28px;font-weight:700;white-space:nowrap}
+.gs .cu .cu-no{font-size:26px;color:#6b7a7a}.gs .cu .cu-no s{color:#C0453F}
+.gs .cu .cu-relay{display:flex;align-items:center;gap:14px;margin-top:20px}
+.gs .cu .cu-relay .p{width:120px;height:120px;border-radius:50%;background:#F2F4F4;display:flex;align-items:center;justify-content:center}
+.gs .cu .cu-relay .p svg{width:66px;height:66px;fill:none;stroke:#9aa9a8;stroke-width:2.4}
+.gs .cu .cu-relay .a{font-size:40px;font-weight:700;color:var(--teal);opacity:0}
+.gs .cu.vis .cu-relay .p{animation:cuP .4s ease forwards;animation-delay:calc(.2s + var(--k)*.55s)}
+.gs .cu.vis .cu-relay .a{animation:fadeIn .3s ease forwards;animation-delay:calc(.45s + var(--k)*.55s)}
+@keyframes cuP{to{background:var(--teal)}}
+.gs .cu.vis .cu-relay .p svg{animation:cuPs .4s ease forwards;animation-delay:inherit}
+@keyframes cuPs{to{stroke:#fff}}
+.gs .cu .cu-relay-cap{margin-top:16px;font-size:24px;color:var(--teal);font-weight:700}
+.gs .cu .cu-quote{position:absolute;left:0;top:250px;width:1104px;box-sizing:border-box;padding:26px 34px;border-radius:14px;background:var(--tint);font-size:38px;font-weight:700;line-height:1.4;opacity:0}
+.gs .cu.vis .cu-quote{animation:riseIn .5s ease 2.8s forwards}
+.gs .cu .cu-quote b{color:#9aa9a8}.gs .cu .cu-quote em{font-style:normal;color:var(--teal)}
+.gs .cu .cu-two{position:absolute;left:0;top:20px;width:1104px;display:grid;grid-template-columns:1fr 70px 1.15fr;align-items:stretch}
+.gs .cu .cu-two .g,.gs .cu .cu-two .m{padding:30px 34px;border-radius:16px;box-sizing:border-box;min-height:380px}
+.gs .cu .cu-two .g{background:#F2F4F4;color:#6b7a7a}
+.gs .cu .cu-two .m{background:var(--teal);color:#fff;opacity:0}
+.gs .cu.vis .cu-two .m{animation:riseIn .5s ease .7s forwards}
+.gs .cu .cu-two .h{font-size:22px;font-weight:700}
+.gs .cu .cu-two .t{font-size:30px;font-weight:700;margin-top:16px;line-height:1.4}
+.gs .cu .cu-two .q{margin-top:26px;font-size:28px;line-height:1.45;color:#C0453F;font-weight:700}
+.gs .cu .cu-two .big{margin-top:30px;font-size:46px;font-weight:700;line-height:1.2}
+.gs .cu .cu-two .arr{display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--teal);font-weight:700}
+.gs .cu .cu-fork{position:absolute;left:0;top:56px;width:1104px;height:120px;fill:none;stroke:var(--teal-soft);stroke-width:5}
+.gs .cu .cu-start{position:absolute;left:50%;top:0;transform:translateX(-50%);padding:12px 30px;border-radius:999px;background:var(--teal);color:#fff;font-size:26px;font-weight:700;white-space:nowrap}
+.gs .cu .cu-br{position:absolute;top:180px;width:500px;padding:22px 28px;border-radius:14px;background:var(--tint);box-sizing:border-box;text-align:center}
+.gs .cu .cu-br.l{left:26px}.gs .cu .cu-br.r{left:578px}
+.gs .cu .cu-br .nm{font-size:40px;font-weight:700;color:var(--teal)}
+.gs .cu .cu-br .d{font-size:24px;margin-top:6px}
+.gs .cu .cu-wall{position:absolute;top:310px;width:500px;min-height:150px;padding:20px 28px;border-radius:14px;background:#FBEDEC;border-top:8px solid #C0453F;box-sizing:border-box}
+.gs .cu .cu-wall.l{left:26px}.gs .cu .cu-wall.r{left:578px}
+.gs .cu .cu-wall .x{position:absolute;right:20px;top:14px;font-size:18px;font-weight:700;color:#C0453F}
+.gs .cu .cu-wall .t{font-size:30px;font-weight:700;color:#C0453F}
+.gs .cu .cu-wall .d{font-size:23px;margin-top:8px;color:#4a5555}
+.gs .cu .cu-wall .bub{margin-top:10px;font-size:21px;line-height:1.4;color:#4a5555;font-style:italic}
+.gs .cu .cu-merge{position:absolute;left:0;top:40px;width:1104px;height:150px;fill:none;stroke:var(--teal-soft);stroke-width:5}
+.gs .cu .cu-mg{position:absolute;top:0;width:420px;text-align:center;font-size:24px;font-weight:700;color:#6b7a7a}
+.gs .cu .cu-mg.l{left:66px}.gs .cu .cu-mg.r{left:618px}
+.gs .cu .cu-ans{position:absolute;left:50%;top:196px;transform:translateX(-50%);padding:20px 44px;border-radius:16px;background:var(--teal);color:#fff;font-size:42px;font-weight:700;white-space:nowrap;opacity:0}
+.gs .cu.vis .cu-ans{animation:fadeIn .5s ease .6s forwards}
+.gs .cu .cu-ans b{color:#fff;text-decoration:underline;text-underline-offset:8px}
+.gs .cu .cu-agent{position:absolute;left:0;top:330px;width:1104px;text-align:center;font-size:30px;opacity:0}
+.gs .cu.vis .cu-agent{animation:riseIn .5s ease 1.1s forwards}
+.gs .cu .cu-agent b{color:var(--teal)}
+.gs .cu .cu-oct{display:inline-block;padding:8px 18px;border-radius:8px;background:#E3C27A;color:#3a2f10;font-size:22px;font-weight:700}
+.gs .cu .cu-chain{display:flex;align-items:center;gap:12px;margin-top:22px}
+.gs .cu .cu-chain .b{flex:1;padding:22px 10px;border-radius:14px;background:var(--teal);color:#fff;text-align:center;font-size:27px;font-weight:700;line-height:1.3;opacity:0}
+.gs .cu .cu-chain .b small{display:block;font-size:18px;font-weight:500;color:var(--teal-soft);margin-top:4px}
+.gs .cu .cu-chain .a{font-size:34px;font-weight:700;color:var(--teal);opacity:0}
+.gs .cu.vis .cu-chain .b{animation:riseIn .45s ease forwards;animation-delay:calc(.2s + var(--k)*.45s)}
+.gs .cu.vis .cu-chain .a{animation:fadeIn .3s ease forwards;animation-delay:calc(.45s + var(--k)*.45s)}
+.gs .cu .cu-auto{margin-top:22px;font-size:28px;text-align:center}.gs .cu .cu-auto b{color:var(--teal)}
+.gs .cu .cu-rab{position:absolute;left:0;top:330px;width:1104px;display:flex;align-items:center;justify-content:center;gap:22px;opacity:0}
+.gs .cu.vis .cu-rab{animation:riseIn .5s ease 2.2s forwards}
+.gs .cu .cu-rab div{padding:18px 40px;border-radius:14px;background:var(--tint);font-size:36px}
+.gs .cu .cu-rab b{color:var(--teal)}.gs .cu .cu-rab span{font-size:40px;font-weight:700;color:var(--teal)}
+.gs .cu .cu-rab em{font-style:normal;font-size:26px;font-weight:700;margin-left:18px}
+.gs .cu .cu-sv{position:absolute;left:92px;top:0;width:920px;box-sizing:border-box;padding:30px 44px;border-radius:18px;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.gs .cu-sv .sv-top{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:2px solid var(--line)}
+.gs .cu-sv .sv-tag{padding:6px 14px;border-radius:6px;background:var(--teal);color:#fff;font-size:20px;font-weight:700}
+.gs .cu-sv .sv-src{font-size:19px;color:#6b7a7a}
+.gs .cu-sv .sv-q{display:flex;gap:16px;align-items:baseline;margin-top:20px;font-size:32px;font-weight:700}
+.gs .cu-sv .sv-q span{color:var(--teal);font-size:34px}
+.gs .cu .cu-bars{margin-top:26px}
+.gs .cu .cu-bars .r{display:grid;grid-template-columns:70px 1fr 90px;align-items:center;gap:16px;margin-bottom:16px}
+.gs .cu .cu-bars .k{font-size:24px;font-weight:700;color:#6b7a7a}
+.gs .cu .cu-bars .bar{height:46px;border-radius:8px;background:#F2F4F4;overflow:hidden}
+.gs .cu .cu-bars .bar i{display:block;height:100%;width:0;background:#C9D6D5;border-radius:8px}
+.gs .cu .cu-bars .now .bar i{background:var(--teal)}
+.gs .cu.vis .cu-bars .bar i{animation:cuBar .9s ease forwards}
+.gs .cu.vis .cu-bars .now .bar i{animation-delay:.7s}
+@keyframes cuBar{to{width:var(--w)}}
+.gs .cu .cu-bars .v{font-size:36px;font-weight:700;color:#9aa9a8}
+.gs .cu .cu-bars .now .v,.gs .cu .cu-bars .now .k{color:var(--teal)}
+.gs .cu .cu-bars .scale{display:grid;grid-template-columns:repeat(5,1fr);margin-left:86px;margin-right:106px;font-size:17px;color:#9aa9a8;text-align:right}
+.gs .cu .cu-up{position:absolute;right:44px;top:30px;padding:8px 18px;border-radius:999px;background:var(--teal);color:#fff;font-size:24px;font-weight:700}
+.gs .cu .cu-next{display:flex;align-items:center;gap:30px;padding:24px 34px;border-radius:16px;background:var(--tint)}
+.gs .cu .cu-next .n{font-size:84px;font-weight:700;color:var(--teal);line-height:1;white-space:nowrap}
+.gs .cu .cu-next .n small{font-size:30px;color:#6b7a7a}
+.gs .cu .cu-next .t{font-size:32px;font-weight:700}
+.gs .cu .cu-next .mut{font-size:20px;margin-top:6px}
+.gs .cu .cu-out{position:absolute;left:0;top:200px;width:1104px;display:grid;grid-template-columns:1fr 90px 1.3fr;align-items:center}
+.gs .cu .cu-out .in{padding:30px;border-radius:999px;border:3px solid var(--teal);text-align:center;font-size:32px;font-weight:700;color:var(--teal)}
+.gs .cu .cu-out .arr{text-align:center;font-size:46px;font-weight:700;color:var(--teal)}
+.gs .cu .cu-out .ex{padding:30px;border-radius:999px;background:var(--teal);color:#fff;text-align:center;font-size:36px;font-weight:700;opacity:0}
+.gs .cu .cu-out .ex small{display:block;font-size:21px;font-weight:500;color:var(--teal-soft);margin-top:6px}
+.gs .cu.vis .cu-out .ex{animation:riseIn .5s ease .8s forwards}
+.gs .cu .cu-qs{position:relative;height:330px}
+.gs .cu .cu-qs span{position:absolute;padding:20px 30px;border-radius:24px;background:#F2F4F4;font-size:34px;font-weight:700;color:#4a5555;opacity:0}
+.gs .cu .cu-qs span:nth-child(1){left:20px;top:20px}.gs .cu .cu-qs span:nth-child(2){left:520px;top:80px}.gs .cu .cu-qs span:nth-child(3){left:140px;top:210px}
+.gs .cu.vis .cu-qs span{animation:riseIn .5s ease forwards;animation-delay:calc(.2s + var(--k)*.6s)}
+.gs .cu .cu-qcap{font-size:28px;color:var(--teal);font-weight:700;text-align:center;margin-top:30px}
+.gs .cu .cu-pil{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.gs .cu .cu-pil .p{padding:26px 28px;border-radius:16px;background:var(--tint);min-height:230px;box-sizing:border-box}
+.gs .cu .cu-pil .p.cur{background:var(--teal);color:#fff}
+.gs .cu .cu-pil .p.cur b{color:#fff}
+.gs .cu .cu-pil .no{font-size:22px;font-weight:700;color:var(--teal-2)}
+.gs .cu .cu-pil .p.cur .no{color:var(--teal-soft)}
+.gs .cu .cu-pil .t{font-size:34px;font-weight:700;margin-top:10px;line-height:1.3}
+.gs .cu .cu-pil .t b{color:var(--teal)}
+.gs .cu .cu-pil .d{font-size:23px;margin-top:14px;line-height:1.5}
+.gs .cu .cu-det{position:absolute;left:0;top:262px;width:1104px;height:220px}
+.gs .cu .cu-time{display:flex;align-items:center;justify-content:center;gap:26px;height:100%;font-size:32px;font-weight:700}
+.gs .cu .cu-time span{padding:20px 30px;border-radius:14px;background:#F2F4F4;color:#6b7a7a}
+.gs .cu .cu-time em{font-style:normal;font-size:44px;color:var(--teal)}
+.gs .cu .cu-time b{padding:20px 40px;border-radius:14px;background:var(--teal);color:#fff}
+.gs .cu .cu-hc{padding-top:26px}
+.gs .cu .cu-hc .lb{font-size:22px;font-weight:700;color:#6b7a7a}
+.gs .cu .cu-hc .bar{display:flex;height:64px;margin-top:10px;border-radius:10px;overflow:hidden}
+.gs .cu .cu-hc .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;font-weight:700}
+.gs .cu .cu-hc .ai{width:90%;background:#C9D6D5;color:#4a5555}
+.gs .cu .cu-hc .hu{width:10%;background:#C0453F;color:#fff;white-space:nowrap;font-size:18px!important}
+.gs .cu .cu-hc .q{margin-top:22px;font-size:32px;font-weight:700;text-align:center}
+.gs .cu .cu-net{position:absolute;left:60px;top:10px;width:330px;height:190px}
+.gs .cu .cu-net svg{position:absolute;inset:0;width:330px;height:190px;fill:none;stroke:var(--teal-soft);stroke-width:3;stroke-dasharray:900;stroke-dashoffset:900}
+.gs .cu.vis .cu-det.vis .cu-net svg{animation:cuNet 1.6s ease .3s forwards}
+@keyframes cuNet{to{stroke-dashoffset:0}}
+.gs .cu .cu-net i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--teal);z-index:1}
+.gs .cu .cu-netcap{position:absolute;left:450px;top:50px;width:654px;font-size:30px;line-height:1.5}
+.gs .cu .cu-netcap b{color:var(--teal)}
+.gs .cu .cu-model{position:absolute;left:0;top:410px;width:1104px;text-align:center;font-size:28px;opacity:0}
+.gs .cu.vis .cu-model{animation:riseIn .5s ease 3.4s forwards}
+.gs .cu .cu-model b{color:var(--teal)}
+/* 문화 구간 사진 */
+.gs .cu .cu-vs .a{display:flex;flex-direction:column}
+.gs .cu .cu-ph14{width:100%;height:120px;object-fit:cover;border-radius:10px;filter:grayscale(.6);opacity:.85}
+#sPeer .cu-photos{display:flex;align-items:center;gap:14px;margin-top:14px}
+#sPeer .cu-photos img{width:330px;height:190px;object-fit:cover;border-radius:12px;opacity:0;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+#sPeer .cu-photos span{font-size:36px;font-weight:700;color:var(--teal);opacity:0}
+#sPeer .cu.vis .cu-photos img{animation:riseIn .5s ease forwards;animation-delay:calc(.2s + var(--k)*.7s)}
+#sPeer .cu.vis .cu-photos span{animation:fadeIn .3s ease forwards;animation-delay:calc(.55s + var(--k)*.7s)}
+#sPeer .cu-relay-cap{display:grid;grid-template-columns:330px 330px 330px;column-gap:56px;margin-top:10px;font-size:21px;text-align:center}
+#sPeer .cu-quote{top:286px;padding:18px 34px;font-size:32px}
+#sPeer .cu.vis .cu-quote{animation-delay:2.2s}
+#sPeer .cu-model{top:420px}
+#sPeer .cu.vis .cu-model{animation-delay:2.9s}
+#sEnv .cu-ph17{position:absolute;left:0;top:0;width:500px;height:350px;border-radius:14px;overflow:hidden}
+#sEnv .cu-ph17 img{width:100%;height:100%;object-fit:cover}
+#sEnv .cu-ph17 .cu-oct{position:absolute;left:16px;top:16px;font-size:24px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#sEnv .cu-chain{position:absolute;left:540px;top:0;width:564px;flex-direction:column;align-items:stretch;gap:4px;margin:0}
+#sEnv .cu-chain .b{flex:none;display:flex;align-items:baseline;justify-content:center;gap:14px;padding:10px 10px;font-size:25px}
+#sEnv .cu-chain .b small{display:inline;margin:0}
+#sEnv .cu-chain .a{text-align:center;font-size:20px;line-height:1}
+#sEnv .cu-auto{position:absolute;left:540px;top:322px;width:564px;margin:0;font-size:23px}
+#sEnv .cu-rab{top:385px}
+.gs .cu-s18 .cu-ph18{position:absolute;left:0;top:0;width:400px;height:300px;object-fit:cover;border-radius:14px}
+.gs .cu-s18 .cu-next{position:absolute;left:430px;top:0;width:674px;box-sizing:border-box;flex-wrap:wrap;gap:6px 24px}
+.gs .cu-s18 .cu-next .n{font-size:76px}
+.gs .cu-s18 .cu-next .t{font-size:29px;flex:1;min-width:300px}
+.gs .cu-s18 .cu-next .mut{flex-basis:100%;margin:0}
+.gs .cu-s18 .cu-out{left:430px;top:190px;width:674px;grid-template-columns:1fr 60px 1.4fr}
+.gs .cu-s18 .cu-out .in{padding:22px 10px;font-size:26px}
+.gs .cu-s18 .cu-out .ex{padding:20px 10px;font-size:30px}
+.gs .cu-s18 .cu-out .ex small{font-size:18px}
+.gs .cu-s18>.mut{top:330px!important;left:0}
+.gs .cu .cu-ph19{position:absolute;left:0;top:0;width:400px;height:215px;object-fit:cover;object-position:50% 80%;border-radius:12px}
+.gs .cu .cu-skill .cu-launch{position:absolute;left:0;top:0;width:490px;height:auto;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.14);opacity:0}
+.gs .cu.vis .cu-skill .cu-launch{animation:riseIn .5s ease .1s forwards}
+.gs .cu .cu-skill .to{top:20px}
+.gs .cu .cu-six{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:16px}
+.gs .cu .cu-six .r{margin:0;padding:16px 22px;font-size:27px;gap:16px}
+.gs .cu .cu-six .r small{margin-left:auto;font-size:19px;font-weight:500;color:#6b7a7a}
+.gs .cu.vis .cu-six .r,.gs .cu.vis .cu-six .r .c,.gs .cu.vis .cu-six .r .c svg{animation-delay:calc(.3s + var(--k)*.45s)!important}
+.gs .cu .cu-auto6{position:absolute;left:0;top:330px;width:1104px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:18px 26px;border-radius:14px;border:3px dashed var(--teal-soft);font-size:26px;opacity:0}
+.gs .cu .cu-auto6 b{color:var(--teal);margin-right:8px}
+.gs .cu .cu-auto6 span{padding:8px 20px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700}
+.gs .cu.vis .cu-auto6{animation:riseIn .5s ease 3.2s forwards}
 /* 시연 전환 카드 */
 .demo{position:absolute;inset:0;background:var(--teal);color:#fff;padding:48px 56px;border-radius:4px}
 .demo .tag{display:inline-block;padding:6px 14px;border:2px solid rgba(255,255,255,.6);border-radius:999px;font-size:18px;font-weight:700}
@@ -1153,47 +1471,104 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
 </section>
 
 <!-- ───────────── 15장 ───────────── -->
-<section class="slide gs" id="s15" data-steps="4" data-no="12">
-  <div class="kicker" data-from="0">업무 사례</div>
-  <h2 class="title" data-from="0">온라인 교무실 — 방문자 관리 시스템</h2>
-  <div class="rule" data-from="0"></div>
+<section class="slide gs" id="s15" data-steps="7" data-no="12">
+  <div class="kicker">둘째 · 업무</div>
+  <h2 class="title" data-at="0,1,6">온라인 교무실 — 학교 업무를 한곳에</h2>
+  <h2 class="title" data-at="2,3,4">방문자 관리 시스템</h2>
+  <h2 class="title" data-at="5">교육과정 운영 효율화 시스템</h2>
+  <div class="rule"></div>
 
-  <div class="area" data-at="0">
-    <img class="img ln abs" src="public/photos/7-1.jpg" alt="강릉오성학교 온라인 교무실 화면" style="left:0;top:6px;width:680px;height:304px">
-    <div class="abs" style="left:730px;top:6px;width:374px">
-      <div class="lbl">온라인 교무실</div>
-      <div class="sub" style="margin-top:14px">온라인 교무실에서 학사일정과 필요한 정보를 전 교직원이 함께 봅니다</div>
+  <div class="area bz" data-at="0,1">
+    <img class="img ln abs" src="public/photos/7-1.jpg" alt="강릉오성학교 온라인 교무실 화면" style="left:0;top:6px;width:640px;height:286px">
+    <div class="abs" style="left:690px;top:6px;width:414px">
+      <div class="lbl">부서마다 흩어져 있던 자료를 한곳에</div>
+      <div class="bz-chips"><span>월중행사</span><span>시간표</span><span>학적</span><span>컴퓨터 고장 신고</span></div>
+      <div class="sub" style="margin-top:18px">학교의 <b>업무 플랫폼</b></div>
     </div>
   </div>
 
-  <div class="area" data-at="1">
-    <div class="lbl">시작은 부장협의회</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px">
-      <div class="soft" style="padding:26px 28px"><span class="tagp r">문제</span><div class="lead" style="margin-top:12px;font-size:25px">외부강사를 관리하고 현황을 파악할 통계가 없음</div></div>
-      <div class="soft" style="padding:26px 28px"><span class="tagp r">문제</span><div class="lead" style="margin-top:12px;font-size:25px">보안관님께 전화·메시지로 알려, 전달되지 않는 방문자도 있음</div></div>
+  <div class="bz-modal" data-at="1">
+    <div class="sv">
+      <div class="sv-top"><span class="sv-tag">설문 응답</span><span class="sv-src">2026 교내 만족도 조사 · 응답 교사 24명</span></div>
+      <div class="sv-q"><span>Q</span>온라인 교무실로 업무와 자료를 찾기 쉬워졌다</div>
+      <div class="sv-scale">
+        <div class="o"><b>1</b><em>전혀 그렇지 않다</em><small>0명</small></div>
+        <div class="o"><b>2</b><em>&nbsp;</em><small>0명</small></div>
+        <div class="o"><b>3</b><em>보통</em><small>0명</small></div>
+        <div class="o on"><b>4</b><em>&nbsp;</em></div>
+        <div class="o on"><b>5</b><em>매우 그렇다</em></div>
+        <div class="sv-brace">4~5점 <strong>24명</strong></div>
+      </div>
+      <div class="sv-res"><div class="n"><span class="count" data-to="24">24</span><small>/24명</small></div><div><div class="t">모두 ‘그렇다’ 이상</div><div class="sv-dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div></div>
     </div>
-    <div class="lead" style="margin-top:34px;font-size:27px"><em>→</em> 연구회가 외부 출입자를 등록하고 관리하는 학교 시스템을 만들었습니다</div>
   </div>
 
-  <div class="area" data-at="2">
-    <div class="rec" style="left:0;top:0;width:640px;height:360px"><img class="poster" src="public/photos/7-2.jpg" alt=""><span class="cap">녹화 ⑥</span><span class="play"></span><span class="ft">방문자 등록과 보안관 화면 · [자료 확인 필요]</span></div>
-    <div class="abs" style="left:690px;top:0;width:414px">
+  <div class="area bz" data-at="2">
+    <div class="nar">부장협의회에서 나온 <b>두 가지 문제</b></div>
+    <div class="bz-pb">
+      <div class="pc">
+        <div class="hd"><span class="no">1</span><svg viewBox="0 0 48 48"><path d="M8 40h32M13 34V22M21 34V14M29 34v-8"/><circle cx="36" cy="14" r="7"/><path d="M36 11v4M36 18v.5"/></svg></div>
+        <div class="tt">외부강사 <b>통계가 없다</b></div>
+        <div class="ds">외부강사 현황을<br>한눈에 파악할 방법이 없었습니다</div>
+      </div>
+      <div class="pc">
+        <div class="hd"><span class="no">2</span><svg viewBox="0 0 48 48"><rect x="6" y="10" width="16" height="28" rx="2"/><path d="M26 24h6M36 24h6M38 20l4 4-4 4"/><path d="M29 18l6 12"/></svg></div>
+        <div class="tt">보안관실 <b>전달이 빠진다</b></div>
+        <div class="ds">방문 사실이 보안관실에<br>빠짐없이 전달되지 않았습니다</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="area bz" data-at="3,4">
+    <img class="img ln abs bz-s1" src="public/photos/7-2.jpg" alt="방문자 관리 시스템을 쓰는 모습" style="left:0;top:0;width:400px;height:300px;object-fit:cover">
+    <img class="img ln abs bz-s2" src="public/photos/12-dash.png" alt="방문자 관리 대시보드 화면" style="left:130px;top:158px;width:450px;height:291px;object-fit:cover;object-position:top">
+    <div class="bz-flow abs" style="left:620px;top:0;width:484px">
       <div class="fb">교직원 누구나 방문자 등록</div>
-      <div class="lead em" style="padding:4px 0 4px 24px">↓</div>
-      <div class="fb t">보안관님께 바로 전달</div>
-      <div class="fb" style="margin-top:22px">외부강사로 분류된 방문자</div>
-      <div class="lead em" style="padding:4px 0 4px 24px">↓</div>
-      <div class="fb t">대시보드 — 출입 현황 · 남은 수업 일정</div>
+      <div class="ar"><i></i></div>
+      <div class="fb t ping">보안관실에 바로 전달</div>
+      <div class="gap"></div>
+      <div class="fb">외부강사로 분류된 방문자</div>
+      <div class="ar"><i></i></div>
+      <div class="fb t ping">대시보드 — 출입 현황 · 남은 수업 일정</div>
     </div>
   </div>
 
-  <div class="area" data-at="3">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
-      <div class="stat2" style="grid-template-columns:1fr"><div class="big-n">24<small>/24</small></div><div><div class="t">온라인 교무실로 업무와 자료를 찾기 쉬워졌다</div><div class="dots" data-n="24" data-fill="24"></div></div></div>
-      <div class="stat2" style="grid-template-columns:1fr"><div class="big-n">21<small>/24</small></div><div><div class="t">학교 문제를 해결한 시스템이 실제로 도움이 되었다</div><div class="dots" data-n="24" data-fill="21"></div></div></div>
+  <div class="bz-modal" data-at="4">
+    <div class="sv">
+      <div class="sv-top"><span class="sv-tag">설문 응답</span><span class="sv-src">2026 교내 만족도 조사 · 응답 교사 24명</span></div>
+      <div class="sv-q"><span>Q</span>부장협의회에서 나온 학교 문제를 해결한 시스템이 실제로 도움이 되었다</div>
+      <div class="sv-scale">
+        <div class="o"><b>1</b><em>전혀 그렇지 않다</em></div>
+        <div class="o"><b>2</b><em>&nbsp;</em></div>
+        <div class="o"><b>3</b><em>보통</em></div>
+        <div class="o on"><b>4</b><em>&nbsp;</em></div>
+        <div class="o on"><b>5</b><em>매우 그렇다</em></div>
+        <div class="sv-brace lo">1~3점 <strong>3명</strong></div><div class="sv-brace">4~5점 <strong>21명</strong></div>
+      </div>
+      <div class="sv-res"><div class="n"><span class="count" data-to="21">21</span><small>/24명</small></div><div><div class="t">24명 중 21명 ‘그렇다’ 이상</div><div class="sv-dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div></div>
     </div>
-    <div class="mut" style="margin-top:10px">설문에 응답한 교사 24명(연구회 참여·비참여 모두)</div>
-    <div class="lead" style="margin-top:40px;padding-top:24px;border-top:2px solid var(--line);font-size:26px">외부 업체가 아니라, 우리 학교가 어떻게 일하는지 아는 <em>교사</em>가 만들었습니다</div>
+  </div>
+
+  <div class="area bz" data-at="5">
+    <img class="img ln abs bz-s1" src="public/photos/12-tt1.jpg" alt="특수학교 시간표 첫 화면" style="left:0;top:0;width:560px;height:330px;object-fit:cover">
+    <img class="img ln abs bz-s2" src="public/photos/12-tt2.jpg" alt="특수학교 시간표 편제·시수 배정 화면 사용 안내" style="left:512px;top:40px;width:592px;height:397px;object-fit:cover">
+    <div class="abs" style="left:0;top:350px;width:490px">
+      <div class="bz-name">특수학교 시간표</div>
+      <div class="sub" style="margin-top:8px;font-size:22px">고등과정부장 <b>강종균 선생님</b>이 직접 개발<br>편제·시수 배정부터 날짜별 시간표까지</div>
+    </div>
+    <div class="bz-cta abs" style="left:512px;top:452px;width:592px">다른 학교도 <b>누리집</b>에서 사용 · 문의 강종균 선생님</div>
+  </div>
+  <div class="area bz" data-at="6">
+    <div class="bz-hub">
+      <svg viewBox="0 0 520 450" width="520" height="450"><line x1="260" y1="40" x2="260" y2="225" style="--d:0.20s"/><line x1="420" y1="132" x2="260" y2="225" style="--d:0.32s"/><line x1="420" y1="318" x2="260" y2="225" style="--d:0.44s"/><line x1="260" y1="410" x2="260" y2="225" style="--d:0.56s"/><line x1="100" y1="318" x2="260" y2="225" style="--d:0.68s"/><line x1="100" y1="132" x2="260" y2="225" style="--d:0.80s"/></svg>
+      <span class="ch" style="left:260px;top:40px;--d:0.20s">월중행사</span><span class="ch" style="left:420px;top:132px;--d:0.32s">시간표</span><span class="ch" style="left:420px;top:318px;--d:0.44s">학적</span><span class="ch" style="left:260px;top:410px;--d:0.56s">컴퓨터 고장 신고</span><span class="ch" style="left:100px;top:318px;--d:0.68s">방문자 관리</span><span class="ch" style="left:100px;top:132px;--d:0.80s">특수학교 시간표</span>
+      <div class="core">온라인<br>교무실</div>
+    </div>
+    <div class="abs" style="left:590px;top:40px;width:514px">
+      <div class="bz-msg">흩어진 데이터를 <b>한곳에</b></div>
+      <div class="sub" style="margin-top:16px;font-size:27px;line-height:1.5">AI 시대에 업무 효율을 높이는<br><b>가장 좋은 방법</b>이라고 생각합니다</div>
+      <div class="nar" style="position:relative;top:0;width:auto;margin-top:40px;font-size:25px">도입을 희망하는 학교에<br><b>자료와 방법을 모두</b> 알려 드리겠습니다</div>
+    </div>
   </div>
   <div class="pno">12</div>
 </section>
@@ -1204,315 +1579,207 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     <div class="no">셋째</div>
     <svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="5"/><circle cx="11" cy="20" r="4"/><circle cx="37" cy="20" r="4"/><path d="M15 40c0-6 4-10 9-10s9 4 9 10M3 38c0-5 3-8 8-8M45 38c0-5-3-8-8-8"/></svg>
     <div class="w">문화</div>
-    <div class="s">개인의 노하우와 조심을<br><b>학교 전체의 약속과 절차</b>로 만든 일입니다</div>
+    <div class="s">혼자 애쓰던 일을<br><b>학교가 함께하는 방식</b>으로 바꾼 일입니다</div>
   </div>
   <div class="pno">13</div>
 </section>
 
-<!-- ───────────── 16장 ───────────── -->
-<section class="slide gs" id="s16" data-steps="4" data-no="14">
-  <div class="kicker" data-from="0">문화 사례</div>
-  <h2 class="title" data-from="0">공통 스킬 — 개인의 조심을 학교의 절차로</h2>
-  <div class="rule" data-from="0"></div>
+<section class="slide gs" id="sLaunch" data-steps="5" data-no="14">
+  <div class="kicker">셋째 · 문화</div>
+  <h2 class="title">에듀테크앱런치 — 개인에게 맡기지 않는 안전</h2>
+  <div class="rule"></div>
 
-  <div class="area" data-at="0">
-    <div class="lead">교사가 만든 자료가 많아질수록 걱정도 커졌습니다</div>
-    <div class="chips" style="margin-top:30px"><span>학생의 개인정보</span><span>글꼴·사진의 저작권</span><span>보안</span></div>
-    <div class="sub" style="margin-top:30px">연수도 했지만, 교사 개인에게만 맡기기에는 위험이 너무 크다고 생각했습니다.</div>
-  </div>
-
-  <div class="pipe" data-from="1"><div class="p1">기획</div><div class="p2">제작</div><div class="p3">배포</div></div>
-  <div class="sk" data-from="1" style="left:88px">특수교육 그릴미</div>
-  <div class="sk" data-from="2" style="left:830px">에듀테크앱런치</div>
-
-  <div class="abs" data-at="1" style="left:88px;top:296px;width:1104px">
-    <div class="abs" style="left:0;top:0;width:520px">
-      <div class="mut" style="margin-bottom:10px">AI가 교사에게 묻습니다</div>
-      <div class="bub">어떤 학생을 위한 자료인가요?</div><br>
-      <div class="bub">왜 필요한가요?</div>
-    </div>
-    <div class="abs" style="left:580px;top:0;width:524px">
-      <div class="lead" style="font-size:26px">답하다 보면 막연한 생각이 기획이 됩니다</div>
-      <div class="sub" style="margin-top:14px">개발 범위도 개인정보를 다루지 않는 쪽으로 안내</div>
+  <div class="area cu" data-at="0">
+    <div class="lbl">자료 개발에서 가장 중요한 세 가지</div>
+    <div class="cu-risk"><span>보안</span><span>개인정보</span><span>저작권 <small>특히 글꼴</small></span></div>
+    <div class="cu-vs">
+      <div class="a"><img class="cu-ph14" src="public/photos/14-1.jpg" alt="연구회 연수 모습"><div class="t">교사 한 사람의 조심</div><div class="d">연수하고, 여러 번 강조해도<br>한 사람에게 맡길 일이 아니다</div></div>
+      <div class="arr">→</div>
+      <div class="b"><div class="t">학교 전체가 쓰는 <b>스킬</b></div><div class="d">빠짐없이 작동하는 시스템으로</div></div>
     </div>
   </div>
 
-  <div class="abs" data-at="2" style="left:88px;top:296px;width:1104px">
-    <img class="img ln abs" src="public/photos/8-2.jpg" alt="에듀테크앱런치 — 배포 전 한 번에 점검" style="left:0;top:0;width:500px;height:276px">
-    <div class="abs" style="left:560px;top:0;width:544px">
-      <div class="mut">배포 직전에 한 번에 점검</div>
-      <div class="ck"><i>✓</i>개인정보</div>
-      <div class="ck"><i>✓</i>보안</div>
-      <div class="ck x"><i>✕</i>저작권 — 문제가 있으면 배포를 멈춤</div>
-      <div class="sub" style="margin-top:16px">무엇이 왜 문제인지 차근차근 알려 주어, 점검을 받으며 경각심을 배웁니다</div>
+  <div class="area cu" data-at="1">
+    <div class="cu-skill">
+      <img class="cu-launch" src="public/photos/14-launch.png" alt="에듀테크앱런치 — 배포 전, 한 번에 점검">
+      <div class="to">
+        <div class="lbl" style="margin-bottom:14px">연구회가 만든 학교 공통 스킬</div>
+        <div class="ln">바이브 코딩으로 자료를 만드는 <b>모든 선생님께</b> 배포</div>
+        <div class="ln">AI 에이전트에 <b>반드시</b> 넣어 쓰기</div>
+      </div>
+      <div class="ppl"><i style="--k:0"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:1"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:2"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:3"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:4"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:5"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:6"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:7"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:8"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:9"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:10"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i><i style="--k:11"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 44c0-9 7-15 16-15s16 6 16 15"/></svg></i></div>
     </div>
   </div>
 
-  <div class="abs" data-at="3" style="left:88px;top:296px;width:1104px">
-    <div class="rec" style="left:0;top:0;width:560px;height:315px"><img class="poster" src="public/photos/8-2.jpg" alt=""><span class="cap">녹화 ⑦</span><span class="play"></span><span class="ft">점검 장면 · [자료 확인 필요]</span></div>
-    <div class="abs stat2" style="left:610px;top:10px;width:494px;grid-template-columns:1fr">
-      <div class="big-n">12<small>/12</small></div>
-      <div><div class="t">공통 스킬이 자료 제작에 도움이 되었다</div><div class="w">연구회 참여 응답 교사 전원</div><div class="dots" data-n="12" data-fill="12"></div></div>
+  <div class="area cu" data-at="2">
+    <div class="lbl">배포 전, 한 번에 점검하는 여섯 가지</div>
+    <div class="cu-check cu-six">
+      <div class="r" style="--k:0"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>학생 정보 보호<small>코드 속 개인정보·민감정보</small></div>
+      <div class="r" style="--k:1"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>보안 헤더</div>
+      <div class="r" style="--k:2"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>서버·로그인 보안<small>API 키 노출</small></div>
+      <div class="r" style="--k:3"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>법적 의무 점검</div>
+      <div class="r" style="--k:4"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>폰트 라이선스<small>→ 학교안심 글꼴로</small></div>
+      <div class="r" style="--k:5"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>개인정보처리방침<small>이용약관 함께</small></div>
+    </div>
+    <div class="cu-auto6"><b>자동으로 만들어 주는 자료</b><span>에듀집 등록 자료</span><span>학운위 심의자료</span></div>
+    <div class="mut" style="position:absolute;left:0;top:455px;font-size:20px">이 스킬은 누리집에서 내려받아 쓸 수 있습니다</div>
+  </div>
+
+  <div class="area cu" data-at="3,4">
+    <div class="cu-big">AI가 들어오며 생길 수 있는 문제를<br><b>개인에게 맡기지 않고</b><br><em>함께 만든 스킬로</em> 미리 막는다</div>
+    <div class="cu-tag">이것이 저희가 만든 문화입니다</div>
+  </div>
+
+  <div class="bz-modal" data-at="4">
+    <div class="sv">
+      <div class="sv-top"><span class="sv-tag">설문 응답</span><span class="sv-src">2026.11 설문 · 응답 연구회 교사 12명</span></div>
+      <div class="sv-q"><span>Q</span>학교 공통 스킬이 자료 제작에 도움이 되었다</div>
+      <div class="sv-scale">
+        <div class="o"><b>1</b><em>전혀 그렇지 않다</em><small>0명</small></div>
+        <div class="o"><b>2</b><em>&nbsp;</em><small>0명</small></div>
+        <div class="o"><b>3</b><em>보통</em><small>0명</small></div>
+        <div class="o on"><b>4</b><em>&nbsp;</em></div>
+        <div class="o on"><b>5</b><em>매우 그렇다</em></div>
+        <div class="sv-brace">4~5점 <strong>12명</strong></div>
+      </div>
+      <div class="sv-res"><div class="n"><span class="count" data-to="12">12</span><small>/12명</small></div><div><div class="t">모두 ‘그렇다’ 이상</div><div class="sv-dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div></div>
     </div>
   </div>
+
   <div class="pno">14</div>
 </section>
 
-<section class="slide gs" id="s5" data-steps="3" data-no="15">
-  <div class="kicker">과정 ① 3월</div>
-  <h2 class="title">태블릿 사용교육 — 나눠 주기 전에 약속부터</h2>
+<section class="slide gs" id="sPeer" data-steps="1" data-no="15">
+  <div class="kicker">셋째 · 문화</div>
+  <h2 class="title">동료가 동료를 가르치다 — 특수교육만의 모델</h2>
   <div class="rule"></div>
-  <div class="abs" style="left:88px;top:180px;width:500px">
-    <div class="lead" style="font-size:26px">좋은 자료가 있어도 태블릿을 장난감으로 여기면 수업이 되지 않습니다.</div>
-    <div style="display:flex;gap:44px;margin-top:34px">
-      <div><div class="big-n">2<small>주</small></div><div class="sub" style="margin-top:8px">태블릿 사용교육<br>집중 주간</div></div>
-      <div><div class="big-n">25<small>개</small></div><div class="sub" style="margin-top:8px">모든 학급<br>새 학기 가장 먼저</div></div>
-    </div>
-    <div class="lead" data-from="1" style="margin-top:34px;font-size:26px">태블릿은 장난감이 아니라<br><em>수업의 도구</em></div>
+
+  <div class="area cu" data-at="0">
+    <div class="cu-no">외부 강사의 강의에 기대기보다</div>
+    <div class="cu-photos"><img style="--k:0" src="public/photos/15-1.jpg" alt="동료 교사가 강의하는 연수"><span style="--k:0">→</span><img style="--k:1" src="public/photos/15-2.jpg" alt="동료 교사가 옆에서 알려 주는 분과 협의"><span style="--k:1">→</span><img style="--k:2" src="public/photos/15-3.jpg" alt="다시 동료가 가르치는 연수"></div>
+    <div class="cu-relay-cap"><span>먼저 해 본 동료가 가르치고</span><span>옆에서 함께 배우고</span><span>다시 다음 동료를 가르치다</span></div>
+    <div class="cu-quote">“연수를 <b>열 번</b> 듣는 것보다<br><em>한 번</em> 가르치는 것이 더 큰 성장”</div>
+    <div class="cu-model">특수교사가 고민하고, 만들고, 함께 발전시키는 <b>특수교육만의 AI 활용 모델</b></div>
   </div>
-  <img class="img abs" data-at="0" src="public/photos/4-3.jpg" alt="태블릿으로 수업하는 학생의 손" style="left:640px;top:180px;width:552px;height:380px">
-  <div class="abs" data-from="1" style="left:640px;top:180px;width:552px">
-    <img class="img ln" src="public/photos/8-1.jpg" alt="강릉오성학교 태블릿 6가지 약속" style="width:552px;height:300px">
-    <div class="sub" style="margin-top:14px"><b>강릉오성학교 태블릿 6가지 약속</b><br>나눠 주기 전에 사용법부터 배우고 함께 다짐</div>
-  </div>
-  <div class="band" data-from="2">서두르지 않았습니다 <small>어떤 학급은 3월 한 달 동안 나눠 주지 않고, 충분히 받아들일 때까지 기다렸습니다</small></div>
   <div class="pno">15</div>
 </section>
 
-<!-- ───────────── 6장 ───────────── -->
-<section class="slide gs" id="s6" data-steps="4" data-no="16">
-  <div class="kicker">과정 ② 3~5월</div>
-  <h2 class="title">19명의 교사, 3개의 분과</h2>
+<section class="slide gs" id="sTwo" data-steps="2" data-no="16">
+  <div class="kicker">어려움</div>
+  <h2 class="title">‘딸깍’과 ‘한 땀 한 땀’ — 두 갈래의 어려움</h2>
   <div class="rule"></div>
-  <div class="abs" style="left:88px;top:182px;width:400px">
-    <div class="big-n" style="font-size:104px">19<small>명</small></div>
-    <div class="sub" style="margin-top:10px">3월 모집에 신청한 선생님<br>기간제 교원 제외 참여율 <b>70%</b></div>
-    <div class="d19"><i></i><i></i><i></i><i></i><i></i><i></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g2"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i><i class="g3"></i></div>
-  </div>
 
-  <div class="abs" data-at="0,1" style="left:540px;top:176px;width:652px">
-    <div class="ti"><b>3월 중순</b><span>연구회 모집 설명회 · 19명 신청</span></div>
-    <div class="ti" data-from="1"><b>4.29</b><span>공식 발족 · 첫 자체 연수 ‘바이브 코딩 기초’</span></div>
-    <div class="ti" data-from="1"><b>5월</b><span>Google AI Studio와 Netlify 연결 — 코드 확인, 내 자료에 이미지 넣어 배포</span></div>
-  </div>
-
-  <div class="abs" data-at="2" style="left:540px;top:176px;width:652px">
-    <div class="gr"><i style="background:var(--teal)"></i><div class="nm">초등교육분과<small>초등</small></div><div class="ct">6명</div></div>
-    <div class="gr"><i style="background:#4FA3A6"></i><div class="nm">교과·게임분과<small>중학부 · 체육전담</small></div><div class="ct">6명</div></div>
-    <div class="gr"><i style="background:#A9D1D2"></i><div class="nm">진로·전환분과<small>고등부 · 전공과</small></div><div class="ct">7명</div></div>
-    <div class="sub" style="margin-top:18px">분과마다 분과장 1명 · 선도교사 역할</div>
-  </div>
-
-  <div class="abs" data-at="3" style="left:540px;top:180px;width:652px">
-    <img class="img" src="public/photos/4-1.jpg" alt="연구회 자체 연수 장면(뒷모습)" style="width:652px;height:270px">
-    <div class="lead" style="margin-top:20px">모든 연수의 강사는 <em>연구회 교사</em>였습니다</div>
-    <div class="sub" style="margin-top:6px">먼저 배운 동료가 다음 동료를 가르쳤습니다</div>
+  <div class="area cu" data-from="0">
+    <svg class="cu-fork" viewBox="0 0 1104 120"><path d="M552 0 V40 C552 80 276 70 276 118"/><path d="M552 40 C552 80 828 70 828 118"/></svg>
+    <div class="cu-start">AI로 수업을 바꿔 보자</div>
+    <div class="cu-br l"><div class="nm">‘딸깍’</div><div class="d">한 번에 빠르게 만들어 내는 <b>효율</b></div></div>
+    <div class="cu-br r"><div class="nm">‘한 땀 한 땀’</div><div class="d">정성 들여 잘 만든 <b>웹 교육자료</b></div></div>
+    <div class="cu-wall l" data-at="1"><span class="x">벽</span><div class="t">학생이 쓰기엔 아쉬운 자료</div><div class="bub">“이렇게 애쓸 바에야, 굳이 내 수업을 바꿔 AI를 써야 할까?”</div></div>
+    <div class="cu-wall r" data-at="1"><span class="x">벽</span><div class="t">끝없는 디버깅과 기술 공부</div><div class="d">정성을 들일수록 지쳐 간다</div></div>
   </div>
   <div class="pno">16</div>
 </section>
 
-<!-- ───────────── 7장 ───────────── -->
-<section class="slide gs" id="s7" data-steps="4" data-no="17">
-  <div class="kicker">어려움</div>
-  <h2 class="title">AI 활용의 두 흐름 — ‘딸깍’과 ‘한 땀 한 땀’</h2>
+<section class="slide gs" id="sEnv" data-steps="2" data-no="17">
+  <div class="kicker">해결</div>
+  <h2 class="title">바이브 코딩을 위한 최소한의 환경</h2>
   <div class="rule"></div>
-  <div class="abs sub" style="left:88px;top:164px">처음부터 잘된 것은 아니었습니다.</div>
-  <div class="two">
-    <div class="sd soft"><div class="q">‘딸깍’</div><div class="hs">빠른 효율을 좇는 흐름</div>
-      <div data-from="1">
-        <div class="row"><span class="tagp r">어려움</span><span>결과물의 완성도가 낮아, 학생의 배움을 이끌어 내기 어려움</span></div>
-        <div class="quote">“이만큼 손이 간다면, 기존 수업을 두고 굳이 AI로 만들어야 할까?”</div>
-      </div></div>
-    <div class="sd soft"><div class="q">‘한 땀 한 땀’</div><div class="hs">정성껏 만들어 가는 흐름</div>
-      <div data-from="2">
-        <div class="row"><span class="tagp">좋은 점</span><span>결과물에 만족 · 학생의 긍정적인 변화</span></div>
-        <div class="row"><span class="tagp r">어려움</span><span>끝없는 디버깅과 피로감</span></div>
-      </div></div>
+
+  <div class="area cu" data-at="0">
+    <svg class="cu-merge" viewBox="0 0 1104 150"><path d="M276 0 C276 70 552 60 552 140"/><path d="M828 0 C828 70 552 60 552 140"/></svg>
+    <div class="cu-mg l">‘딸깍’ — 효율</div><div class="cu-mg r">‘한 땀 한 땀’ — 완성도</div>
+    <div class="cu-ans">AI 기술을 <b>한 단계 위로</b></div>
+    <div class="cu-agent">데스크톱용 <b>코딩 AI 에이전트</b> — 코덱스 · 클로드 코드</div>
   </div>
-  <div class="band" data-from="3">그래서 <small>→</small> 효율과 완성도를 함께 잡는 AI 기술 <small>+</small> 분과마다 실시간 소통 창구</div>
+
+  <div class="area cu" data-at="1">
+    <div class="cu-ph17"><img src="public/photos/17-1.jpg" alt="자체 연수 모습"><div class="cu-oct">10월 · 자체 연수</div></div>
+    <div class="cu-chain"><div class="b" style="--k:0">코딩 AI 에이전트<small>코덱스 · 클로드 코드</small></div><div class="a" style="--k:0">↓</div><div class="b" style="--k:1">깃허브<small>프로젝트 관리</small></div><div class="a" style="--k:1">↓</div><div class="b" style="--k:2">슈파베이스<small>데이터</small></div><div class="a" style="--k:2">↓</div><div class="b" style="--k:3">버셀<small>배포</small></div></div>
+    <div class="cu-auto">프로젝트 관리부터 배포까지, <b>AI가 자동으로</b></div>
+    <div class="cu-rab"><div><b>효율</b></div><span>+</span><div><b>완성도</b></div><em>두 마리 토끼를 잡는 최소한의 환경</em></div>
+  </div>
   <div class="pno">17</div>
 </section>
 
-<!-- ───────────── 8장 ───────────── -->
-<section class="slide gs" id="s8" data-steps="3" data-no="18">
-  <div class="kicker">과정 ③ 1학기</div>
-  <h2 class="title">1학기 — 함께 배우고, 고치고, 나누다</h2>
+<section class="slide gs" id="sSurvey" data-steps="3" data-no="18">
+  <div class="kicker">맺음 · 변화</div>
+  <h2 class="title">설문으로 본 변화 — 함께 성장한다</h2>
   <div class="rule"></div>
-  <div class="c3">
-    <div data-from="0"><img class="img" src="public/photos/3-1.jpg" alt="전 교직원 자체 연수 장면">
-      <div class="dt">5.20</div><div class="vb">배우다</div>
-      <div class="tx">초등교육분과장의 전 교직원 자체 연수<br><b>‘노션을 활용한 효과적인 학급경영’</b><br>연구회 연수·협의·자료를 노션에 기록</div></div>
-    <div data-from="1"><img class="img" src="public/photos/10-1.jpg" alt="분과 협의 장면(얼굴 흐림)">
-      <div class="dt">6월</div><div class="vb">고치다</div>
-      <div class="tx">분과장이 이끄는 분과 협의회<br>막힌 점을 꺼내 놓고<br>노하우와 피드백을 나눔</div></div>
-    <div data-from="2"><img class="img" src="public/photos/3-2.jpg" alt="수업 실천 공유회 장면">
-      <div class="dt">7.6</div><div class="vb">나누다</div>
-      <div class="tx">1학기 수업 실천 공유회 · <b>16명 발표</b><br>직접 만든 교육자료 시연<br>다섯별 피드백으로 실시간 별점과 의견</div></div>
+
+  <div class="area cu" data-at="0,1">
+    <div class="sv cu-sv">
+      <div class="sv-top"><span class="sv-tag">설문 응답</span><span class="sv-src">2026.11 설문 · 응답 연구회 교사 12명 · 3월은 스스로 돌아본 점수</span></div>
+      <div class="sv-q"><span>Q</span>AI를 활용해 수업자료를 직접 만들 수 있다</div>
+      <div class="cu-bars">
+        <div class="r"><span class="k">3월</span><div class="bar"><i style="--w:36.6%"></i></div><span class="v">1.83</span></div>
+        <div class="r now"><span class="k">지금</span><div class="bar"><i style="--w:88.4%"></i></div><span class="v">4.42</span></div>
+        <div class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5점</span></div>
+      </div>
+      <div class="cu-up">+2.58점</div>
+    </div>
+  </div>
+
+  <div class="bz-modal" data-at="1">
+    <div class="sv">
+      <div class="sv-top"><span class="sv-tag">설문 응답</span><span class="sv-src">2026.11 설문 · 응답 연구회 교사 12명</span></div>
+      <div class="sv-q"><span>Q</span>우리 학교는 AI와 디지털 활용을 함께 해 나가는 분위기다</div>
+      <div class="sv-scale">
+        <div class="o"><b>1</b><em>전혀 그렇지 않다</em><small>0명</small></div>
+        <div class="o"><b>2</b><em>&nbsp;</em><small>0명</small></div>
+        <div class="o"><b>3</b><em>보통</em><small>0명</small></div>
+        <div class="o on"><b>4</b><em>&nbsp;</em></div>
+        <div class="o on"><b>5</b><em>매우 그렇다</em></div>
+        <div class="sv-brace">4~5점 <strong>12명</strong></div>
+      </div>
+      <div class="sv-res"><div class="n"><span class="count" data-to="12">12</span><small>/12명</small></div><div><div class="t">모두 ‘그렇다’ 이상 — 함께 성장하고 있다</div><div class="sv-dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div></div>
+    </div>
+  </div>
+
+  <div class="area cu cu-s18" data-at="2">
+    <img class="cu-ph18" src="public/photos/18-1.jpg" alt="함께 배우는 연구회 선생님들">
+    <div class="cu-next">
+      <div class="n"><span class="count" data-to="18">18</span><small>/19명</small></div>
+      <div class="t">내년에도 함께 더 깊이 배우고 활용하고 싶다</div>
+      <div class="mut">연구회 교사 19명 중, 휴직을 앞둔 1명을 뺀 모두</div>
+    </div>
+    <div class="cu-out">
+      <div class="in">학교 안 연구회</div>
+      <div class="arr">→</div>
+      <div class="ex">학교 밖 연구회<small>도내 관심 있는 선생님을 새 회원으로</small></div>
+    </div>
+    <div class="mut" style="position:absolute;left:0;top:452px;font-size:20px">많은 선생님이 인사이동으로 학교를 떠나게 되어, 더 큰 모임으로 키우는 방안을 고민하고 있습니다</div>
   </div>
   <div class="pno">18</div>
 </section>
 
-<!-- ───────────── 9장 ───────────── -->
-<section class="slide gs" id="s9" data-steps="2" data-no="19">
-  <div class="kicker">과정 ④ 2학기</div>
-  <h2 class="title">2학기 — 19명 전원의 코딩 AI 에이전트 환경</h2>
+<section class="slide gs" id="sPrin" data-steps="5" data-no="19">
+  <div class="kicker">맺음 · 1년의 답</div>
+  <h2 class="title">특수교사의 AI 활용, 세 가지 원칙</h2>
   <div class="rule"></div>
-  <div class="chain">
-    <div class="nd" data-from="0"><div class="ic two"><img src="public/icons/claude.png" alt="Claude"><img src="public/icons/codex.png" alt="Codex"></div><div class="nm">클로드 코드 · 코덱스</div><div class="ro">코드를 쓰는 AI 에이전트</div></div>
-    <div class="nd" data-from="0" style="transition-delay:.15s"><div class="ic"><img src="public/icons/github.png" alt="GitHub"></div><div class="nm">깃허브</div><div class="ro">코드 저장 · 협업</div></div>
-    <div class="nd" data-from="0" style="transition-delay:.3s"><div class="ic"><img src="public/icons/supabase.png" alt="Supabase"></div><div class="nm">슈파베이스</div><div class="ro">데이터 저장</div></div>
-    <div class="nd" data-from="0" style="transition-delay:.45s"><div class="ic"><img src="public/icons/vercel.png" alt="Vercel"></div><div class="nm">버셀</div><div class="ro">웹으로 배포</div></div>
+
+  <div class="area cu" data-at="0">
+    <div class="cu-qs"><span style="--k:0">뒤처지는 것은 아닐까?</span><span style="--k:1">AI를 어디까지 써야 할까?</span><span style="--k:2">특수교사가 AI를 잘 쓴다는 것은?</span></div>
+    <div class="cu-qcap">AI 대전환의 시대, 혼란과 불안 속에서 1년을 보내며 찾은 답</div>
   </div>
-  <div class="abs" style="left:88px;top:400px;width:1104px;display:flex;justify-content:space-between;align-items:center;padding:24px 32px;background:var(--tint);border-radius:6px">
-    <div class="lead" style="font-size:26px">하나로 연결해 개발 과정을 자동화하고<br>교육자료를 더 정교하게 고도화</div>
-    <div style="text-align:right"><div class="big-n" style="font-size:60px">19<small>명 전원</small></div><div class="sub">10월 자체 줌 연수</div></div>
+
+  <div class="area cu" data-from="1">
+    <div class="cu-pil">
+      <div class="p" data-from="1"><span class="no">하나</span><div class="t">기준은 <b>학생</b></div><div class="d">효율의 목표도 학생<br>줄어든 시간은 학생에게</div></div>
+      <div class="p" data-from="2"><span class="no">둘</span><div class="t">시작과 끝은 <b>특수교사</b></div><div class="d">아이들을 가장 잘 아는<br>전문가가 주도권을</div></div>
+      <div class="p" data-from="3"><span class="no">셋</span><div class="t"><b>공유</b>와 <b>확산</b></div><div class="d">나만의 AI에 갇히지 않고<br>커뮤니티와 나눔으로</div></div>
+    </div>
+    <div class="cu-det" data-at="1"><div class="cu-time"><span>AI로 줄어든 업무 시간</span><em>→</em><b>학생에게</b></div></div>
+    <div class="cu-det" data-at="2"><div class="cu-hc"><div class="lb">인간 기여도</div><div class="bar"><i class="ai">AI 90%</i><i class="hu">사람 10%</i></div><div class="q">이것을 특수교사가 만든 자료라 할 수 있을까요?</div></div></div>
+    <div class="cu-det" data-at="3"><img class="cu-ph19" src="public/photos/19-1.jpg" alt="자료를 나누는 성과 공유회"><div class="cu-netcap">자기만의 AI에 빠질수록 끊어지기 쉬운 관계를<br><b>커뮤니티와 나눔</b>으로 잇습니다</div></div>
   </div>
-  <div class="band" data-from="1">두 갈래의 어려움을 함께 풀기 위한 선택 <small>빠르지만 얕은 자료 · 정성스럽지만 지치는 과정</small></div>
+
+  <div class="sec" data-at="4">
+    <div class="k" style="font-size:26px;opacity:.8;margin-bottom:10px">강릉오성학교 학교 안 연구회 성과보고</div>
+    <div class="w" style="font-size:96px">감사합니다</div>
+    <div class="s">기준은 <b>학생</b> · 시작과 끝은 <b>특수교사</b> · <b>공유와 확산</b></div>
+  </div>
   <div class="pno">19</div>
 </section>
-
-<!-- ───────────── 10장 ───────────── -->
-<section class="slide gs" id="s10" data-steps="3" data-no="20">
-  <div class="kicker">과정 ⑤ 2학기</div>
-  <h2 class="title">함께 설계한 수업, 두 번째 공유회</h2>
-  <div class="rule"></div>
-  <div class="abs flow" style="left:88px;top:180px;width:1104px">
-    <div class="fb"><span class="k">9월</span>동료장학 수업 공동 설계<span class="s">내 자료가 수업에서 할 역할을 함께 검토</span></div>
-    <div class="ar">→</div>
-    <div class="fb"><span class="k">실천 후</span>활동 보고서로 기록<span class="s">11월 공유회 준비의 바탕</span></div>
-    <div class="ar">→</div>
-    <div class="fb t"><span class="k">11.2</span>2학기 수업 실천 공유회<span class="s">13명 발표</span></div>
-  </div>
-  <img class="img abs" src="public/photos/4-4.jpg" alt="수업 실천 공유회 장면" style="left:88px;top:340px;width:520px;height:226px">
-  <div class="abs stat2" data-from="1" style="left:660px;top:350px;width:532px">
-    <div class="big-n">12<small>/12</small></div>
-    <div><div class="t">수업을 함께 설계하고 사례를 나눈 것이 내 수업을 바꾸는 데 도움</div><div class="w">설문에 응답한 연구회 교사</div><div class="dots" data-n="12" data-fill="12"></div></div>
-  </div>
-  <div class="band" data-from="2">지금부터 연구회의 결과물을 직접 보여 드리겠습니다 <small>→ 사례와 시연</small></div>
-  <div class="pno">20</div>
-</section>
-
-<!-- ───────────── 17장 ───────────── -->
-<section class="slide gs" id="s17" data-steps="2" data-no="21">
-  <div class="kicker">공유</div>
-  <h2 class="title">특수교육 디지털 교육자료 누리집</h2>
-  <div class="rule"></div>
-  <img class="img ln abs" src="public/photos/8-3.jpg" alt="특수교육 디지털 교육자료 누리집 화면" style="left:88px;top:180px;width:540px;height:304px">
-  <div class="abs" style="left:88px;top:512px;width:540px;display:flex;align-items:center;gap:20px">
-    <div class="search" style="flex:1">특수교육 디지털 교육자료 누리집</div>
-    <img src="public/icons/hub-qr.png" alt="누리집 QR 코드" style="width:112px;height:112px">
-  </div>
-  <div class="abs" style="left:680px;top:172px;width:512px">
-    <div class="vr"><b>1</b><div>자료를 나누고<small>특수교사라면 누구나 가져다 쓰고, 올리기</small></div></div>
-    <div class="vr"><b>2</b><div>만드는 법을 배우고<small>연구회 연수자료로 AI 자료 제작 익히기</small></div></div>
-    <div class="vr"><b>3</b><div>함께 만들 동료를 찾다<small>아이디어가 있으면 함께 만들 동료 찾기</small></div></div>
-  </div>
-  <div class="abs stat2" data-from="1" style="left:680px;top:480px;width:512px">
-    <div class="big-n" style="font-size:72px">11<small>/12</small></div>
-    <div><div class="t" style="font-size:19px">연구회에 참여하지 않은 교사도 동료 교사가 만든 자료를 썼다</div><div class="dots" data-n="12" data-fill="11"></div></div>
-  </div>
-  <div class="pno">21</div>
-</section>
-
-<!-- ───────────── 18장 ───────────── -->
-<section class="slide" id="s18" data-steps="3" data-no="22">
-  <div class="kicker">설문 결과</div>
-  <h2 class="title">연구회 참여 교사의 변화 — 3월과 11월 비교</h2>
-  <div class="rule"></div>
-  <div class="meta">2026.11.27 설문 · 응답 <b>24명</b>(연구회 참여 12 · 비참여 12) · 아래 수치는 모두 <b>연구회 참여 교사 12명</b> 기준</div>
-
-  <div class="hero b" data-show="0,1,2">
-    <div class="q">AI를 활용해 수업자료를 직접 만들 수 있다</div>
-    <div class="bars">
-      <div class="grid5"><span><i>1</i></span><span><i>2</i></span><span><i>3</i></span><span><i>4</i></span><span><i>5</i></span></div>
-      <div class="bar-row"><div class="k">3월</div><div class="track"><div class="fill a"><span class="v">1.83</span></div></div></div>
-      <div class="bar-row"><div class="k">현재</div><div class="track"><div class="fill b2"><span class="v">4.42</span></div></div></div>
-    </div>
-    <div class="delta"><div class="n">+<span class="count" data-to="2.58" data-dec="2">0.00</span><span class="u">점</span></div><div class="s">5점 만점, 연구회 참여 교사 12명 평균</div></div>
-  </div>
-
-  <div class="minor b" data-show="1">
-    <div class="mrow"><div class="q">학생에 맞게 자료 수준을 조정할 수 있다</div>
-      <div class="dumb" data-a="2.50" data-b="4.33"><div class="ln"></div><div class="seg"></div><div class="p a"></div><div class="p b2"></div><span class="lb la">2.50</span><span class="lb lb2">4.33</span></div></div>
-    <div class="mrow"><div class="q">AI로 학교와 업무의 문제를 해결할 수 있다</div>
-      <div class="dumb" data-a="2.42" data-b="4.42"><div class="ln"></div><div class="seg"></div><div class="p a"></div><div class="p b2"></div><span class="lb la">2.42</span><span class="lb lb2">4.42</span></div></div>
-  </div>
-
-  <div class="stats b" data-show="2">
-    <div class="stat"><div class="n"><span class="count" data-to="11">0</span><small>/12</small></div>
-      <div><div class="t">수업 준비나 업무 시간이 줄었다</div><div class="waffle" data-n="12" data-fill="11"></div></div></div>
-    <div class="stat"><div class="n"><span class="count" data-to="12">0</span><small>/12</small></div>
-      <div><div class="t">우리 학교는 AI와 디지털 활용을<br>함께 해 나가는 분위기다</div><div class="waffle" data-n="12" data-fill="12"></div></div></div>
-  </div>
-
-  <div class="foot">긍정 응답은 5점 척도의 4~5점. 3월 점수는 회고식 자기평가이며 사전·사후검사가 아니다.</div>
-  <div class="pno">22</div>
-</section>
-
-<!-- ───────────── 19장 ───────────── -->
-<section class="slide gs" id="s19" data-steps="3" data-no="23">
-  <div class="kicker">마무리</div>
-  <h2 class="title">특수학교 AI 활용의 방향과 남은 과제</h2>
-  <div class="rule"></div>
-  <div class="abs" data-from="0" style="left:88px;top:176px;width:520px">
-    <div class="lbl" style="margin-bottom:12px">한 해 동안 정리한 방향</div>
-    <div class="r"><b>1</b><div>AI 활용의 목적은 효율이 아니라 학생</div></div>
-    <div class="r"><b>2</b><div>결정은 학생을 가장 잘 아는 교사가</div></div>
-    <div class="r"><b>3</b><div>안전과 윤리는 개인이 아니라 시스템으로</div></div>
-  </div>
-  <div class="abs" data-from="1" style="left:660px;top:176px;width:532px">
-    <div class="lbl" style="margin-bottom:12px">남은 과제</div>
-    <div class="r"><b>1</b><div>공유와 참여로 기술의 장벽과 격차 줄이기<small>연구회 참여 교사와 비참여 교사 사이의 AI 활용 격차</small></div></div>
-    <div class="r"><b>2</b><div>화면에서 배운 것을 실생활로 일반화하는 교육 모델</div></div>
-    <div class="r"><b>3</b><div>지속 가능하고 성장하는 연구회<small>인사이동에 대비해 학교 밖 연구회로 확장, 신규 회원 모집</small><span class="hl">19명 중 18명, 내년에도 함께</span></div></div>
-  </div>
-  <div class="layer end" data-at="2">
-    <div class="cv-k" style="position:absolute;left:88px;top:170px;font-size:21px;font-weight:700;color:var(--teal)">강릉오성학교 AI 하이터치 수업 연구회</div>
-    <h2>사용하는 AI에서<br><em>만드는 AI로</em></h2>
-    <div class="abs" style="left:88px;top:470px;font-size:30px;font-weight:700;color:var(--body)">감사합니다</div>
-  </div>
-  <div class="pno">23</div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 </div>
 <div id="hud"></div>
@@ -1588,7 +1855,7 @@ function render(){
   slides.forEach((el,i)=>el.classList.toggle('on',i===si));
   /* 18장을 떠나면 처음 상태로 되돌려, 다시 들어올 때 막대가 자라게 한다 */
   const s18=document.getElementById('s18');
-  if(slides[si]!==s18){const h=s18.querySelector('.hero');clearTimeout(h._t);h.classList.remove('on-1');s18.querySelectorAll('.count').forEach(c=>{c.dataset.on='false';countUp(c,false)})}
+  if(s18&&slides[si]!==s18){const h=s18.querySelector('.hero');clearTimeout(h._t);h.classList.remove('on-1');s18.querySelectorAll('.count').forEach(c=>{c.dataset.on='false';countUp(c,false)})}
   slides.forEach((s,i)=>{if(i!==si&&s.classList.contains('gs'))s.querySelectorAll('.count').forEach(c=>{if(c.dataset.on==='true'){c.dataset.on='false';countUp(c,false)}})});
   const el=slides[si]; el.dataset.s=step;
   if(el.classList.contains('gs'))genStep(el);
@@ -1725,15 +1992,47 @@ const SCRIPT={
     [0,"둘째, 업무입니다. AI로 자료를 만드는 같은 방식은 학교의 업무도 바꿨습니다."],
   ],
   sCul:[
-    [0,"셋째, 문화입니다. 개인의 노하우와 조심을 학교 전체의 약속과 절차로 만든 일입니다."],
+    [0,"셋째, 문화입니다. 혼자 애쓰던 일을 학교가 함께하는 방식으로 바꾼 일입니다."],
+  ],
+  sLaunch:[
+    [0,"먼저 저희 연구회가 특히 내세우고 싶은 점이 있습니다. 자료를 개발할 때 가장 중요한 것은 보안과 개인정보, 그리고 저작권입니다. 교감 선생님께서도 자료를 배포할 때마다 늘 글꼴 저작권을 강조하십니다. 연구회 선생님들께 연수도 하고 여러 번 강조했지만, 이 일은 한 사람에게 맡길 일이 아니라고 보았습니다. 그래서 학교 전체가 쓰는 스킬로 만들어, 빠짐없이 작동하도록 시스템으로 만들었습니다."],
+    [1,"연구회가 만든 에듀테크앱런치입니다. 바이브 코딩으로 자료를 만드는 선생님들께 모두 나눠 드렸고, AI 에이전트에 반드시 넣어 쓰도록 했습니다."],
+    [2,"[녹화: 점검 장면]","cue"],
+    [2,"개발을 마치고 배포하기 전에, 이 스킬이 한 번에 점검합니다. 학생 정보 보호, 보안 헤더, 서버와 로그인 보안, 법적 의무, 폰트 라이선스, 그리고 개인정보처리방침까지 여섯 가지입니다. 저작권에 문제가 되는 글꼴이 있으면 학교안심 글꼴로 바꿔 줍니다. 여기에 더해, 에듀집 등록 자료와 학교운영위원회 심의자료도 자동으로 만들어 줍니다. 이 스킬은 누리집에서 내려받아 쓰실 수 있습니다."],
+    [3,"AI가 들어오면서 생길 수 있는 문제를 개인에게 맡기지 않고, 함께 만든 스킬로 미리 막는 것. 이것이 저희가 만든 문화입니다."],
+    [4,"이 공통 스킬이 자료 제작에 도움이 되었다는 데, 응답한 연구회 선생님 열두 명 모두가 동의했습니다."],
+  ],
+  sPeer:[
+    [0,"선생님들은 1년 동안 많이 애쓰셨고, 그만큼 성장하셨습니다. 제가 꼭 강조하고 싶은 것은 그 성장의 방식입니다. AI 연수라고 하면 흔히 외부 강사를 모셔 와 강의를 듣습니다. 저희 방식은 조금 달랐습니다. 저희가 먼저 시도하고, 학생에 대해 고민하며 실천해 본 뒤, 먼저 해 본 동료 교사가 다른 선생님을 가르치는 방식으로 함께 성장했습니다. 연수를 열 번 듣는 것보다 한 번 가르치는 것이 훨씬 큰 성장이 된다고 믿었기 때문입니다. 그리고 특수교사가 직접 고민하고 만들고 함께 발전시키는, 특수교육만의 AI 활용 모델을 만들고자 했습니다. 이것이 저희 연구회의 장점이라고 생각합니다."],
+  ],
+  sTwo:[
+    [0,"이 과정에서 선생님들이 두 갈래로 나뉘기도 했습니다. AI로 수업을 바꿔 보자고 했을 때, 한 무리는 이른바 ‘딸깍’ 한 번으로 빠르게 만들어 내는 효율을 원했고, 다른 무리는 한 땀 한 땀 정성 들여 잘 만든 웹 교육자료를 원했습니다."],
+    [1,"두 무리 모두 벽에 부딪혔습니다. 효율을 좇은 쪽은 쉽게 만들 수는 있었지만 학생들이 쓰기에는 아쉬운 자료가 많았고, ‘이렇게 애쓸 바에야 굳이 내 수업을 바꿔 AI를 써야 할까’라는 질문도 나왔습니다. 정성을 들인 쪽은 반대로 끝없는 디버깅과 기술 공부에 지쳐 있었습니다."],
+  ],
+  sEnv:[
+    [0,"저희가 택한 답은 AI 기술을 한 단계 끌어올리는 것이었습니다. 효율과 완성도를 함께 얻으려면 바이브 코딩을 수월하게 할 최소한의 환경이 필요하다고 보았고, 가장 좋은 환경으로 코덱스와 클로드 코드 같은 데스크톱용 코딩 AI 에이전트를 찾았습니다."],
+    [1,"그래서 10월에 자체 연수를 준비해, 코딩 AI 에이전트를 설치하고 프로젝트를 관리하는 방법, 그리고 깃허브와 슈파베이스, 버셀을 이어 배포까지 AI가 자동으로 해 주는 환경을 함께 갖췄습니다. 그 뒤로 선생님들은 더 효율적으로 만들면서도 완성도 있는 결과물을 얻을 수 있게 되었습니다. 효율과 완성도, 두 마리 토끼를 잡는 방법. 저희는 이것을 바이브 코딩을 위한 최소한의 환경이라고 생각합니다."],
+  ],
+  sSurvey:[
+    [0,"이렇게 보낸 1년의 변화는 선생님들의 응답에서 확인할 수 있었습니다. 11월 설문에서 3월과 지금의 나를 돌아보게 했더니, ‘AI를 활용해 수업자료를 직접 만들 수 있다’는 문항이 5점 만점에 1.83점에서 4.42점으로 올랐습니다."],
+    [1,"우리 학교는 AI와 디지털 활용을 함께 해 나가는 분위기라는 문항에는 응답한 연구회 선생님 열두 명 모두가 그렇다고 답했습니다. 서로 도움을 주고받으며 함께 성장하고 있다는 뜻으로 읽었습니다."],
+    [2,"내년에도 연구회가 이어진다면 함께하겠느냐는 물음에는, 휴직을 앞둔 한 분을 빼고 열아홉 명 중 열여덟 명이 더 깊이 배우고 활용하고 싶다고 답했습니다. 다만 많은 선생님이 인사이동으로 학교를 떠나시게 됩니다. 그래서 내년에는 학교 안 연구회를 학교 밖 연구회로 넓히고, AI로 교육자료를 만들거나 업무와 학교를 바꾸는 데 관심 있는 도내 선생님들을 새 회원으로 모아 더 큰 모임으로 키우는 방안을 고민하고 있습니다."],
+  ],
+  sPrin:[
+    [0,"이렇게 1년 동안 연구회를 하며 저희는 세 가지 원칙을 세웠습니다. AI 대전환의 시대, 혼란스럽고 불안한 것이 현실입니다. 뒤처지는 것은 아닐까, AI를 어디까지 써야 할까, 특수교사가 AI를 잘 쓴다는 것은 무엇일까. 이 물음을 안고 1년을 보냈고, 조금 뻔할 수 있지만 답을 세 가지로 정리했습니다."],
+    [1,"첫째, AI 활용의 기준은 학생이어야 합니다. 효율을 좇는 것이 잘못이라는 뜻은 아닙니다. 누구나 생활이 편리해지고 업무가 효율적이기를 바랍니다. 다만 그 효율의 목표 또한 학생이어야 합니다. AI로 업무와 작업이 줄어든다면, 그 시간을 학생에게 쓰는 것이 올바른 방향이라고 생각합니다."],
+    [2,"둘째, AI로 무언가를 만들고 결정할 때 시작과 끝은 특수교사가 이끌어야 합니다. 결과물에 사람이 얼마나 기여했는지를 따지는 ‘인간 기여도’라는 개념이 있습니다. AI가 90%를 만들고 사람은 10%만 손댔다면, 그것을 특수교사가 만든 자료라고 할 수 있을까요? 현장의 아이들을 가장 잘 아는 전문가, 특수교사가 주도권을 쥐어야 합니다."],
+    [3,"셋째, 공유와 확산입니다. 자기만의 알고리즘, 나에게 맞춘 AI 환경에 빠져들수록 소통과 관계는 끊어지기 쉽습니다. 그래서 저희는 커뮤니티를 만들고 나눔을 실천하기로 했습니다. 이 방향이 앞으로도 꾸준히 공유되고 발전하기를 바랍니다."],
+    [4,"지난 아홉 달 남짓, 저희 강릉오성학교 선생님들이 보여 주신 교육에 대한 열정과 성장을 보고드렸습니다. 끝까지 들어 주셔서 감사합니다. 이상으로 강릉오성학교 학교 안 연구회의 성과보고를 마치겠습니다."],
   ],
   s15:[
-    [0,"강릉오성학교는 온라인 교무실을 운영하며, 학사일정과 필요한 정보를 전 교직원이 함께 보고 있습니다."],
-    [1,"그중 대표 사례는 방문자 관리 시스템입니다. 시작은 부장협의회였습니다. 외부강사를 관리하고 현황을 파악할 통계가 없다는 문제가 나왔습니다. 보안관님께는 전화나 메시지로 알리다 보니, 미처 전달되지 않는 방문자도 있었습니다."],
-    [1,"그래서 연구회가 외부 출입자를 등록하고 관리하는 학교 시스템을 만들었습니다."],
-    [2,"[녹화: 방문자 등록과 보안관 화면]","cue"],
-    [2,"전 교직원 누구나 방문자를 등록하면 바로 보안관님께 전달됩니다. 외부강사로 분류된 방문자는 별도의 대시보드에서 출입 현황과 남은 수업 일정까지 한눈에 볼 수 있습니다."],
-    [3,"온라인 교무실로 업무와 자료를 찾기 쉬워졌다는 문항에는 응답 교사 스물네 명 모두가 그렇다고 답했습니다. 학교 문제를 해결한 시스템이 실제로 도움이 되었다는 답은 스물한 명이었습니다. 외부 업체가 아니라 우리 학교가 어떻게 일하는지 아는 교사가 만들었기에 가능했다고 생각합니다."],
+    [0,"강릉오성학교는 온라인 교무실을 운영하고 있습니다. 월중행사와 시간표, 학적, 컴퓨터 고장 신고까지, 부서마다 흩어져 있던 자료를 한곳에 모은 업무 플랫폼입니다."],
+    [1,"교내 만족도 조사에서 응답한 교사 스물네 명 모두가 온라인 교무실로 업무와 자료를 찾기 쉬워졌다고 답했습니다."],
+    [2,"이 플랫폼 위에, 학교의 문제를 하나씩 푸는 시스템을 더해 가고 있습니다. 대표적인 것이 방문자 관리 시스템입니다. 부장협의회에서 두 가지 문제가 나왔습니다. 외부강사 현황을 파악할 통계가 없었고, 방문 사실이 보안관실에 빠짐없이 전달되지 않았습니다."],
+    [3,"지금은 교직원 누구나 방문자를 등록하면 보안관실에 바로 전달됩니다. 외부강사로 분류된 방문자는 별도 대시보드에서 출입 현황과 남은 수업 일정까지 함께 관리됩니다."],
+    [4,"응답 교사 스물네 명 중 스물한 명이 이 시스템이 실제로 도움이 되었다고 답했습니다."],
+    [5,"또 다른 사례는 교육과정 운영입니다. 저희 연구회의 고등과정부장인 강종균 선생님은 교육과정 시수 운영과 시간표를 효율적으로 기록하고 관리하기 위해 ‘특수학교 시간표’라는 시스템을 직접 개발해 쓰고 있습니다. 다른 학교의 교육과정부장, 과정부장님들도 저희 누리집에서 자료를 사용하실 수 있고, 자세한 사용 방법은 개발자인 강종균 선생님께 물어보시면 친절하게 알려 주신다고 합니다."],
+    [6,"이처럼 학교에 흩어진 데이터를 한곳에 모으는 플랫폼, 온라인 교무실은 AI 시대에 업무 효율을 높이는 가장 좋은 방법이라고 생각합니다. 온라인 교무실 도입을 희망하는 학교가 있다면, 관련 자료와 방법을 모두 알려 드리겠습니다."],
   ],
   s16:[
     [0,"교사가 만든 자료가 많아질수록 걱정도 커졌습니다. 학생의 개인정보, 글꼴과 사진의 저작권, 보안. 연수도 했지만, 교사 개인에게만 맡기기에는 위험이 너무 크다고 생각했습니다."],
@@ -1770,8 +2069,8 @@ function renderScript(){
 }
 
 /* ── 프롬프터 ── 장 제목과 목표 시간은 content/SLIDE_SCRIPT.md 목차(2026-12-06 확정) */
-const TITLES=['강릉오성학교 AI 하이터치 수업 연구회 성과보고','3년의 AI 선도학교, 특수학교의 길을 찾다','사용하는 AI에서 만드는 AI로','특수교육 디지털 학습자료 누리집','아침교실: 날짜를 모르던 학생이 오늘을 찾다','다음 정류장: 하차 벨을 누르지 못한 학생들','두근두근 한글쓰기: 스스로 고쳐 쓰는 글쓰기','독도경비대: 교사 5명이 깃허브로 만들다','케인두(CANE DO): 한글 점자의 날 장애이해교육','누리집의 더 많은 교육자료','둘째 · 업무','온라인 교무실: 방문 정보를 한곳에 모으다','셋째 · 문화','학생에게는 약속, 교사에게는 절차','3월, 태블릿보다 약속이 먼저','19명의 교사, 3개의 분과','‘딸깍’과 ‘한 땀 한 땀’, 두 갈래의 어려움','1학기: 함께 배우고, 고치고, 나누다','2학기: 연구회 전원, 코딩 AI 에이전트 환경','함께 설계한 수업, 두 번째 공유회','학교 밖으로 이어진 자료','1년간의 성장을 데이터로 확인하다','얻은 교훈과 남은 과제'];
-const PLAN=[40,125,50,140,195,95,132,92,35,25,8,118,8,152,60,100,80,70,45,60,51,45,100];
+const TITLES=['강릉오성학교 AI 하이터치 수업 연구회 성과보고','3년의 AI 선도학교, 특수학교의 길을 찾다','사용하는 AI에서 만드는 AI로','특수교육 디지털 학습자료 누리집','아침교실: 날짜를 모르던 학생이 오늘을 찾다','다음 정류장: 하차 벨을 누르지 못한 학생들','두근두근 한글쓰기: 스스로 고쳐 쓰는 글쓰기','독도경비대: 교사 5명이 깃허브로 만들다','케인두(CANE DO): 한글 점자의 날 장애이해교육','누리집의 더 많은 교육자료','둘째 · 업무','온라인 교무실: 학교 업무를 한곳에','셋째 · 문화','에듀테크앱런치: 개인에게 맡기지 않는 안전','동료가 동료를 가르치다: 특수교육만의 모델','‘딸깍’과 ‘한 땀 한 땀’, 두 갈래의 어려움','바이브 코딩을 위한 최소한의 환경','설문으로 본 변화: 함께 성장한다','특수교사의 AI 활용, 세 가지 원칙'];
+const PLAN=[40,125,50,140,195,95,132,92,35,25,8,118,8,145,56,49,64,83,136];
 const planStart=i=>PLAN.slice(0,i).reduce((a,b)=>a+b,0);
 const mmss=t=>{t=Math.round(Math.abs(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 const clock={acc:0,t0:null};
