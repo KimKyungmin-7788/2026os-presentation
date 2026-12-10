@@ -87,6 +87,34 @@ body.resizing iframe{pointer-events:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#163440;color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media (max-width:1200px){.wrap{grid-template-columns:200px 1fr}.wrap>.col:last-child{grid-column:2}}
+
+
+/* 지난 입력 */
+.donebar{display:flex;justify-content:flex-end;padding:8px 12px 0}
+.done{background:#E1EFEE;color:#0F6B70;font-weight:700;padding:7px 12px;font-size:14px;transition:transform .15s}
+.done:active{transform:scale(.95)}
+.done:disabled{opacity:.4;cursor:default}
+.past{margin:0 12px 12px;border-radius:8px;background:#F5F7F7}
+.past summary{padding:9px 12px;font-size:14px;font-weight:700;color:#4A626B;cursor:pointer}
+.past .pi{margin:0 10px 10px;padding:10px 12px;border-radius:8px;background:#fff;font-size:14px;line-height:1.7;color:#4A626B;white-space:pre-wrap}
+.past .pi b{display:block;font-size:12px;color:#0F6B70;margin-bottom:4px;white-space:normal}
+.it.done i{background:#0F6B70}
+/* 좁은 창: 한 줄로 쌓고 발표 화면을 맨 위에 */
+@media (max-width:1100px){
+  header{flex-wrap:wrap;gap:8px}
+  header h1{flex-basis:100%;font-size:17px}
+  header h1 small{display:none}
+  .wrap{grid-template-columns:1fr;overflow:auto}
+  .col,.side{overflow:visible}
+  .col,.side{min-height:auto}
+  .col>.card,.side>.card{flex:none}
+  .side{order:-1}
+  .side .split{display:none}
+  .side .now-card{order:-1}
+  .side .old{min-height:0;max-height:240px}
+  .now{width:calc(100% - 24px)}
+  nav.rail{max-height:200px}
+}
 </style>
 
 <header>
@@ -111,7 +139,9 @@ body.resizing iframe{pointer-events:none}
 
     <div class="card">
       <h2>생각나는 대로 <small>순서·말투 신경 쓰지 말고 떠오르는 장면, 하고 싶은 말, 강조할 것</small></h2>
+      <div class="donebar"><button class="done" id="done" title="Claude가 대본·화면에 반영한 뒤 누르면, 지금 쓴 내용을 '지난 입력'으로 옮기고 칸을 비웁니다">반영 끝 · 지난 입력으로 보내기</button></div>
       <textarea id="brain" placeholder="예) 처음에 버스 안 화면을 크게 띄우고 싶다. 학생들이 아무도 벨을 못 눌렀던 그날 이야기를 짧게…"></textarea>
+      <details class="past" id="past" hidden><summary id="pastsum"></summary><div id="pastlist"></div></details>
       <div class="meter"><span id="mtext"></span><div class="bar"><span id="mbar"></span></div></div>
     </div>
 
@@ -145,8 +175,8 @@ body.resizing iframe{pointer-events:none}
 <div class="toast" id="toast"></div>
 
 <script>
-/* 새 17장 → 지금 발표 화면(이전 19장)의 장.단계. 합친 장은 앞쪽 장을 보여 준다. */
-const OLD={1:'1.0',2:'2.0',3:'3.0',4:'1.1',5:'11.0',6:'12.0',7:'13.0',8:'14.0',9:'15.0',10:'5.0',11:'17.0',12:'6.0',13:'7.0',14:'9.0',15:'8.0',16:'18.0',17:'19.0'};
+/* 새 18장 → 지금 발표 화면(이전 19장)의 장.단계. 합친 장은 앞쪽 장을 보여 준다. */
+const OLD={1:'1.0',2:'2.0',3:'3.0',4:'17.0',5:'11.0',6:'1.1',7:'12.0',8:'13.0',9:'14.0',12:'15.0',14:'5.0',15:'17.0',16:'6.0',17:'7.0',18:'9.0',19:'8.0',20:'18.0',21:'19.0'};  // 10장(더 많은 교육자료)·11장(업무 표지)·13장(문화 표지)은 새로 넣은 장이라 기존 화면이 없다
 const PRES='http://127.0.0.1:4830/';
 const CPM=260; /* 말하는 속도: 분당 260자(대본 어림과 같은 기준) */
 let D, cur=1, timer;
@@ -165,7 +195,7 @@ function rail(){
   let h='',p='';
   D.slides.forEach(s=>{
     if(s.part!==p){p=s.part;h+=`<div class="part">${p.replace(/^[^—]*—\s*/,'')}</div>`}
-    h+=`<div class="it${s.n===cur?' on':''}${filled(s)?' filled':''}" data-n="${s.n}"><b>${s.n}</b><span>${s.title.replace(/:.*/,'').length<6?s.title:s.title.replace(/:.*/,'')}</span><i></i></div>`;
+    h+=`<div class="it${s.n===cur?' on':''}${filled(s)?' filled':(s.past&&s.past.length?' done':'')}" data-n="${s.n}"><b>${s.n}</b><span>${s.title.replace(/:.*/,'').length<6?s.title:s.title.replace(/:.*/,'')}</span><i></i></div>`;
   });
   $('rail').innerHTML=h;
   $('rail').querySelectorAll('.it').forEach(e=>e.onclick=()=>go(+e.dataset.n));
@@ -178,6 +208,7 @@ function show(){
   $('from').textContent=pv?(paras(pv.script).at(-1)||'—'):'발표 시작';
   $('to').textContent=nx?(paras(nx.script)[0]||'—'):'발표 끝';
   $('brain').value=s.brain||'';
+  pastList(s);
   beats(s.beats&&s.beats.length?s.beats:[{say:'',show:''}]);
   $('ref').innerHTML=`<div class="sc">화면 문구: ${esc(s.screen)}</div>${esc(s.script)}`;
   fitRef();
@@ -202,12 +233,28 @@ function collect(){
   const l=[...$('beats').querySelectorAll('.bt')].map(r=>({say:r.querySelector('.say').value,show:r.querySelector('.show').value}));
   S().beats=l; return l;
 }
-function dirty(){S().brain=$('brain').value;meter();$('state').textContent='쓰는 중…';clearTimeout(timer);timer=setTimeout(save,700)}
+function dirty(){S().brain=$('brain').value;$('done').disabled=!filled(S());meter();$('state').textContent='쓰는 중…';clearTimeout(timer);timer=setTimeout(save,700)}
 async function save(){
   const s=S();
   const r=await fetch('/brain/'+s.n,{method:'POST',body:JSON.stringify({brain:s.brain||'',beats:s.beats||[]})});
   if(r.ok){s.savedAt=(await r.json()).savedAt;$('state').textContent='저장됨';rail()}else $('state').textContent='저장 실패!';
 }
+
+function pastList(s){
+  const p=s.past||[], d=$('past');
+  d.hidden=!p.length; $('done').disabled=!filled(s);
+  if(!p.length)return;
+  const t=x=>x?new Date(x).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  $('pastsum').textContent=`지난 입력 ${p.length}개 · 대본·화면에 반영된 메모`;
+  $('pastlist').innerHTML=p.map(x=>`<div class="pi"><b>${t(x.doneAt)} 반영</b>${esc(x.brain)}${(x.beats||[]).filter(b=>b.say||b.show).map((b,i)=>`\n${i+1}. ${esc(b.say)} / ${esc(b.show)}`).join('')}</div>`).join('');
+}
+$('done').onclick=async()=>{
+  const s=S(); clearTimeout(timer); if($('state').textContent==='쓰는 중…')await save();
+  const r=await fetch('/brain/'+s.n+'/archive',{method:'POST'}); if(!r.ok){toast('옮기지 못했습니다');return}
+  Object.assign(s,await r.json()); show(); toast('지난 입력으로 옮겼습니다');
+};
+/* 다른 곳(Claude)이 메모를 옮겼을 수 있으니, 창으로 돌아오면 쓰는 중이 아닐 때 새로 읽는다 */
+addEventListener('focus',async()=>{if($('state').textContent==='쓰는 중…')return;const n=await (await fetch('/brain/data')).json();D.slides.forEach(s=>{const x=n.slides.find(y=>y.n===s.n);if(x){s.brain=x.brain;s.beats=x.beats;s.past=x.past;s.savedAt=x.savedAt}});show()});
 async function go(n){clearTimeout(timer);if($('state').textContent==='쓰는 중…')await save();cur=n;show()}
 $('prev').onclick=()=>go(cur-1); $('next').onclick=()=>go(cur+1);
 $('brain').oninput=dirty;
@@ -218,23 +265,24 @@ function fitRef(){const r=$('ref');let f=15;r.style.fontSize=f+'px';while(r.scro
 addEventListener('resize',fitRef);
 /* 발표 화면: 수정 전(19장 사본) / 수정 후(지금 발표 파일)
    단계 버튼은 새 순서대로 넘기고, 장이 바뀌면 왼쪽 목록도 따라간다 */
-const BUILT=[1,2,3,4];  // 새 구조로 다시 만든 장
+const BUILT=[1,2,3,4,5,6,7,8,9,10,11,13];  // 새 구조로 다시 만든 장
 /* 새 장 하나가 예전 화면 어디에 해당하는지: [예전 장, 첫 단계, 끝 단계(null=끝까지)] */
-const SEGS={1:[[1,0,0]],4:[[1,1,2]],10:[[5,0,null],[16,0,null]],15:[[8,0,null],[10,0,null]]};
+const SEGS={1:[[1,0,0]],6:[[1,1,2]],14:[[5,0,null],[16,0,null]],19:[[8,0,null],[10,0,null]]};
 const segsOf=(n,isNew)=>isNew?[[n,0,null]]:(SEGS[n]||[[parseInt(OLD[n]),0,null]]);
-let view=localStorage.getItem('brain.view')||'old';
+let view=localStorage.getItem('brain.view')||'new';
 $('vold').onclick=()=>{view='old';localStorage.setItem('brain.view',view);now()};
 $('vnew').onclick=()=>{if(BUILT.includes(cur)){view='new';localStorage.setItem('brain.view',view);now()}};
 let probe=null, segs=[], seg=0, pos=null, nextPos='start';
 async function now(){
-  const box=$('now'), built=BUILT.includes(cur), useNew=built&&view==='new';
+  const box=$('now'), built=BUILT.includes(cur), useNew=built&&(view==='new'||!OLD[cur]);
+  $('vold').disabled=!OLD[cur];
   $('vnew').disabled=!built; $('vnew').textContent=built?'새 화면 · 수정 후':'새 화면 · 없음';
   $('vold').classList.toggle('on',!useNew); $('vnew').classList.toggle('on',useNew);
   segs=segsOf(cur,useNew); const at=nextPos; nextPos='start'; seg=at==='end'?segs.length-1:0; pos=null;
   const old=segs.map(x=>x[0]+'장').join('·');
   $('nowlbl').className='vnote'+(useNew?' new':'');
   $('nowlbl').textContent=useNew?`수정 후 · 새로 만든 ${cur}장 화면`
-    :(built?'':`이 장은 아직 새 화면이 없습니다. 기존 화면만 있습니다. · `)+`수정 전 · 리허설 때 19장 중 ${old}${cur===4?' 안 시연·만든 계기 부분':''}${cur===1?' 표지':''}`;
+    :(built?'':`이 장은 아직 새 화면이 없습니다. 기존 화면만 있습니다. · `)+`수정 전 · 리허설 때 19장 중 ${old}${cur===6?' 안 시연·만든 계기 부분':''}${cur===4?' 누리집 소개 부분':''}${cur===1?' 표지':''}`;
   if(useNew){if(probe===null){try{await fetch(PRES,{mode:'no-cors'});probe=true}catch{probe=false}}
   if(!probe)return;}
   loadFrame(useNew, at==='end');
@@ -244,11 +292,11 @@ function loadFrame(useNew, end){
   let f=box.querySelector('iframe');
   if(!f){f=document.createElement('iframe');box.appendChild(f);$('nowoff')&&$('nowoff').remove()}
   const st=end?(to??99):from;
-  f.src=useNew?`${PRES}?view=audience&solo=1&k=${cur}.${seg}.${st}#${no}.${st}`:`/old-deck?view=audience&k=${cur}.${seg}.${st}#${no}.${st}`;
+  f.src=useNew?`${PRES}?view=audience&solo=1&k=${Date.now()}#${no}.${st}`:`/old-deck?view=audience&k=${Date.now()}#${no}.${st}`;
   fitNow();
 }
 const send=c=>{const f=$('now').querySelector('iframe');if(f)f.contentWindow.postMessage({deckCmd:c},'*')};
-const useNewNow=()=>BUILT.includes(cur)&&view==='new';
+const useNewNow=()=>BUILT.includes(cur)&&(view==='new'||!OLD[cur]);
 $('snext').onclick=()=>{
   if(!pos)return; const [,,to]=segs[seg], last=to??pos.steps-1;
   if(pos.step<last)return send('next');

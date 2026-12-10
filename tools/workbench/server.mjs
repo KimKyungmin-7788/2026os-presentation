@@ -62,6 +62,16 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'content-type': types['.json'], 'cache-control': 'no-store' });
     return res.end(JSON.stringify(brainData()));
   }
+  const ar = url.pathname.match(/^\/brain\/(\d+)\/archive$/);
+  if (ar && req.method === 'POST') {
+    // 반영이 끝난 메모를 '지난 입력'으로 옮기고 입력 칸을 비운다
+    const store = readBrain(), s = store.slides[ar[1]] ||= {};
+    const has = (s.brain || '').trim() || (s.beats || []).some(x => x.say || x.show);
+    if (has) (s.past ||= []).unshift({ brain: s.brain || '', beats: s.beats || [], savedAt: s.savedAt || null, doneAt: new Date().toISOString() });
+    s.brain = ''; s.beats = []; s.savedAt = new Date().toISOString();
+    fs.writeFileSync(BRAIN, JSON.stringify(store, null, 2));
+    res.writeHead(200, { 'content-type': types['.json'] }); return res.end(JSON.stringify(s));
+  }
   const b = url.pathname.match(/^\/brain\/(\d+)$/);
   if (b && req.method === 'POST') {
     let body = '';
@@ -79,6 +89,6 @@ http.createServer((req, res) => {
   }
   const file = url.pathname === '/' ? path.join(DIR, 'index.html') : url.pathname === '/brain' ? path.join(DIR, 'brainstorm.html') : url.pathname === '/old-deck' ? path.join(DIR, 'old-deck.html') : url.pathname.startsWith('/public/') && !url.pathname.includes('..') ? path.join(PUB, decodeURIComponent(url.pathname.slice(8))) : url.pathname.startsWith('/fonts/') ? path.join(FONTS, path.basename(url.pathname)) : null;
   if (!file || !fs.existsSync(file)) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
+  res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache' });
   fs.createReadStream(file).pipe(res);
 }).listen(4820, '127.0.0.1', () => console.log('http://127.0.0.1:4820'));
