@@ -36,3 +36,4 @@ node_modules/
 
 # Vercel 연결 정보
 .vercel/
+/tools/workbench/data.before-*.json

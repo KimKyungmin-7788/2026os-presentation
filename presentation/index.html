@@ -786,6 +786,28 @@ body{font-family:'학교안심 바른돋움',sans-serif;color:var(--ink);word-br
 #s2[data-s="1"] .tl{grid-template-columns:2.2fr 1fr 1fr}
 #s2[data-s="2"] .tl{grid-template-columns:1fr 2.2fr 1fr}
 #s2[data-s="3"] .tl{grid-template-columns:1fr 1fr 2.2fr}
+/* 2장 숫자로 보는 1년(주의 끌기) — 숫자와 두 단어만 */
+#sNum .sp{position:absolute;left:88px;top:270px;width:1104px;display:grid;grid-template-columns:repeat(4,1fr)}
+#sNum .sp>div{text-align:center;opacity:0}
+#sNum .sp>div+div{border-left:2px solid var(--line)}
+#sNum .sp.vis>div{animation:riseIn .6s var(--ease) both;animation-delay:calc(.3s + var(--k)*.45s)}
+#sNum .sp b{display:block;font-size:88px;line-height:1;letter-spacing:-.02em;color:var(--teal);white-space:nowrap}
+#sNum .sp b small{font-size:30px;margin-left:4px;letter-spacing:0;color:var(--ink)}
+/* 3장 연구 주제 */
+#sTopic .tp-box{position:absolute;left:88px;top:176px;width:1104px;padding:34px 40px;border-radius:16px;background:var(--tint);text-align:center;box-sizing:border-box}
+#sTopic .tp-name{font-size:22px;font-weight:700;color:var(--muted)}
+#sTopic .tp-theme{margin-top:14px;font-size:38px;font-weight:700;line-height:1.45;color:var(--ink)}
+#sTopic .tp-theme em{font-style:normal;color:var(--teal)}
+#sTopic .tp-flow{position:absolute;left:88px;top:438px;width:1104px;display:flex;align-items:center;justify-content:center;gap:22px}
+#sTopic .tp-s{width:280px;padding:22px 16px;border-radius:14px;background:#fff;border:2px solid var(--teal-soft);text-align:center;opacity:0}
+#sTopic .tp-s.a{background:var(--teal);border-color:var(--teal);color:#fff}
+#sTopic .tp-s b{display:block;font-size:36px}
+#sTopic .tp-s span{display:block;margin-top:6px;font-size:19px;font-weight:700;color:var(--muted)}
+#sTopic .tp-s.a span{color:#E3F0EF}
+#sTopic .tp-ar{font-size:36px;font-weight:700;color:var(--teal);opacity:0}
+#sTopic .tp-flow.vis>*{animation:riseIn .5s var(--ease) both;animation-delay:calc(.2s + var(--k)*.6s)}
+#sNum .sp>div>span{display:block;margin-top:20px;font-size:26px;font-weight:700;color:var(--ink)}
+
 #s2 .c{min-width:0;padding-top:22px;border-top:4px solid var(--teal-soft);transition:border-color .4s,opacity .5s}
 #s2.on .c{animation:yrIn .8s var(--ease) both}
 #s2.on .c:nth-child(2){animation-delay:.45s}
@@ -850,10 +872,13 @@ body{font-family:'학교안심 바른돋움',sans-serif;color:var(--ink);word-br
 #s3 .drop{position:absolute;left:885px;top:380px;width:28px;height:28px;border-radius:50%;background:var(--teal)}
 #s3 .drop.vis{animation:drop .6s .45s cubic-bezier(.5,0,.7,1) both}
 @keyframes drop{0%{opacity:0;transform:translate(-101px,-175px) scale(.6)}15%{opacity:1}85%{opacity:1;transform:none}100%{opacity:0;transform:scale(.3)}}
-#s3 .nums{position:absolute;left:88px;top:578px;display:flex;gap:64px}
-#s3 .nums>div{opacity:0;animation:riseIn .5s ease forwards;animation-delay:calc(1.1s + var(--k)*.35s)}
-#s3 .nums b{display:block;font-size:46px;line-height:1.1;color:var(--teal)}
-#s3 .nums span{font-size:20px;font-weight:700;color:var(--muted)}
+#s3 .s3-modal .sv{width:980px}
+#s3 .nums{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:30px}
+#s3 .nums>div{text-align:center;opacity:0}
+#s3 .nums>div+div{border-left:2px solid var(--line)}
+#s3 .s3-modal.vis .nums>div{animation:riseIn .5s ease forwards;animation-delay:calc(.35s + var(--k)*.35s)}
+#s3 .nums b{display:block;font-size:56px;line-height:1.15;color:var(--teal);white-space:nowrap}
+#s3 .nums span{display:block;margin-top:12px;font-size:22px;font-weight:700;color:var(--muted)}
 #s3 .club{display:inline-block;margin-top:30px;padding:14px 24px;border-radius:8px;background:var(--teal);color:#fff;font-size:32px;font-weight:700}
 #s3 .grow.vis{transition-delay:1.9s}
 #s3 .areas{position:absolute;left:88px;top:290px;width:1104px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -862,8 +887,8 @@ body{font-family:'학교안심 바른돋움',sans-serif;color:var(--ink);word-br
 #s3 .areas b{display:block;margin-top:8px;font-size:52px}
 #s3 .areas span{display:block;margin-top:10px;font-size:21px;font-weight:700;color:var(--body);opacity:0}
 /* 발표자가 누를 때마다 수업 → 업무 → 문화가 하나씩 나타난다 */
-#s3[data-s="2"] .areas>div:nth-child(1),#s3[data-s="3"] .areas>div:nth-child(-n+2),#s3[data-s="4"] .areas>div{animation:arIn 1s var(--ease) both}
-#s3[data-s="2"] .areas>div:nth-child(1) span,#s3[data-s="3"] .areas>div:nth-child(-n+2) span,#s3[data-s="4"] .areas>div span{animation:fadeIn .5s .7s ease both}
+#s3[data-s="3"] .areas>div:nth-child(1),#s3[data-s="4"] .areas>div:nth-child(-n+2),#s3[data-s="5"] .areas>div{animation:arIn 1s var(--ease) both}
+#s3[data-s="3"] .areas>div:nth-child(1) span,#s3[data-s="4"] .areas>div:nth-child(-n+2) span,#s3[data-s="5"] .areas>div span{animation:fadeIn .5s .7s ease both}
 @keyframes arIn{0%{opacity:0;transform:scale(.8)}40%{opacity:1;transform:scale(1.15);background:var(--teal);color:#fff}100%{opacity:1;transform:none}}
 @keyframes fadeIn{to{opacity:1}}
 #s3 .nextl.vis{transition-delay:1.2s}
@@ -1042,7 +1067,37 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
 </section>
 
 <!-- ───────────── 2장 ───────────── -->
-<section class="slide gs" id="s2" data-steps="4" data-no="2">
+<!-- ───────────── 2장 숫자로 보는 1년 ───────────── -->
+<section class="slide gs" id="sNum" data-steps="1" data-no="2">
+  <div class="sp" data-at="0">
+    <div style="--k:0"><b><span class="count" data-to="19">0</span><small>명</small></b><span>참여 선생님</span></div>
+    <div style="--k:1"><b><span class="count" data-to="112">0</span><small>개</small></b><span>만든 교육자료</span></div>
+    <div style="--k:2"><b><span class="count" data-to="3500" data-sep="1">0</span><small>명</small></b><span>독도경비대 참여 학생</span></div>
+    <div style="--k:3"><b><span class="count" data-to="30">0</span><small>곳+</small></b><span>케인두 참여 학교</span></div>
+  </div>
+  <div class="pno">2</div>
+</section>
+
+<!-- ───────────── 3장 연구 주제 ───────────── -->
+<section class="slide gs" id="sTopic" data-steps="2" data-no="3">
+  <div class="kicker">연구회 소개</div>
+  <h2 class="title">연구 주제 — 수업자료에서 업무와 문화까지</h2>
+  <div class="rule"></div>
+  <div class="tp-box" data-from="0">
+    <div class="tp-name">강릉오성학교 AI 하이터치 수업 연구회</div>
+    <div class="tp-theme">바이브 코딩 기반 개별화교육 웹앱 개발과<br>전자칠판 활용을 통한 <em>보편적 학습설계(UDL)</em> 실현 방안</div>
+  </div>
+  <div class="tp-flow" data-at="1">
+    <div class="tp-s a" style="--k:0"><b>수업자료</b><span>연구의 출발</span></div>
+    <div class="tp-ar" style="--k:1">→</div>
+    <div class="tp-s" style="--k:1"><b>업무</b><span>학교 업무를 바꾸는 시스템</span></div>
+    <div class="tp-ar" style="--k:2">→</div>
+    <div class="tp-s" style="--k:2"><b>문화</b><span>함께하는 학교의 문화</span></div>
+  </div>
+  <div class="pno">3</div>
+</section>
+
+<section class="slide gs" id="s2" data-steps="4" data-no="4">
   <div class="kicker">연구 배경</div>
   <h2 class="title">AI 선도학교 3년 — 2024년부터 2026년까지</h2>
   <div class="rule"></div>
@@ -1069,11 +1124,11 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
       </div>
     </div>
   </div>
-  <div class="pno">2</div>
+  <div class="pno">4</div>
 </section>
 
 <!-- ───────────── 3장 ───────────── -->
-<section class="slide gs" id="s3" data-steps="5" data-no="3">
+<section class="slide gs" id="s3" data-steps="6" data-no="5">
   <div class="kicker">연구 방향</div>
   <h2 class="title">사용하는 AI에서 만드는 AI로</h2>
   <div class="rule"></div>
@@ -1091,15 +1146,18 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     <div class="lead" style="font-size:36px">한 사람에게 머물지 않고<br>학교 전체로</div>
     <div class="club">학교안 AI 연구회</div>
   </div>
-  <div class="nums" data-at="1"><div style="--k:0"><b>28명 중 19명</b><span>스스로 손을 든 선생님</span></div><div style="--k:1"><b>3개 분과</b><span>초등 · 중등 · 전공</span></div><div style="--k:2"><b>10번</b><span>함께한 모임과 연수</span></div></div>
+  <div class="bz-modal s3-modal" data-at="2"><div class="sv">
+    <div class="sv-top"><span class="sv-tag">학교안 AI 연구회</span><span class="sv-src">2026 · 강릉오성학교</span></div>
+    <div class="nums"><div style="--k:0"><b>19명</b><span>자발적으로 참여한 선생님</span></div><div style="--k:1"><b>3개 분과</b><span>초등 · 중등 · 전공</span></div><div style="--k:2"><b>10번</b><span>함께한 모임과 연수</span></div></div>
+  </div></div>
 
-  <div class="areas" data-from="2"><div><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="24" rx="2"/><path d="M14 40l6-8M34 40l-6-8M12 16h14M12 22h20"/></svg><b>수업</b><span>학생의 어려움에 맞춘 자료</span></div><div><svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="34" rx="3"/><rect x="18" y="5" width="12" height="6" rx="2"/><path d="M16 20h16M16 27h16M16 34h10"/></svg><b>업무</b><span>병목을 찾아 해결하는 시스템</span></div><div><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="5"/><circle cx="11" cy="20" r="4"/><circle cx="37" cy="20" r="4"/><path d="M15 40c0-6 4-10 9-10s9 4 9 10M3 38c0-5 3-8 8-8M45 38c0-5-3-8-8-8"/></svg><b>문화</b><span>개인의 노하우를 학교의 시스템으로</span></div></div>
-  <div class="abs sub nextl" data-at="4" style="left:88px;top:586px;width:1104px;text-align:center">수업 → 업무 → 문화 순서로 보여 드리고, 이어서 <b>이것이 어떻게 가능했는지</b> 말씀드리겠습니다</div>
-  <div class="pno">3</div>
+  <div class="areas" data-from="3"><div><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="24" rx="2"/><path d="M14 40l6-8M34 40l-6-8M12 16h14M12 22h20"/></svg><b>수업</b><span>학생의 어려움에 맞춘 자료</span></div><div><svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="34" rx="3"/><rect x="18" y="5" width="12" height="6" rx="2"/><path d="M16 20h16M16 27h16M16 34h10"/></svg><b>업무</b><span>병목을 찾아 해결하는 시스템</span></div><div><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="5"/><circle cx="11" cy="20" r="4"/><circle cx="37" cy="20" r="4"/><path d="M15 40c0-6 4-10 9-10s9 4 9 10M3 38c0-5 3-8 8-8M45 38c0-5-3-8-8-8"/></svg><b>문화</b><span>개인의 노하우를 학교의 시스템으로</span></div></div>
+  <div class="abs sub nextl" data-at="5" style="left:88px;top:586px;width:1104px;text-align:center">수업 → 업무 → 문화 순서로 보여 드리고, 이어서 <b>이것이 어떻게 가능했는지</b> 말씀드리겠습니다</div>
+  <div class="pno">5</div>
 </section>
 
 <!-- ───────────── 4장 누리집 ───────────── -->
-<section class="slide gs" id="sHub" data-steps="3" data-no="4">
+<section class="slide gs" id="sHub" data-steps="3" data-no="6">
   <div class="sec" data-at="0">
     <div class="no">첫째</div>
     <svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="24" rx="2"/><path d="M14 40l6-8M34 40l-6-8M12 16h14M12 22h20"/></svg>
@@ -1137,12 +1195,12 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     <div class="hubs"><span class="q">특수교육 디지털 학습자료 누리집</span><span class="mut">구글에서 검색</span></div>
     <div class="lead" style="position:absolute;left:0;top:372px;width:1104px;text-align:center;font-size:27px;line-height:1.6">이 자료들은 모두 선생님들이 <em>수업 현장에서 겪은 어려움</em>을 풀려고 만들었습니다<br>그 가운데 몇 가지 사례를 보여 드리겠습니다</div>
   </div>
-  <div class="pno">4</div>
+  <div class="pno">6</div>
 </section>
 
 
 <!-- ───────────── 5장 아침교실 ───────────── -->
-<section class="slide gs" id="sMC" data-steps="8" data-no="5">
+<section class="slide gs" id="sMC" data-steps="8" data-no="7">
   <div class="kicker">수업 사례 1</div>
   <h2 class="title">아침교실 — 흩어진 아침 루틴을 하나로</h2>
   <div class="rule"></div>
@@ -1199,11 +1257,11 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
       </div>
     </div>
   </div>
-  <div class="pno">5</div>
+  <div class="pno">7</div>
 </section>
 
 <!-- ───────────── 6장 다음 정류장 ───────────── -->
-<section class="slide gs" id="sNS" data-steps="6" data-no="6">
+<section class="slide gs" id="sNS" data-steps="6" data-no="8">
   <div class="kicker">수업 사례 2</div>
   <h2 class="title">다음 정류장 — 시내버스 하차 벨 연습</h2>
   <div class="rule"></div>
@@ -1269,11 +1327,11 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     </div>
 
   </div>
-  <div class="pno">6</div>
+  <div class="pno">8</div>
 </section>
 
 <!-- ───────────── 12장 ───────────── -->
-<section class="slide gs" id="s12" data-steps="6" data-no="7">
+<section class="slide gs" id="s12" data-steps="6" data-no="9">
   <div class="kicker">수업 사례 3</div>
   <h2 class="title">두근두근 한글쓰기 — 스스로 고쳐 쓰는 글쓰기</h2>
   <div class="rule"></div>
@@ -1344,11 +1402,11 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
       <div class="res">학생이 <b>스스로 자신의 글쓰기를 고쳐 가는</b> 학습의 기회</div>
     </div>
   </div>
-  <div class="pno">7</div>
+  <div class="pno">9</div>
 </section>
 
 <!-- ───────────── 13장 ───────────── -->
-<section class="slide gs" id="s13" data-steps="4" data-no="8">
+<section class="slide gs" id="s13" data-steps="4" data-no="10">
   <div class="kicker">수업 사례 4 · 협업 자료</div>
   <h2 class="title">독도경비대 — 교사 5명이 함께 만든 독도 교육자료</h2>
   <div class="rule"></div>
@@ -1402,11 +1460,11 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
       </div>
     </div>
   </div>
-  <div class="pno">8</div>
+  <div class="pno">10</div>
 </section>
 
 <!-- ───────────── 14장 ───────────── -->
-<section class="slide gs" id="s14" data-steps="3" data-no="9">
+<section class="slide gs" id="s14" data-steps="3" data-no="11">
   <div class="kicker">수업 사례 5 · 협업 자료</div>
   <h2 class="title">케인두(CANE DO) — 한글 점자의 날 장애이해교육 자료</h2>
   <div class="rule"></div>
@@ -1442,11 +1500,11 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
       </div>
     </div>
   </div>
-  <div class="pno">9</div>
+  <div class="pno">11</div>
 </section>
 
 <!-- ───────────── 수업 사례 정리 ───────────── -->
-<section class="slide gs" id="sWrap" data-steps="2" data-no="10">
+<section class="slide gs" id="sWrap" data-steps="2" data-no="12">
   <div class="kicker">첫째 · 수업 정리</div>
   <h2 class="title">누리집의 더 많은 교육자료</h2>
   <div class="rule"></div>
@@ -1455,22 +1513,22 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     <div class="wsub" data-from="0">꼭 누리집에서 확인해 주세요</div>
     <div class="ring3" data-at="1" style="--n:24"><div class="rg"><figure style="--i:0"><div class="fr"><img src="public/photos/hub/h01.jpg" alt="시간 기차 여행"><figcaption>시간 기차 여행</figcaption></div><div class="bk"></div></figure><figure style="--i:1"><div class="fr"><img src="public/photos/hub/h02.jpg" alt="뒤죽박죽 규칙나라"><figcaption>뒤죽박죽 규칙나라</figcaption></div><div class="bk"></div></figure><figure style="--i:2"><div class="fr"><img src="public/photos/hub/h03.jpg" alt="명화 아틀리에 미술관"><figcaption>명화 아틀리에 미술관</figcaption></div><div class="bk"></div></figure><figure style="--i:3"><div class="fr"><img src="public/photos/hub/h04.jpg" alt="자음 바스켓"><figcaption>자음 바스켓</figcaption></div><div class="bk"></div></figure><figure style="--i:4"><div class="fr"><img src="public/photos/hub/h05.jpg" alt="모나미153 볼펜 조립하기"><figcaption>모나미153 볼펜 조립하기</figcaption></div><div class="bk"></div></figure><figure style="--i:5"><div class="fr"><img src="public/photos/hub/h06.jpg" alt="스포츠 공 게임"><figcaption>스포츠 공 게임</figcaption></div><div class="bk"></div></figure><figure style="--i:6"><div class="fr"><img src="public/photos/hub/h07.jpg" alt="감정 출석부"><figcaption>감정 출석부</figcaption></div><div class="bk"></div></figure><figure style="--i:7"><div class="fr"><img src="public/photos/hub/h08.jpg" alt="영화관 이용 연습"><figcaption>영화관 이용 연습</figcaption></div><div class="bk"></div></figure><figure style="--i:8"><div class="fr"><img src="public/photos/hub/h10.jpg" alt="왼쪽 오른쪽 알기"><figcaption>왼쪽 오른쪽 알기</figcaption></div><div class="bk"></div></figure><figure style="--i:9"><div class="fr"><img src="public/photos/hub/h12.jpg" alt="숫자 1~10"><figcaption>숫자 1~10</figcaption></div><div class="bk"></div></figure><figure style="--i:10"><div class="fr"><img src="public/photos/hub/h15.jpg" alt="전설의 보물찾기"><figcaption>전설의 보물찾기</figcaption></div><div class="bk"></div></figure><figure style="--i:11"><div class="fr"><img src="public/photos/hub/h16.jpg" alt="출근길 메이트! 내 차를 찾아라"><figcaption>출근길 메이트! 내 차를 찾아라</figcaption></div><div class="bk"></div></figure><figure style="--i:12"><div class="fr"><img src="public/photos/hub/h18.jpg" alt="모음 놀이터"><figcaption>모음 놀이터</figcaption></div><div class="bk"></div></figure><figure style="--i:13"><div class="fr"><img src="public/photos/hub/h19.jpg" alt="체육 경기 규칙 학습"><figcaption>체육 경기 규칙 학습</figcaption></div><div class="bk"></div></figure><figure style="--i:14"><div class="fr"><img src="public/photos/hub/h20.jpg" alt="버스 안전 교육"><figcaption>버스 안전 교육</figcaption></div><div class="bk"></div></figure><figure style="--i:15"><div class="fr"><img src="public/photos/hub/h21.jpg" alt="화폐 계산 모험 게임"><figcaption>화폐 계산 모험 게임</figcaption></div><div class="bk"></div></figure><figure style="--i:16"><div class="fr"><img src="public/photos/hub/h22.jpg" alt="개구리 성장 일기"><figcaption>개구리 성장 일기</figcaption></div><div class="bk"></div></figure><figure style="--i:17"><div class="fr"><img src="public/photos/hub/h23.jpg" alt="진로 탐색 시뮬레이션"><figcaption>진로 탐색 시뮬레이션</figcaption></div><div class="bk"></div></figure><figure style="--i:18"><div class="fr"><img src="public/photos/hub/h24.jpg" alt="식품 구성 자전거로 균형 잡힌 식단 만들기"><figcaption>식품 구성 자전거로 균형 잡힌 식단 만들기</figcaption></div><div class="bk"></div></figure><figure style="--i:19"><div class="fr"><img src="public/photos/hub/h25.jpg" alt="세계 전통의상 옷 입히기"><figcaption>세계 전통의상 옷 입히기</figcaption></div><div class="bk"></div></figure><figure style="--i:20"><div class="fr"><img src="public/photos/hub/h26.jpg" alt="방향의 기사 - 체스 모험 Ver.2"><figcaption>방향의 기사 - 체스 모험 Ver.2</figcaption></div><div class="bk"></div></figure><figure style="--i:21"><div class="fr"><img src="public/photos/hub/h27.jpg" alt="태양계 행성 게임"><figcaption>태양계 행성 게임</figcaption></div><div class="bk"></div></figure><figure style="--i:22"><div class="fr"><img src="public/photos/hub/h28.jpg" alt="카페 팝업북"><figcaption>카페 팝업북</figcaption></div><div class="bk"></div></figure><figure style="--i:23"><div class="fr"><img src="public/photos/hub/h29.jpg" alt="교무실 사무 보조 실습"><figcaption>교무실 사무 보조 실습</figcaption></div><div class="bk"></div></figure></div></div>
   </div>
-  <div class="pno">10</div>
+  <div class="pno">12</div>
 </section>
 
 <!-- ───────────── 업무 구간 표지 ───────────── -->
-<section class="slide gs" id="sBiz" data-steps="1" data-no="11">
+<section class="slide gs" id="sBiz" data-steps="1" data-no="13">
   <div class="sec" data-at="0">
     <div class="no">둘째</div>
     <svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="34" rx="3"/><rect x="18" y="5" width="12" height="6" rx="2"/><path d="M16 20h16M16 27h16M16 34h10"/></svg>
     <div class="w">업무</div>
     <div class="s">AI로 자료를 만드는 같은 방식이<br><b>학교의 업무</b>도 바꿨습니다</div>
   </div>
-  <div class="pno">11</div>
+  <div class="pno">13</div>
 </section>
 
 <!-- ───────────── 15장 ───────────── -->
-<section class="slide gs" id="s15" data-steps="7" data-no="12">
+<section class="slide gs" id="s15" data-steps="7" data-no="14">
   <div class="kicker">둘째 · 업무</div>
   <h2 class="title" data-at="0,1,6">온라인 교무실 — 학교 업무를 한곳에</h2>
   <h2 class="title" data-at="2,3,4">방문자 관리 시스템</h2>
@@ -1569,11 +1627,11 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
       <div class="nar" style="position:relative;top:0;width:auto;margin-top:40px;font-size:25px">도입을 희망하는 학교에<br><b>자료와 방법을 모두</b> 알려 드리겠습니다</div>
     </div>
   </div>
-  <div class="pno">12</div>
+  <div class="pno">14</div>
 </section>
 
 <!-- ───────────── 문화 구간 표지 ───────────── -->
-<section class="slide gs" id="sCul" data-steps="1" data-no="13">
+<section class="slide gs" id="sCul" data-steps="1" data-no="15">
   <div class="sec" data-at="0">
     <div class="no">셋째</div>
     <svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="5"/><circle cx="11" cy="20" r="4"/><circle cx="37" cy="20" r="4"/><path d="M15 40c0-6 4-10 9-10s9 4 9 10M3 38c0-5 3-8 8-8M45 38c0-5-3-8-8-8"/></svg>
@@ -1581,10 +1639,10 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     <div class="s">혼자 애쓰던 일을<br><b>학교가 함께하는 방식</b>으로 바꾼 일입니다</div>
     <div class="pv">혼자 가면 빨리 가지만, 함께 가면 멀리 갑니다</div>
   </div>
-  <div class="pno">13</div>
+  <div class="pno">15</div>
 </section>
 
-<section class="slide gs" id="sLaunch" data-steps="5" data-no="14">
+<section class="slide gs" id="sLaunch" data-steps="5" data-no="16">
   <div class="kicker">셋째 · 문화</div>
   <h2 class="title">에듀테크앱런치 — 개인에게 맡기지 않는 안전</h2>
   <div class="rule"></div>
@@ -1646,10 +1704,10 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     </div>
   </div>
 
-  <div class="pno">14</div>
+  <div class="pno">16</div>
 </section>
 
-<section class="slide gs" id="sPeer" data-steps="1" data-no="15">
+<section class="slide gs" id="sPeer" data-steps="1" data-no="17">
   <div class="kicker">셋째 · 문화</div>
   <h2 class="title">동료가 동료를 가르치다 — 특수교육만의 모델</h2>
   <div class="rule"></div>
@@ -1661,10 +1719,10 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     <div class="cu-quote">“연수를 <b>열 번</b> 듣는 것보다<br><em>한 번</em> 가르치는 것이 더 큰 성장”</div>
     <div class="cu-model">특수교사가 고민하고, 만들고, 함께 발전시키는 <b>특수교육만의 AI 활용 모델</b></div>
   </div>
-  <div class="pno">15</div>
+  <div class="pno">17</div>
 </section>
 
-<section class="slide gs" id="sEnv" data-steps="2" data-no="16">
+<section class="slide gs" id="sEnv" data-steps="2" data-no="18">
   <div class="kicker">어려움과 해결</div>
   <h2 class="title">바이브 코딩을 위한 최소한의 환경</h2>
   <div class="rule"></div>
@@ -1682,10 +1740,10 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     <div class="cu-auto">배포까지 <b>AI가 자동으로</b> · 지금은 <b>19명 모두</b> 사용</div>
     <div class="cu-rab"><div><b>효율</b></div><span>+</span><div><b>완성도</b></div><em>두 마리 토끼를 잡는 최소한의 환경</em></div>
   </div>
-  <div class="pno">16</div>
+  <div class="pno">18</div>
 </section>
 
-<section class="slide gs" id="sSurvey" data-steps="3" data-no="17">
+<section class="slide gs" id="sSurvey" data-steps="3" data-no="19">
   <div class="kicker">맺음 · 변화</div>
   <h2 class="title">설문으로 본 변화 — 함께 성장한다</h2>
   <div class="rule"></div>
@@ -1733,10 +1791,10 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     </div>
     <div class="mut" style="position:absolute;left:0;top:452px;font-size:20px">많은 선생님이 인사이동으로 학교를 떠나게 되어, 더 큰 모임으로 키우는 방안을 고민하고 있습니다</div>
   </div>
-  <div class="pno">17</div>
+  <div class="pno">19</div>
 </section>
 
-<section class="slide gs" id="sPrin" data-steps="5" data-no="18">
+<section class="slide gs" id="sPrin" data-steps="5" data-no="20">
   <div class="kicker">맺음 · 1년의 답</div>
   <h2 class="title">특수교사의 AI 활용, 세 가지 원칙</h2>
   <div class="rule"></div>
@@ -1762,7 +1820,7 @@ body.prompter #viewport{top:64px;left:20px;right:calc(44% + 10px);bottom:calc(36
     <div class="w" style="font-size:96px">감사합니다</div>
     <div class="s">기준은 <b>학생</b> · 시작과 끝은 <b>특수교사</b> · <b>공유와 확산</b></div>
   </div>
-  <div class="pno">18</div>
+  <div class="pno">20</div>
 </section>
 
 </div>
@@ -1881,6 +1939,13 @@ const SCRIPT={
     [0,"안녕하십니까. 2026 디지털 기반 혁신 교육혁신 학교안 연구회를 운영한 강릉오성학교 교사 김경민입니다. 반갑습니다."],
     [0,"지난 9개월 동안 저희 강릉오성학교는 교내 열아홉 명의 선생님과 함께 ‘바이브 코딩 기반 개별화 수업자료 개발’을 주제로, 어느 해보다 재미있고 열정적인 한 해를 보냈습니다. 지금부터 약 30분 동안 그 노력과 성장 과정을 보고드리겠습니다."],
   ],
+  sNum:[
+    [0,"본격적으로 말씀드리기 전에, 숫자 몇 개를 먼저 보여 드리겠습니다. 열아홉 명. 연구회에 자발적으로 참여한 저희 학교 선생님의 수입니다. 백열두 개. 이 선생님들이 AI로 직접 만든 교육자료입니다. 약 삼천오백 명. 저희가 만든 ‘독도경비대’로 수업한 전국의 특수교육대상학생 수입니다. 그리고 서른 곳이 넘는 학교가 ‘케인두’로 장애이해교육을 했습니다."]
+  ],
+  sTopic:[
+    [0,"저희 연구회의 연구 주제는 ‘바이브 코딩 기반 개별화교육 웹앱 개발과 전자칠판 활용을 통한 보편적 학습설계 실현 방안’입니다. 학생 한 명 한 명에게 맞는 수업자료를, 그 학생을 가장 잘 아는 선생님이 AI와 함께 직접 만들자는 연구입니다."],
+    [1,"그런데 1년을 돌아보니, 저희가 만든 것은 수업자료에만 머물지 않았습니다. 수업자료를 만들던 같은 방식으로 학교의 업무를 바꾸는 시스템을 만들었고, 혼자 애쓰던 일을 학교가 함께하는 문화를 만들었습니다. 수업자료에서 시작해 업무와 학교의 문화까지 바꾼 1년을 보고드리겠습니다."]
+  ],
   s2:[
     [0,"먼저 저희 학교에 왜 AI 연구회가 필요했는지, 그 배경부터 말씀드리겠습니다."],
     [0,"저희 학교는 지난 3년 동안 AI 선도학교를 연이어 운영했습니다."],
@@ -1890,10 +1955,11 @@ const SCRIPT={
   ],
   s3:[
     [0,"그 고민 끝에 저희가 택한 방향은, 특수교사가 주도하는 ‘사용하는 AI에서 만드는 AI로의 전환’이었습니다. 학생을 가장 잘 아는 그 학급의 특수교사가, AI의 도움을 받아 학생에게 맞는 자료를 직접 만들자는 것입니다."],
-    [1,"그리고 이 노력이 한 사람에게 머물지 않고 학교 전체로 퍼져 함께 성장할 수 있도록, 학교안 AI 연구회를 꾸렸습니다. 기간제 선생님을 빼면 스물여덟 명 가운데 열아홉 명, 셋 중 두 명이 스스로 손을 들었습니다. 초등, 중등, 전공 세 분과로 나누어, 아홉 달 동안 열 번을 함께 모였습니다."],
-    [2,"1년의 성과를 수업,"],
-    [3,"업무,"],
-    [4,"문화 세 영역으로 나누어 차례로 보여 드리고, 이어서 이것이 어떻게 가능했는지 그 과정을 말씀드리겠습니다."],
+    [1,"그리고 이 노력이 한 사람에게 머물지 않고 학교 전체로 퍼져 함께 성장할 수 있도록, 학교안 AI 연구회를 꾸렸습니다."],
+    [2,"열아홉 분의 선생님이 자발적으로 함께하셨습니다. 초등, 중등, 전공 세 분과로 나누어, 아홉 달 동안 열 번을 함께 모였습니다."],
+    [3,"1년의 성과를 수업,"],
+    [4,"업무,"],
+    [5,"문화 세 영역으로 나누어 차례로 보여 드리고, 이어서 이것이 어떻게 가능했는지 그 과정을 말씀드리겠습니다."],
   ],
   sHub:[
     [0,"첫째는 수업의 혁신입니다. 먼저 열아홉 명의 선생님이 1년 동안 만든 자료를 한곳에 모은 누리집부터 보여 드리겠습니다."],
@@ -2049,8 +2115,8 @@ function renderScript(){
 }
 
 /* ── 프롬프터 ── 장 제목과 목표 시간은 content/SLIDE_SCRIPT.md 목차(2026-12-06 확정) */
-const TITLES=['강릉오성학교 AI 하이터치 수업 연구회 성과보고','3년의 AI 선도학교, 특수학교의 길을 찾다','사용하는 AI에서 만드는 AI로','특수교육 디지털 학습자료 누리집','아침교실: 날짜를 모르던 학생이 오늘을 찾다','다음 정류장: 하차 벨을 누르지 못한 학생들','두근두근 한글쓰기: 스스로 고쳐 쓰는 글쓰기','독도경비대: 교사 5명이 깃허브로 만들다','케인두(CANE DO): 한글 점자의 날 장애이해교육','누리집의 더 많은 교육자료','둘째 · 업무','온라인 교무실: 학교 업무를 한곳에','셋째 · 문화','에듀테크앱런치: 개인에게 맡기지 않는 안전','동료가 동료를 가르치다: 특수교육만의 모델','바이브 코딩을 위한 최소한의 환경','설문으로 본 변화: 함께 성장한다','특수교사의 AI 활용, 세 가지 원칙'];
-const PLAN=[40,125,50,140,195,95,132,92,35,25,8,118,8,145,56,77,83,136];
+const TITLES=['강릉오성학교 AI 하이터치 수업 연구회 성과보고','숫자로 보는 연구회 1년','연구 주제: 수업자료에서 업무와 문화까지','3년의 AI 선도학교, 특수학교의 길을 찾다','사용하는 AI에서 만드는 AI로','특수교육 디지털 학습자료 누리집','아침교실: 날짜를 모르던 학생이 오늘을 찾다','다음 정류장: 하차 벨을 누르지 못한 학생들','두근두근 한글쓰기: 스스로 고쳐 쓰는 글쓰기','독도경비대: 교사 5명이 깃허브로 만들다','케인두(CANE DO): 한글 점자의 날 장애이해교육','누리집의 더 많은 교육자료','둘째 · 업무','온라인 교무실: 학교 업무를 한곳에','셋째 · 문화','에듀테크앱런치: 개인에게 맡기지 않는 안전','동료가 동료를 가르치다: 특수교육만의 모델','바이브 코딩을 위한 최소한의 환경','설문으로 본 변화: 함께 성장한다','특수교사의 AI 활용, 세 가지 원칙'];
+const PLAN=[40,45,57,125,50,140,195,95,132,92,35,25,8,118,8,145,56,77,83,136];
 const planStart=i=>PLAN.slice(0,i).reduce((a,b)=>a+b,0);
 const mmss=t=>{t=Math.round(Math.abs(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 const clock={acc:0,t0:null};

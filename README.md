@@ -17,13 +17,13 @@
 
 | 문서 | 용도 |
 |---|---|
-| [전체 발표 구성안](content/SLIDE_OUTLINE.md) | 현재 검토 기준. 앱 시연 중심 18장·30분 구성(2026-12-11 16장 삭제), 각 장의 역할·시간 |
+| [전체 발표 구성안](content/SLIDE_OUTLINE.md) | 현재 검토 기준. 앱 시연 중심 20장·30분 구성(2026-12-11 16장 삭제, 숫자·연구 주제 장 추가), 각 장의 역할·시간 |
 | [1부 연간 실천 연표](content/PART1_YEAR_TIMELINE.md) | ‘강릉오성학교 연구회의 1년’. 날짜별 활동·의도·근거, 사진 자리·모션의 텍스트 설계 |
 | [자료 종합 검토](content/ARCHIVE_SUMMARY.md) | 연구회 운영 과정과 사례의 근거 |
 | [사실과 출처](content/FACTS_AND_SOURCES.md) | 확인 사실·미확인 수치·자료 위치 |
 | [후기 설문 분석](content/SURVEY_ANALYSIS.md) | 28명 응답 집계, 해석과 발표 배치 제안 |
 | [전체 인벤토리](content/ARCHIVE_INVENTORY.md) | 최초 로컬 원본 598개와 ZIP 내부 8개, 처리 상태 |
-| [전체 18장 발표 대본](content/SLIDE_SCRIPT.md) | 화면 문구, 앱 시연 동선, 발표 대본, 시연 준비표 |
+| [전체 20장 발표 대본](content/SLIDE_SCRIPT.md) | 화면 문구, 앱 시연 동선, 발표 대본, 시연 준비표 |
 | [책자 제출용 10장 문안](content/BOOKLET_10_OUTLINE.md) | 별도 16:9 요약본의 전체 화면 문구·원고 연결 |
 | [책자 요약본 작업 기록](submission/booklet-10/README.md) | 편집 가능한 슬라이드 연결 정보·제작 소스·글꼴 |
 | [확정 사실과 해석 범위](content/VERIFIED_SUMMARY.md) | 새 환경에서도 참조할 운영 일정·사례·설문 집계와 제한 |
